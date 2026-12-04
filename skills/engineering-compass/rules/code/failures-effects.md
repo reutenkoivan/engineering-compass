@@ -39,12 +39,24 @@ revision-checked transaction/CAS/conditional write against the candidate's base.
 Conflicts are semantic: permitted continuation rereads, prepares, validates and commits,
 not resends stale content. Arbitrary effects do not thereby become rollbackable.
 
+## External operation and cleanup
+
+**Invariant:** when primary work and cleanup both fail in an external operation,
+accidental exception precedence must not choose semantics. Retain caller-actionable
+and recovery facts and defect channels while keeping raw causes private.
+Include external resource ownership, cleanup, and completion in the
+classification when those obligations are affected.
+
+## Retry and diagnostics
+
 **Invariant:** the effect owner owns retry, including SDK/outer mechanisms; no nested
 retry of one effect. Preserve intent, identity, input, payload, precondition and
 idempotency key. Prove idempotence/deduplication/conditional protection; failure/timeout
 alone is insufficient. Unknown commit needs reconciliation or duplicate protection.
 Replanning confirmed conflicts differs from request repetition; safe repetition does
-not make every failure retryable.
+not make every failure retryable. When investigation exposes an external
+effect behind an apparently local retry, establish how the external contract
+confirms or reconciles that effect before changing retry behavior.
 **Default:** composition supplies `false` or both `maxAttempts` and `maxElapsedTime`.
 Include the first attempt and elapsed work/delays; the first bound or cancellation
 stops repetition. `false` preserves the initial attempt. Classification, backoff,
@@ -65,6 +77,8 @@ attempt, elapsed time and delay. Exhaustion emits one terminal logical-operation
 eventual success emits none solely for earlier attempts. No raw causes in payloads.
 Universal logging/tracing/fallback needs its own justified responsibility.
 
+## Groups and ordering
+
 **Contextual choice:** interface-bounded fixed-small work uses `Promise.allSettled`
 or explicit settlements; arbitrary input-driven work uses a bounded scheduler at
 the constrained resource owner; dependent work follows prerequisites. A currently
@@ -84,4 +98,3 @@ not establish either contract; atomicity needs a real common commit. The owner
 defines exact types and defect combinations. **Default:** buffered results preserve
 input/contractual canonical order. Completion order requires a named streaming
 contract and concrete consumer; execution and result order differ.
-

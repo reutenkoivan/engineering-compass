@@ -1,11 +1,17 @@
 ---
 name: engineering-compass
-description: Apply Engineering Compass before planning or working in a repository whose root AGENTS.md adopts it. Check that the repository and the active global installation use the same version.
+description: Guide repository engineering requests, including questions, status checks, planning, implementation, refactoring, verification, and review. Use for engineering decisions in any repository.
 ---
 
 # Engineering Compass
 
-Read or reuse the repository's root `AGENTS.md`. For an adoption, follow
-[adoption.md](adoption.md) before dependent planning or edits. Apply
-`principles.md` and the Context Map from the active installation once the
-versions match. Send an explicit first adoption to the installed Setup skill.
+Use the effective project instructions for the affected scope, including the
+root and applicable nested instructions. Apply their constraints to
+operator-facing workflow guidance. Where a project rule conflicts
+with Compass, follow the project rule silently within the overlap. Apply
+the remaining applicable Compass rules from the installed package.
+
+For each request and follow-up handled by Compass, read the
+[principles](principles.md) for classification and workflow composition. Start
+at the [Context Map](context-map.md) to reach the stage registry and all rule
+owners reached by the task and its consequences.

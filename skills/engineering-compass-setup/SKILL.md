@@ -1,12 +1,10 @@
 ---
 name: engineering-compass-setup
-description: Connect a repository to the active global Engineering Compass installation. Verify an existing integration or reconfigure it after a rollback.
+description: Audit a repository's rules against the installed Engineering Compass and reconcile conflicts with the operator.
 ---
 
 # Engineering Compass setup
 
-Read the repository's root `AGENTS.md` when present. Resolve the active
-global package using the [adoption contract](../engineering-compass/adoption.md).
-Use its installed version and rules to [configure or verify the repository](setup.md).
-For a repository with an older version or an adoption without a recorded
-version, report the state and ask the user to invoke Update here.
+Run on an explicit Setup request in the selected repository. Follow the
+[Setup procedure](setup.md) to audit the complete policy, agree on each
+conflict, and apply and verify the approved project rule changes.

@@ -1,12 +1,16 @@
 ---
 name: engineering-compass-update
-description: On explicit request, sync the global Engineering Compass installation with release and migrate the selected repository.
+description: On explicit request, synchronize and verify the global Engineering Compass installation.
 ---
 
 # Engineering Compass update
 
-Read the selected repository's root `AGENTS.md`. For a repository without
-an adoption, use Setup. For an existing adoption, follow the
-[update workflow](migration-workflow.md) to synchronize the active global
-installation with `release`, select the migration from the resulting
-package, and verify and apply the changes in this repository.
+Run on an explicit Update request. Follow the
+[global refresh procedure](bundle-refresh.md) to synchronize and verify
+the active installation against one `release` snapshot.
+
+After verification, check the current project's root instructions if
+present. If they still carry a Compass binding and the installed package
+provides the [project migration](migrations/reconcile-project-policy.md#handoff-from-earlier-update),
+offer its explicit Setup invocation. For an older rollback target, report
+the actual installed version and the Setup it provides.

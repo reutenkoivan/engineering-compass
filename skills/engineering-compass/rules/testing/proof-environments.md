@@ -1,5 +1,9 @@
 # Proof and environments
 
+When proof work changes or evaluates an interaction, an external effect, or
+resource lifetime, classify those guarantees alongside the observation and
+environment needed to prove them.
+
 ## Test boundary and seam
 
 **Default:** one Test proves one independently nameable guarantee; assertions can
