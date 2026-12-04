@@ -1,7 +1,6 @@
 # Principles
 
-This is the mandatory foundation of an adopted Engineering Compass.
-Concrete conventions belong to rule sets reached through the Context Map.
+These principles guide work that uses Engineering Compass.
 
 ## Philosophy
 
@@ -62,6 +61,9 @@ file layout, API, test syntax, or document format.
 
 ## Normative meaning
 
+Determine applicability and follow the project precedence defined at the
+Compass entry before applying these levels.
+
 - **Invariant:** holds whenever its scope applies.
 - **Default:** the normal choice. A departure identifies the concrete case and
   preserves the rationale; a checker must not reject a justified departure.
@@ -70,9 +72,47 @@ file layout, API, test syntax, or document format.
 
 Keep each rule's scope, level, requirement, rationale, conditions, exceptions,
 and evidence together at one normative owner. Planning and implementation refer
-to that rule rather than declaring it twice. Existing project obligations stay
-effective. Resolve apparent conflicts through the repository policy process.
-An affected rule or local difference may require an audit.
+to that rule rather than declaring it twice. Explicit Setup is the procedure
+for auditing and reconciling conflicts with project policy.
+
+## Workflow composition
+
+**Invariant:** classify each request by its requested result, affected
+responsibilities and guarantees. Establish available facts autonomously before
+asking about missing intent. Identify the requested endpoint and the actions
+and prerequisites that lead to it. Keep causally linked outcomes in one workflow
+and give independent outcomes separate paths. A question, routine status check
+or other direct request can have a single local stage.
+
+Read the stage registry in Product through the Context Map. Match each proposed
+action to a stage by purpose, prerequisites and result. Use the most specific
+applicable stage once at that position. Include shared actions inside the stage
+when its procedure owns their transitions. Reach the procedure through the nearest
+ancestor that can classify its responsibility, then follow its conditions for
+transitions, verification and approvals. For an unmatched action, define its
+result and how to check it locally. A stage completes when its result is
+available and the applicable conditions for proceeding are satisfied. Stage
+selection carries forward applicable prerequisites and the requested endpoint.
+
+Classify every follow-up by its effect on the current outcome, decisions and
+scope. Apply an operator's decision to the choice it resolves. Update the
+basis affected by a clarification. When a new direction or finding changes a
+stage result, return to the earliest affected stage and integrate the change
+into the full current plan. Reuse valid results. Repeat verification, review
+and approval when their basis changes, and reassess rule applicability before
+dependent work. Continue independent authorized work.
+
+Resolve a required prerequisite at the stage that owns it before starting
+dependent review or work. If only the operator can settle a missing decision,
+keep that stage active and ask for the decision in the current round.
+
+In the next agreement round, compare with the last version shown to the
+operator. Report changes to discussed decisions or their recorded consequences,
+scenarios, guarantees, contracts, owners, transition conditions and verification
+criteria. Report newly open decisions that gate the next stage and changes to
+the validity of prior reviews or approvals. For each, show the previous and
+current decision or condition and the action now needed. Keep the complete
+current plan available for the agreement required by its procedure.
 
 ## Workflow guidance
 
@@ -106,13 +146,14 @@ the prerequisite or the action awaited at `HEAD`. On return, mark the affected
 stage with `↶` and explain why. In the final message, mark the agreed endpoint
 with `✓` once reached.
 
-Two snapshots of a CSV export show how a choice becomes a summary.
+Two snapshots of a CSV export show autonomous preparation and the first
+operator discussion after independent architecture review.
 
 ```text
 ● Business planning [CSV, implementation in scope] ── ● Business review [Fields and access approved] ↴
 
 ↳ ◆ Architecture planning ── ○ Architecture review ── ○ Cross-cutting review ↴
-  ╰─ ◆ Choice of export approach (HEAD)
+  ╰─ ◆ Evaluate export approaches (HEAD)
        ├─ Generate during the request
        └─ Prepare in the background and show readiness
 
@@ -122,30 +163,40 @@ Two snapshots of a CSV export show how a choice becomes a summary.
 ```text
 ● Business planning [CSV, implementation in scope] ── ● Business review [Fields and access approved] ↴
 
-↳ ● Architecture planning [Background export with readiness status] ↴
+↳ ● Architecture planning [Background export, transition and proof planned] ↴
 
 ↳ ◆ Architecture review ── ○ Cross-cutting review ── ○ Implementation ── ○ Change review
-  ╰─ ● Review by a separate AI ── ◆ Operator approval (HEAD)
+  ╰─ ● Review by a separate AI ── ◆ Discuss the export approach with the operator (HEAD)
+       └─ ○ Approve current reviewed plan
 ```
 
 ## Classification closure
 
-1. Read the [Context Map](context-map.md). Classify the requested work, any
-   applicable audit scope, and their causal consequences. Use every matching
-   row to select rule sets.
-2. Read each selected entry and its applicable detailed rule owners completely,
-   including both vectors and exceptions. Obtain facts from their narrowest
-   owners. A fact lookup by itself leaves rule applicability unchanged.
-3. Classify the consequences revealed by the plan and the rules until all
-   affected responsibilities have been classified and all applicable rules read.
-   Investigate unresolved applicability before dependent work.
-4. If a new fact in investigation, planning, or implementation reveals another
-   responsibility or invalidates an applicability decision, pause dependent work.
-   Reassess the procedure conditions already in context when the task or
-   audit scope changes. Reapply the map with the resulting scope, read new
-   applicable rules through their entries, and revise the affected plan and
-   proof before resuming.
-   Continue independent authorized work.
+1. Start at Context Map. Classify the requested outcome and its known causal
+   consequences to establish the workflow and endpoint. Select rules for the
+   current action at the active stage. Keep upcoming stages at the level of
+   their names and transition conditions until their rules are needed.
+2. Before opening a child rule file, identify the current decision, action or
+   check that needs it and the known fact that matches its parent's condition.
+   Finish reading the parent in a tool call before selecting its child. Open
+   selected children in a later call, using the parent's conditions. Before
+   each read, including each file in a batch, reuse complete current text
+   already available in context. Read newly selected files completely,
+   including their exceptions. When the request concerns an
+   established fact, use the narrowest canonical source and finish when it
+   supplies the answer.
+   The current stage's completion criteria determine when its result is ready.
+   A lookup of a stage's completion rule ends with that fact. Performing the
+   stage activates its procedure. Classify consequences separately if the fact
+   reveals a new responsibility.
+3. When a condition is unresolved and could change the current action or its
+   prerequisites, establish it before dependent work. Return to the nearest
+   ancestor that can classify a new fact, operator decision or stage transition.
+   Load newly applicable rules before work that depends on them. Reuse complete,
+   unchanged reads still available in context. Continue independent authorized
+   work and revise the affected plan and proof before resuming dependent work.
+4. For an explicit full Setup audit, use the audit scope to traverse every
+   branch, including conditional rules and the policy data they own.
 
 An attempted read with truncated output is not complete; recover the missing
 portions of required material before dependent work, reusing unchanged portions

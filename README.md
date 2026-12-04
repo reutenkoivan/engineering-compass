@@ -17,19 +17,26 @@ To test from a local checkout, use `codex plugin marketplace add /path/to/engine
 in the first step. In the desktop app, choose the Engineering Compass marketplace
 in the Plugins Directory and install the plugin. Start a new chat after installation.
 
-## Adopt in a repository
+Compass is available globally after installation. Codex can select it for
+engineering tasks from its description. Project instructions take precedence
+where their requirements overlap with and conflict with Compass.
+
+## Reconcile project rules
 
 Invoke `$engineering-compass:engineering-compass-setup` from the repository
-you want to prepare. A standalone installation exposes `$engineering-compass-setup`.
-It follows the [repository setup procedure](skills/engineering-compass-setup/setup.md)
-to audit existing policy, record the active global version in the root
-`AGENTS.md`, and verify automatic use of the rules. Run Setup again to verify
-or repair an integration using the installed version.
+whose rules you want to review. A standalone installation exposes
+`$engineering-compass-setup`. The
+[Setup procedure](skills/engineering-compass-setup/setup.md) audits the
+project's current rules against all installed Compass rules and applies
+the agreed project edits after review. Project rules stand on their own.
 
-## Update an adopted repository
+## Update the global installation
 
-Invoke `$engineering-compass:engineering-compass-update` in the repository
-you want to update. A standalone installation exposes
-`$engineering-compass-update`. Update synchronizes the global installation
-with `release` and applies the repository migration. Other adopted
-repositories check their configured version when Compass next runs there.
+Invoke `$engineering-compass:engineering-compass-update`. A standalone
+installation exposes `$engineering-compass-update`. Update follows the
+[global refresh procedure](skills/engineering-compass-update/bundle-refresh.md)
+to synchronize with one `release` snapshot and verify the installed package.
+
+If an existing project still has a Compass binding in its instructions,
+run Setup explicitly in that project to follow the
+[legacy policy migration](skills/engineering-compass-update/migrations/reconcile-project-policy.md).

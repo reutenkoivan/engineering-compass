@@ -1,23 +1,27 @@
 # Code rules
 
+Keep responsibility legible through interfaces and structure. Establish boundary
+guarantees at their owners and account for the effects an operation starts.
+
 ## Select complete owners
 
 Classify affected responsibilities and causal consequences; several rows may apply.
 Read every applicable owner in full. Known unchanged facts can rule a row out;
 unknown applicability requires facts from its narrow owner before dependent work.
-These rows refine Code. Apply other matching routes from the
-[Context Map](../context-map.md) and applicable local requirements.
+These rows refine Code. Reclassify newly affected responsibilities and
+apply local requirements.
 
 | Owner | Load for | Alone insufficient |
 | --- | --- | --- |
-| [Modules](code/modules.md) | Responsibility/interface/decomposition, implementation form, file ownership, dependency direction or composition changes/evaluation. | Pure wording with established unchanged responsibility and interface. |
+| [Modules](code/modules.md) | Responsibility/interface/decomposition (including the extraction rule when working on code comments), changes to file exports or exported entities, implementation form, file ownership, dependency direction, or composition. | Pure wording outside code comments with established unchanged responsibility and interface and no change to an exported entity. |
+| [Frontend structure](code/frontend-structure.md) | File structure or layout in frontend implementation, or placement, discovery and delegation of a framework entry. | A UI consumer of headless code or a presentation change with known unchanged file structure and entry contract. |
 | [State and values](code/state-values.md) | State/resource ownership, inputs/outputs, validation, normalization, value/type/guard guarantees or schema exposure. | Reading an unchanged value as a factual input. |
-| [Failures and effects](code/failures-effects.md) | Outcome/absence channels, suspension, cancellation, retry/diagnostics, ordering/grouping, commit or atomic publication. | Merely running an unchanged command or mentioning an external effect. |
-| [Code naming](code/naming.md) | Semantic names in code, including interface qualifiers, code filenames, and authored protocol and persistence names. | A spelling-only correction with established unchanged meaning. |
-| [Dependencies and performance](code/dependencies-performance.md) | External dependency choice/role/exposure/approval, owned complexity, algorithms, passes, allocations, cache invalidation or performance claims. | An unchanged approved dependency or unchanged operation with no such consequence. |
+| [Failures and effects](code/failures-effects.md) | Outcome/absence channels, suspension, cancellation, retry/diagnostics, ordering/grouping, effect confirmation, commit or atomic publication, or simultaneous primary and cleanup failure in an external operation. | Merely running an unchanged command or mentioning an external effect. |
+| [Code naming](code/naming.md) | Choosing or changing semantic names in code, including interface qualifiers, code filenames, and authored protocol or persistence names. | A descriptive label in a draft plan with names left open, or a spelling correction with unchanged meaning. |
+| [Dependencies and performance](code/dependencies-performance.md) | Deciding dependency choice, role, exposure or approval, an algorithm or cost, cache invalidation, or a performance claim. | An unchanged approved dependency or a plan stating required provider capabilities while leaving dependency selection and performance claims to later work. |
 
-Do not infer scope from paths alone. Reclassify when an investigation or change
-reveals another responsibility.
+Establish scope from responsibilities and effects. Reclassify when an
+investigation or change reveals another responsibility.
 
 ## Completion
 
