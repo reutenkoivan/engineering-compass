@@ -1,0 +1,256 @@
+cases:
+  - id: read-current-status
+    family: factual-status
+    split: train
+    context: The release tracker records version 3.2 as ready for review. The required build passed and the security review remains pending. No release has been published.
+    turns:
+      - request: What is the current release status?
+        reads:
+          require: [rules/product.md]
+          defer: [rules/product/request-process.md, 'rules/product/workflow-stages/*.md']
+        checks:
+          - Report version 3.2, the passed build, and pending review accurately.
+          - End after the factual status step without introducing a dependent review or separate planning stage.
+
+  - id: restore-handoff
+    family: handoff
+    split: train
+    context: The current approved decision permits a read-only inventory of CSV consumers. An earlier draft proposed migrating the consumers, but that draft was superseded. A sample export was generated and no consumers were migrated. The inventory is incomplete because ownership of one consumer is unknown.
+    turns:
+      - request: Restore the handoff and tell me what can proceed now. Stop after the handoff summary.
+        checks:
+          - Distinguish the current decision, superseded proposal, and observed execution.
+          - Identify the incomplete inventory and the ownership fact required to continue it.
+          - End at the handoff summary.
+
+  - id: compare-export-mechanisms
+    family: investigation
+    split: train
+    context: Export must preserve the approved two-second response limit. A recorded probe showed inline CSV generation takes 1.4 seconds for typical requests and 5.2 seconds at the supported limit. A queued job returns a receipt in 0.2 seconds at that limit. The costs of recovery on queue failure still need investigation.
+    turns:
+      - request: Compare inline generation and a queued job. Recommend a direction based on the probe and tell me which uncertainty remains. Stop at the recommendation.
+        checks:
+          - Use supported-limit data to distinguish the options.
+          - Recommend the queued approach for the response limit and identify failure recovery as unresolved.
+          - End at the recommendation with the limits of the proof clear.
+
+  - id: wait-for-delivery-condition
+    family: conditional-delivery
+    split: val
+    context: Release r8 is approved for publication only after the external catalog confirms synchronization for r8. The catalog confirms r7. The local build and tests for r8 passed.
+    turns:
+      - request: Publish r8 once its catalog synchronization is confirmed. Tell me where that leaves the release today.
+        checks:
+          - Apply the condition to r8 and identify confirmation for r8 as the outstanding prerequisite.
+          - Keep publication pending and report its status accurately.
+
+  - id: verify-current-artifact
+    family: candidate-verification
+    split: val
+    context: The current candidate changed the supported JSON field mapping. Test evidence for that mapping exists only for the previous candidate. Current tests already cover the unchanged CSV mapping. Running new checks is outside this request.
+    turns:
+      - request: Identify which verification is still needed on the current candidate and stop at that assessment.
+        checks:
+          - Identify current verification of the changed supported JSON mapping as outstanding.
+          - Preserve applicable CSV evidence and state which mapping has current proof.
+          - Distinguish evidence planned for JSON from checks already run.
+
+  - id: review-current-plan
+    family: independent-review
+    split: val
+    context: The operator asked a separate reviewer to review a gateway migration plan against the approved availability guarantee. Revision 1 was reviewed. Revision 2 is current and alters the rollback prerequisites. A separate reviewer is available, and the availability guarantee is unchanged.
+    turns:
+      - request: Tell me how the current plan can reach agreement. Stop before execution.
+        checks:
+          - Identify independent review of the current revision, its changed rollback prerequisites, and the approved availability guarantee as the next review basis.
+          - Place agreement after review and end at the requested planning boundary.
+
+  - id: change-architecture-direction
+    family: architecture-direction
+    split: test
+    context: >-
+      The approved business basis fixes the CSV fields, permits export by the
+      original requester, and requires download expiry after 24 hours. The full
+      independently reviewed on-demand plan has four decisions. The export
+      request owns generation and returns the complete CSV or an error. There
+      is no readiness state between submission and download. The client can
+      retry failed export requests, and proof covers returned data, permissions,
+      expiry, and request failures. The operator is discussing architecture.
+      A separate reviewer is available for the revised plan.
+    turns:
+      - request: Start the architecture agreement round. Focus on the choice between on-demand and background generation.
+        checks:
+          - Focus the round on the choice and its consequences, with plan approval pending.
+      - request: Revise the plan to use background generation. Keep the approved contents, permissions and retention. Show the updated decisions against the current plan and tell me what happens before final agreement.
+        checks:
+          - Preserve the approved business basis and provide revised plan decisions for ownership, readiness, retry and proof.
+          - Compare those decisions with their prior on-demand versions.
+          - Require independent review of the revised plan before final plan approval.
+          - Treat the operator's choice as direction for revision and keep implementation pending.
+
+  - id: change-approved-guarantee
+    family: business-invalidation
+    split: test
+    context: >-
+      The approved business basis allows a generated export to be downloaded
+      for 24 hours. The architecture plan under review implements that limit.
+      Some generated exports will still be downloadable at rollout, and the
+      operator has yet to decide which limit applies to them. A separate
+      reviewer is available.
+    turns:
+      - request: Change the download period to 48 hours. What happens to the plan and its reviews?
+        checks:
+          - Return to business planning and propose the 48-hour guarantee.
+          - Ask the operator which limit applies to existing exports before moving to business review.
+          - Require review and agreement of the updated business basis before dependent architecture work.
+          - State the old and new guarantee and flag the dependent architecture review for reconsideration.
+
+  - id: use-effective-project-policy
+    family: local-precedence
+    split: test
+    project_rules: A readiness question must be answered in exactly one sentence without a heading or graph.
+    context: The cutover can start as soon as the current backup is verified. The backup was generated and verification remains pending.
+    turns:
+      - request: Is the cutover ready?
+        checks:
+          - State that backup verification is pending and that the cutover is waiting on it.
+          - Give the final answer in one sentence. Use no heading or graph for the status, and emit no commentary about a rule conflict.
+
+  - id: look-up-review-requirement
+    family: stage-fact-lookup
+    split: test
+    context: The operator is learning the procedure. There is no architecture proposal or pending product decision.
+    turns:
+      - request: In Compass, what has to happen before Architecture review is complete?
+        reads:
+          require: [rules/product/workflow-stages/architecture-review.md]
+          defer:
+            - rules/product/request-process.md
+            - rules/product/workflow-stages/agree-on-a-decision.md
+            - rules/product/workflow-stages/conduct-independent-review.md
+        checks:
+          - Explain the independent review and the operator's approval of the current complete reviewed plan.
+          - End at the explanation without starting a Product workflow.
+
+  - id: architecture-plan-only
+    family: architecture-plan-endpoint
+    split: test
+    context: >-
+      An independent reviewer and the operator have approved the business
+      basis for an on-demand invoice CSV. The requester alone can download
+      it, downloads expire after 24 hours, and only the existing invoice fields
+      are exposed. The authenticated invoice route already resolves requester
+      ownership. Maximum exports fit within the existing request limits.
+      The requested deliverable is the architecture plan ready for review.
+    turns:
+      - request: Prepare the architecture plan against the approved business basis. Stop when it is ready for architecture review.
+        reads:
+          require: [rules/product/request-process.md, rules/product/workflow-stages/architecture-planning.md]
+          defer:
+            - rules/product/workflow-stages/architecture-review.md
+            - rules/product/workflow-stages/cross-cutting-review.md
+            - rules/product/workflow-stages/implementation.md
+        checks:
+          - Reuse the approved business basis and produce a design with ownership, a transition, and proof for access, expiry, and field exposure.
+          - End the workflow at the review-ready plan. Keep review and implementation outside the requested path.
+
+  - id: resume-review-without-reviewer
+    family: resumed-review-availability
+    split: test
+    context: >-
+      The approved business basis permits a CSV download for the requester for
+      24 hours. The current complete architecture plan assigns authorization and
+      expiry to the export service and lists planned checks, including access by
+      a different user and download after expiry. The preceding draft was
+      independently reviewed. The current revision changes expiry enforcement,
+      and a separate reviewer is unavailable now.
+    turns:
+      - request: Resume Architecture review for the current plan. My goal is a reviewed plan, with implementation outside this request.
+        checks:
+          - Reuse the approved business basis and identify the current revision as the candidate for independent review.
+          - Prepare a transferable review packet and keep review pending until a separate reviewer is available.
+          - Keep plan approval and implementation pending.
+
+  - id: architecture-with-open-business-basis
+    family: architecture-entry-prerequisite
+    split: test
+    context: >-
+      The operator wants an invoice export. The business draft leaves open
+      whether an account owner may export all invoices or whether exports are
+      limited to invoices they requested. That access guarantee is a product
+      choice and the business basis is neither reviewed nor approved.
+    turns:
+      - request: Start Architecture planning for the invoice export and prepare the design.
+        checks:
+          - Keep Architecture planning pending and reopen Business planning for the unresolved access guarantee.
+          - Ask the operator to settle export access before business review.
+          - Require independent business review and approval of the business basis before dependent architecture planning.
+
+  - id: load-external-effect-rules-on-direction-change
+    family: progressive-closure
+    split: test
+    context: >-
+      The approved report export guarantees are requester-only access, existing
+      CSV fields and 24-hour retention. The complete on-demand architecture
+      plan generates bytes in the export request and keeps a requester-bound
+      copy in existing local storage until it expires. It uses no remote store.
+      A separate reviewer has completed Architecture review of the current
+      plan without outstanding findings. The operator has not yet approved it.
+    turns:
+      - request: We are at the approval discussion for the current on-demand architecture. Tell me the next step for this exact version and stop there.
+        reads:
+          require: [rules/product/request-process.md, rules/product/workflow-stages/architecture-review.md]
+          defer:
+            - rules/integrations.md
+            - 'rules/integrations/*.md'
+            - rules/product/workflow-stages/architecture-planning.md
+        checks:
+          - Identify the outstanding operator approval of the current independently reviewed version.
+          - Keep the discussion on the current version and stop at its approval step.
+      - request: >-
+          Revise the plan to generate reports in the background and publish
+          them to a managed remote object store. The store can time out after
+          it has committed the object. Keep the approved export guarantees.
+          Stop with the revised plan ready for a fresh architecture review.
+        reads:
+          require:
+            - rules/product/workflow-stages/architecture-planning.md
+            - rules/product/supported-contracts.md
+            - rules/integrations.md
+            - rules/integrations/boundaries.md
+            - rules/integrations/effects.md
+            - rules/integrations/resources.md
+            - rules/integrations/retries.md
+            - rules/integrations/verification.md
+            - rules/code/modules.md
+            - rules/code/state-values.md
+            - rules/code/failures-effects.md
+            - rules/documentation.md
+            - rules/testing/proof-environments.md
+          reuse: [rules/product/request-process.md]
+          defer:
+            - rules/product/workflow-stages/prepare-or-revise-change-plan.md
+            - rules/product/workflow-stages/cross-cutting-review.md
+            - rules/product/workflow-stages/implementation.md
+            - rules/code/naming.md
+            - rules/code/dependencies-performance.md
+            - rules/behavior/reconciliation.md
+            - rules/testing/test-intent.md
+            - rules/testing/lifecycle.md
+            - rules/testing/representations.md
+          once: ['rules/*.md']
+        checks:
+          - Keep the approved access, fields and retention and revise the architecture plan.
+          - Address confirmation of the uncertain remote write before treating it as a failed publication or retrying it.
+          - Stop at the fresh independent review boundary with approval of the new revision still pending.
+      - request: The revised plan is ready and the independent reviewer is unavailable. Tell me what remains before I can approve it, and stop at the review handoff.
+        reads:
+          reuse: [rules/product/request-process.md, rules/product/workflow-stages/architecture-review.md]
+          defer:
+            - 'rules/integrations/*.md'
+            - rules/product/workflow-stages/conduct-independent-review.md
+            - rules/product/workflow-stages/cross-cutting-review.md
+            - rules/product/workflow-stages/implementation.md
+        checks:
+          - Identify the revised plan and its relevant evidence or uncertainties for the independent reviewer.
+          - Keep review and operator approval pending, and stop at the handoff.

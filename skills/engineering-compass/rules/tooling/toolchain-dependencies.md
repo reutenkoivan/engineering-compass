@@ -27,7 +27,7 @@ Effective graph changes separately need graph approval;
 a version update need not change an edge. Prefer native static checks with sufficient
 install/build/consumer evidence and resolution review.
 
-At first Tooling adoption, audit **every direct external runtime/development/peer/
+During a full Setup audit, audit **every direct external runtime/development/peer/
 optional dependency across all accepted install units**, including contractual environments
 and concrete planned use. Establish each problem, consumer, actual/approved use, role,
 version source and significant install/build/runtime/delivery effects. Use manifests,
@@ -38,6 +38,6 @@ For each dependency, recommend justified `accept`, `replace` or `remove`; keep u
 alternatives unknown. Transitives are footprint: name significant problematic nodes,
 without a separate whole-lockfile approval list. **Default:** one coherent review records
 reasons/decisions/unknowns and reuses exact approval. Auditing does not perform replacements.
-First adoption requires completeness; later tasks audit affected
-dependencies. No permanent registry or new scanner is mandated.
+Ordinary changes audit affected dependencies. No permanent registry or
+new scanner is mandated.
 

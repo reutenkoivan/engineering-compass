@@ -1,14 +1,19 @@
 # Synchronize the global installation
 
-Keep the type of the active global installation. Use
+Resolve the active global package that supplies the invoked Update. Confirm
+the enabled marketplace package or the discoverable Git checkout and record
+its path, source, and version. If discovery is ambiguous, resolve it before
+changing the installation. Keep the existing installation type. Use
 `https://github.com/reutenkoivan/engineering-compass.git` and the
 `refs/heads/release` branch. The target is the branch snapshot's `plugin.json`
 and `skills/`. Keep the selected snapshot fixed through readback.
 
 If the installation still needs to move to the release channel, follow the
 [delivery migration](migrations/migrate-to-release-channel.md) for
-preparation, switching and separately approved cleanup. Use this document's
-branch snapshot and readback to verify the package for that transition.
+preparing and switching the global installation. Preserve prior rule sources
+still used by projects. Project edits go through explicit Setup. Follow the
+record's approval requirements for changes to the installation route and
+cleanup. Use this document's snapshot and readback to verify that transition.
 
 ## Codex marketplace
 
@@ -20,34 +25,34 @@ tracks `release` at the publisher. Refresh that marketplace:
 codex plugin marketplace upgrade engineering-compass --json
 ```
 
-Read the result, the enabled plugin in `codex plugin list --json`, and the
-new installed package from the same Codex configuration. Verify that
-`plugin.json` and the complete `skills/` contents match the staged snapshot.
-Read the migration instructions from those verified files even if the current
-chat started with the previous skill. A fresh Codex chat discovers the updated
-package.
+Read the result and resolve the enabled plugin in
+`codex plugin list --json` from the same Codex configuration. Use the
+installed package it identifies for readback.
 
 ## Git installation
 
-Confirm that the discoverable checkout tracks the publisher's `release`
-branch. Preserve local work. In a clean checkout, fetch the branch and
-fast-forward to that exact fetch:
+Confirm that the discoverable checkout is on the publisher's `release`
+branch. If it contains local changes, report them and stop before the
+fast-forward. In that checkout fetch the branch and record the target commit:
 
 ```sh
 git fetch --no-tags origin refs/heads/release
-git merge --ff-only FETCH_HEAD
+git rev-parse FETCH_HEAD
 ```
 
-Verify that the installed checkout and the fetched snapshot agree in
-`plugin.json` and `skills/`. The branch can deliver an older package in a new
-commit, so it still uses a fast-forward. Git ancestry is only needed for
-updating the checkout by fast-forward. Migration uses the version and files
-in the resulting snapshot.
+Fast-forward with `git merge --ff-only <recorded-commit>`. Verify that
+`HEAD` equals that commit. A rollback delivered in a new `release` commit
+uses the same fast-forward and verification.
 
 ## Readback
 
-Record the actual installed version and package before preparing repository
-changes. If the source, refresh, discovery, or comparison fails, report the
-observed state and keep the repository configuration. If `release` changed
-during a marketplace refresh, verify one new snapshot against the actual
-installation before continuing or retry Update.
+Verify that the active package's `plugin.json` and complete `skills/` tree
+match the selected snapshot, including file paths and contents. Report the
+verified version, installed path, and snapshot commit on success. A fresh
+Codex chat discovers the updated package.
+
+If the source, refresh, discovery, or comparison fails, report the observed
+state and the failed check. If `release` moved during a marketplace
+refresh, verify one new snapshot against the actual installation before
+reporting success or an unresolved mismatch. Update operates on the global
+installation. Project rules and bindings are handled by explicit Setup.

@@ -13,8 +13,8 @@ before deciding what to change. Identify the required outcome and what must be
 preserved. If an established pattern covers the outcome, apply it to the local
 composition. If its guarantee or boundary obstructs the outcome, propose the
 smallest sufficient revision with rationale, owner, affected consumers, and
-proof. Apply the [change and review process](../product.md) to a changed
-guarantee. A local exception needs a concrete scope and reason.
+proof. Changing a product guarantee brings its semantic planning and
+review into scope. A local exception needs a concrete scope and reason.
 
 - Use [Initial setup](#initial-setup) when establishing or deliberately
   rethinking the system for a product or agreed surface.
@@ -30,8 +30,8 @@ volume, width, and available data. Apply the catalog's `selection_policy` to
 candidate search, evidence, and the result. Record the applicable screen
 archetype, layout/navigation pattern, and interaction/workflow pattern with
 their IDs and relationship to UI responsibilities. The catalog owns matching
-and identity rules. Apply [UI composition](../ui.md#planning-responsibility-and-composition)
-and [Modules](../code/modules.md) to derive the structure and contracts.
+and identity rules. When deriving structure and contracts, classify the
+affected UI composition and module boundaries.
 
 ## Visual iterations
 
@@ -62,13 +62,12 @@ during and after the transition, including failure and unavailable-action
 outcomes. Review these decisions with the maps at Lo-fi and Hi-fi.
 
 Maps and frames support visual scenario review. Transfer accepted behavioral
-guarantees to the [canonical Scenario owner](../behavior.md#implementation-and-reconciliation)
-at handoff. The [UI interaction owner](../ui.md#platform-actions-and-accessible-interaction)
-defines the implemented accessibility and focus contract.
+guarantees to the canonical Scenario owner at handoff. Classify accessibility
+and focus as part of the implemented interaction contract.
 
 ## Initial setup
 
-Work through the applicable [Product reviews](../product.md#request-process)
+Work through the applicable reviews of product intent and architecture,
 and reuse their approvals. Group independent operator decisions in one round.
 Continue context research and clarification while material needs, the model, or
 combinations of patterns remain uncertain.
@@ -91,7 +90,7 @@ combinations of patterns remain uncertain.
    the business basis before dependent architecture planning.
 3. **Structure and Lo-fi.** Classify problems using the catalog. Take the
    module map with responsibilities, relationships, data flows and
-   classification through [independent architecture review](../product.md#architecture-review)
+   classification through independent architecture review
    and operator approval before drawing. Apply relevant, agreed visual reference
    properties to first-round structure and use behavioral references for
    actions and state. Show two meaningfully different variants and one balanced
@@ -130,13 +129,12 @@ combinations of patterns remain uncertain.
    with existing Scenarios and prepares the target Scenario and Checks before
    dependent implementation. Link the relevant frames and transitions to those
    guarantees. In the implementation task, provide a native Test or Todo for
-   every accepted Check and covered path under the [evidence lifecycle](../testing/lifecycle.md#missing-proof).
-   After implementation and verification, reconcile Scenario, Checks, actual
-   behavior and proof in both directions under [Behavior](../behavior.md#implementation-and-reconciliation).
+   every accepted Check and covered path. After implementation and verification,
+   reconcile Scenario, Checks, actual behavior and proof in both directions.
    Review business intent through the actual architecture,
    transitions, side effects and proof in both directions. Obtain approval of
-   the reviewed basis before dependent implementation. When adopting the
-   workflow as policy, use the UI adoption checks owned by the Engineering Compass Setup skill.
+   the reviewed basis before dependent implementation. When Setup changes
+   project policy for this workflow, use its Design systems policy checks.
 
 ## Visual profile and style
 
@@ -191,8 +189,8 @@ before saving the approved rules and frames.
    research, visual work and reviews to the decision at hand.
 3. Reconcile affected rules, tokens, components, frame references, transitions
    and Checks. For each material guarantee record the known expectation, the
-   appropriate observation and the evidence obtained. Use [UI verification](../ui.md#verification-and-completion)
-   for browser, accessibility and interaction proof.
+   appropriate observation and the evidence obtained. Classify affected browser,
+   accessibility, and interaction guarantees for verification.
 4. When using an increment as a routing probe, start at the real entry and
    record the reached rule, owner, consumer checks and expected versus actual
    observations. A reproducible result that matches the expectation passes

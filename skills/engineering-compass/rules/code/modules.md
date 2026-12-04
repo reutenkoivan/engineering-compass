@@ -53,3 +53,22 @@ that only rename constructors, delegate once or return input. Method count diffe
 from invocation count; stateless operations may have effects. Validation alone
 requires no factory.
 
+## File export contracts
+
+**Invariant:** assess the file contract when adding, removing, renaming, moving,
+or re-exporting a type or value, or when changing an exported entity. Include
+implementation changes with the same import path and signature. Identify the
+owner and actual or planned consumers, including consumers through re-exports.
+
+Compare current and target access, types, and observable guarantees. Consider
+relevant preconditions, results, invariants, failures, effects, order, and
+lifecycle. Establish the access surface change, compatibility for existing
+consumers, and preserved or changed guarantees as distinct findings. Identify
+which access and guarantees the boundary supports for those consumers. Plan
+or execute sufficient evidence for the affected guarantees and identify the
+transition for consumers of a changed contract. Scale the assessment to the
+consequences and uncertainty.
+
+## Decomposition for comments
+
+**Invariant:** a comment alone cannot justify extracting a function.

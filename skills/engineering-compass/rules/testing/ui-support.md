@@ -33,7 +33,8 @@ providers do not make controlled templates uncontrolled.
 
 **Default:** Page-relative support uses `test/page-object.ts`,
 `stories/<presentation>.stories.tsx` and `test-ids.ts` in existing private support,
-or `internal/test-ids.ts` under the applicable [Code module rules](../code/modules.md). Cases/Tests keep their semantic owners.
+or `internal/test-ids.ts` under the applicable module rules. Classify changes to
+module ownership and private placement. Cases/Tests keep their semantic owners.
 Dictionaries cannot make UI import test composition. Keep one Page Object file when
 sufficient; under those module rules, migration uses `test/page-object/index.ts` and removes
 the old file. Split Stories by coherent presentation, not State/Check count. `test`

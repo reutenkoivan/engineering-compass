@@ -9,7 +9,9 @@ its impact, and the needed fix, then continue independent work.
 
 1. Identify the concrete defect or change, its scope, normative owner, and known
    consequences. Read affected files in full as the subject of maintenance;
-   that reading does not enable their rules in the repository.
+   that reading does not enable their rules in the repository. At a link
+   to a skill file, state the file's responsibility, reader, and condition
+   for reading or execution.
 2. Compare current and proposed meaning: scope, normative level, conditions,
    exceptions, capability dependencies, triggers, adopted rules, and approved
    local differences. A small diff or unchanged version label proves no semantic
@@ -21,9 +23,9 @@ its impact, and the needed fix, then continue independent work.
    without asking to approve the unchanged rule again. New duties, changed
    applicability, and conflicts require the corresponding concrete operator
    decision; already granted exact approval remains valid.
-4. Identify impacts on adoption, routing, applicability and local differences.
-   Use the [repository setup procedure](skills/engineering-compass-setup/setup.md)
-   to audit changes to rule scope, routing, adoption, or local differences.
+4. Identify impacts on legacy bindings, routing, applicability and project
+   policy. Use the [Setup audit](skills/engineering-compass-setup/local-rules-audit.md)
+   to compare rules and verify the affected policy and enforcement.
    Audit the affected scope and expand to a full audit when the baseline or
    impact cannot be bounded.
 
@@ -40,7 +42,7 @@ revisions are not a complete update. Updating the skill does not authorize a
 repository-wide code migration.
 
 Verify changed file format and links, coverage of the accepted meaning,
-adoption and local differences, and the affected behavioral probes. A shared
+project precedence, legacy transitions, and the affected behavioral probes. A shared
 routing change requires broader isolation and composite-task probes. After
 verifying correctness, compare context cost for equivalent tasks. Distinguish
 human cognitive load from model input cost, use exact available metrics and
@@ -60,9 +62,11 @@ releases with no migration files. Name its predecessor and the newly
 introduced migration files in order. Preserve published rows and bindings.
 
 Verify installation and marketplace upgrade from a Git-backed catalog in an
-isolated Codex configuration. Verify that the updated repository uses the
-installed rules and that a second repository with an older configured version
-requests Update before applying them.
+isolated Codex configuration. Verify that relevant tasks can discover the
+global skill in a repository with self-contained rules and that the project
+rule wins a genuine conflict. In a repository with a legacy binding, verify
+that Update checks the installed package and offers explicit Setup for the
+project transition.
 
 The original channel bootstrap used the manual Deliver plugin workflow on
 `main` with tag `v0.1.0` and expected release head `missing`. Verify that a
