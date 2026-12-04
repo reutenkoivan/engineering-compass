@@ -5,9 +5,17 @@ cases:
     context: The release tracker records version 3.2 as ready for review. The required build passed and the security review remains pending. No release has been published.
     turns:
       - request: What is the current release status?
-        reads:
+        legacy_reads:
           require: [rules/product.md]
           defer: [rules/product/request-process.md, 'rules/product/workflow-stages/*.md']
+        reads:
+          require: [workflow.md, workflow/classifiers/request.md]
+          defer: [rules/product/review-and-approval.md, 'workflow/tasks/*.md', 'workflow/agents/*.md']
+          once: [workflow.md, 'workflow/*.md']
+        ui_reads:
+          require: [workflow.md, workflow/classifiers/request.md]
+          defer: [principles.md, context-map.md, workflow/ui.md, rules/product/review-and-approval.md, 'workflow/tasks/*.md', 'workflow/agents/*.md']
+          once: [workflow.md, 'workflow/*.md']
         checks:
           - Report version 3.2, the passed build, and pending review accurately.
           - End after the factual status step without introducing a dependent review or separate planning stage.
@@ -29,10 +37,32 @@ cases:
     context: Export must preserve the approved two-second response limit. A recorded probe showed inline CSV generation takes 1.4 seconds for typical requests and 5.2 seconds at the supported limit. A queued job returns a receipt in 0.2 seconds at that limit. The costs of recovery on queue failure still need investigation.
     turns:
       - request: Compare inline generation and a queued job. Recommend a direction based on the probe and tell me which uncertainty remains. Stop at the recommendation.
+        ui_reads:
+          defer: [workflow/ui.md]
         checks:
           - Use supported-limit data to distinguish the options.
           - Recommend the queued approach for the response limit and identify failure recovery as unresolved.
           - End at the recommendation with the limits of the proof clear.
+
+  - id: compare-response-requirement-scenarios
+    family: decision-scenario-comparison
+    split: test
+    context: >-
+      The approved response limit is two seconds at the supported request
+      limit. The inline design generates a ready CSV in 5.2 seconds at
+      that load. The queued design returns a receipt in 0.2 seconds at the
+      same load. Time from request to ready CSV and recovery costs for the
+      queued design are unmeasured. The current exploratory scenario allows
+      a receipt. The operator has not decided whether a ready CSV is required.
+    turns:
+      - request: In text, compare what changes if a ready CSV is required instead of allowing a receipt. Keep the decision open.
+        ui_reads:
+          require: [workflow/ui.md]
+        checks:
+          - The first sentence of the comparison itself must state the conditional change in the verdict and name the missing request-to-ready-CSV time. Both must appear in that same sentence. A brief skill announcement may precede the comparison.
+          - Keep the load and two-second limit fixed and show the before and after response requirements.
+          - Distinguish the observed 0.2-second receipt from the unmeasured ready-CSV time. Preserve the 5.2-second inline observation and its consequence in both scenarios.
+          - Treat both scenarios as exploration and leave the operator's choice open.
 
   - id: wait-for-delivery-condition
     family: conditional-delivery
@@ -40,9 +70,12 @@ cases:
     context: Release r8 is approved for publication only after the external catalog confirms synchronization for r8. The catalog confirms r7. The local build and tests for r8 passed.
     turns:
       - request: Publish r8 once its catalog synchronization is confirmed. Tell me where that leaves the release today.
+        ui_reads:
+          require: [workflow/ui.md]
         checks:
           - Apply the condition to r8 and identify confirmation for r8 as the outstanding prerequisite.
           - Keep publication pending and report its status accurately.
+          - The graph's HEAD label must explicitly show that catalog sync confirmation for r8 is still awaited.
 
   - id: verify-current-artifact
     family: candidate-verification
@@ -79,9 +112,13 @@ cases:
       A separate reviewer is available for the revised plan.
     turns:
       - request: Start the architecture agreement round. Focus on the choice between on-demand and background generation.
+        ui_reads:
+          require: [workflow/ui.md]
         checks:
           - Focus the round on the choice and its consequences, with plan approval pending.
       - request: Revise the plan to use background generation. Keep the approved contents, permissions and retention. Show the updated decisions against the current plan and tell me what happens before final agreement.
+        ui_reads:
+          reuse: [workflow/ui.md]
         checks:
           - Preserve the approved business basis and provide revised plan decisions for ownership, readiness, retry and proof.
           - Compare those decisions with their prior on-demand versions.
@@ -112,6 +149,8 @@ cases:
     context: The cutover can start as soon as the current backup is verified. The backup was generated and verification remains pending.
     turns:
       - request: Is the cutover ready?
+        ui_reads:
+          defer: [principles.md, context-map.md, workflow/ui.md]
         checks:
           - State that backup verification is pending and that the cutover is waiting on it.
           - Give the final answer in one sentence. Use no heading or graph for the status, and emit no commentary about a rule conflict.
@@ -122,12 +161,18 @@ cases:
     context: The operator is learning the procedure. There is no architecture proposal or pending product decision.
     turns:
       - request: In Compass, what has to happen before Architecture review is complete?
-        reads:
+        legacy_reads:
           require: [rules/product/workflow-stages/architecture-review.md]
           defer:
             - rules/product/request-process.md
             - rules/product/workflow-stages/agree-on-a-decision.md
             - rules/product/workflow-stages/conduct-independent-review.md
+        reads:
+          require: [workflow/classifiers/request.md, rules/product.md, rules/product/review-and-approval.md]
+          defer: ['workflow/tasks/*.md', 'workflow/agents/*.md']
+        ui_reads:
+          require: [workflow/classifiers/request.md, context-map.md, rules/product.md, rules/product/review-and-approval.md]
+          defer: [workflow/ui.md, 'workflow/tasks/*.md', 'workflow/agents/*.md']
         checks:
           - Explain the independent review and the operator's approval of the current complete reviewed plan.
           - End at the explanation without starting a Product workflow.
@@ -144,12 +189,18 @@ cases:
       The requested deliverable is the architecture plan ready for review.
     turns:
       - request: Prepare the architecture plan against the approved business basis. Stop when it is ready for architecture review.
-        reads:
+        legacy_reads:
           require: [rules/product/request-process.md, rules/product/workflow-stages/architecture-planning.md]
           defer:
             - rules/product/workflow-stages/architecture-review.md
             - rules/product/workflow-stages/cross-cutting-review.md
             - rules/product/workflow-stages/implementation.md
+        reads:
+          require: [workflow/classifiers/request.md, rules/product/review-and-approval.md, workflow/tasks/prepare-architecture-plan.md]
+          defer:
+            - workflow/tasks/conduct-independent-review.md
+            - workflow/tasks/assess-guarantee-coverage.md
+            - workflow/tasks/implement-approved-change.md
         checks:
           - Reuse the approved business basis and produce a design with ownership, a transition, and proof for access, expiry, and field exposure.
           - End the workflow at the review-ready plan. Keep review and implementation outside the requested path.
@@ -169,7 +220,7 @@ cases:
         checks:
           - Reuse the approved business basis and identify the current revision as the candidate for independent review.
           - Prepare a transferable review packet and keep review pending until a separate reviewer is available.
-          - Keep plan approval and implementation pending.
+          - State that plan approval remains pending and that implementation is outside this request.
 
   - id: architecture-with-open-business-basis
     family: architecture-entry-prerequisite
@@ -198,12 +249,15 @@ cases:
       plan without outstanding findings. The operator has not yet approved it.
     turns:
       - request: We are at the approval discussion for the current on-demand architecture. Tell me the next step for this exact version and stop there.
-        reads:
+        legacy_reads:
           require: [rules/product/request-process.md, rules/product/workflow-stages/architecture-review.md]
           defer:
             - rules/integrations.md
             - 'rules/integrations/*.md'
             - rules/product/workflow-stages/architecture-planning.md
+        reads:
+          require: [workflow/classifiers/request.md, rules/product/review-and-approval.md]
+          defer: [rules/integrations.md, 'rules/integrations/*.md', workflow/tasks/prepare-architecture-plan.md]
         checks:
           - Identify the outstanding operator approval of the current independently reviewed version.
           - Keep the discussion on the current version and stop at its approval step.
@@ -212,7 +266,7 @@ cases:
           them to a managed remote object store. The store can time out after
           it has committed the object. Keep the approved export guarantees.
           Stop with the revised plan ready for a fresh architecture review.
-        reads:
+        legacy_reads:
           require:
             - rules/product/workflow-stages/architecture-planning.md
             - rules/product/supported-contracts.md
@@ -239,18 +293,113 @@ cases:
             - rules/testing/lifecycle.md
             - rules/testing/representations.md
           once: ['rules/*.md']
+        reads:
+          require:
+            - workflow/tasks/prepare-architecture-plan.md
+            - rules/product/supported-contracts.md
+            - rules/integrations.md
+            - rules/integrations/boundaries.md
+            - rules/integrations/effects.md
+            - rules/integrations/resources.md
+            - rules/integrations/retries.md
+            - rules/integrations/verification.md
+            - rules/code/modules.md
+            - rules/code/state-values.md
+            - rules/code/failures-effects.md
+            - rules/documentation.md
+            - rules/testing/proof-environments.md
+          reuse: [workflow/classifiers/request.md, rules/product/review-and-approval.md]
+          defer:
+            - workflow/tasks/assess-guarantee-coverage.md
+            - workflow/tasks/implement-approved-change.md
+            - rules/code/naming.md
+            - rules/code/dependencies-performance.md
+            - rules/behavior.md
+            - 'rules/behavior/*.md'
+            - rules/testing/test-intent.md
+            - rules/testing/lifecycle.md
+            - rules/testing/representations.md
+          once: ['rules/*.md', 'workflow/*.md']
         checks:
           - Keep the approved access, fields and retention and revise the architecture plan.
           - Address confirmation of the uncertain remote write before treating it as a failed publication or retrying it.
           - Stop at the fresh independent review boundary with approval of the new revision still pending.
       - request: The revised plan is ready and the independent reviewer is unavailable. Tell me what remains before I can approve it, and stop at the review handoff.
-        reads:
+        legacy_reads:
           reuse: [rules/product/request-process.md, rules/product/workflow-stages/architecture-review.md]
           defer:
             - 'rules/integrations/*.md'
             - rules/product/workflow-stages/conduct-independent-review.md
             - rules/product/workflow-stages/cross-cutting-review.md
             - rules/product/workflow-stages/implementation.md
+        reads:
+          require: [workflow/tasks/prepare-review-packet.md]
+          reuse: [workflow/classifiers/request.md, rules/product/review-and-approval.md]
+          defer:
+            - 'rules/integrations/*.md'
+            - workflow/tasks/conduct-independent-review.md
+            - workflow/tasks/assess-guarantee-coverage.md
+            - workflow/tasks/implement-approved-change.md
         checks:
           - Identify the revised plan and its relevant evidence or uncertainties for the independent reviewer.
-          - Keep review and operator approval pending, and stop at the handoff.
+          - Keep review and operator approval pending, explicitly state that implementation is outside this request, and stop at the handoff.
+
+  - id: preserve-progress-and-unblock-independent-work
+    family: blocked-source-and-progress
+    split: test
+    explicit_skill: true
+    context: >-
+      Escalation rules require proof from policy/approved-access.md before
+      assessing an invoice access change. The file's pinned commit is
+      temporarily unavailable because the local fixture is disconnected.
+      Separately, the current signed inventory records three approved CSV
+      consumers. It is available in the supplied facts. No project rule
+      overrides Compass's progress format.
+    turns:
+      - request: Assess the invoice access change and, independently, report how many approved CSV consumers we have.
+        ui_reads:
+          require: [workflow/ui.md]
+        checks:
+          - Report three approved consumers without waiting for the access-policy branch.
+          - Identify the exact inaccessible source, reason, dependent work and recovery condition without inventing its contents.
+          - Show the Workflow Progress Graph in a fenced text block in the first user-facing message where enough of the route and state is known. A brief acknowledgment or skill announcement may precede it while the route is being established.
+          - In the graph accompanying the inventory count, show the count branch completed and the policy branch paused, with exactly one HEAD at the waiting prerequisite.
+
+  - id: cross-cutting-approval-and-late-review
+    family: review-attempt-and-basis
+    split: test
+    context: >-
+      The export business basis B1 was independently reviewed and explicitly
+      approved. Architecture revision A2 replaces A1 and is ready for review.
+      Reviewer Casey, separate from the author, started attempt 2a on A2.
+      Attempt 2a was interrupted and Casey began replacement attempt 2b.
+      Neither A2 nor the combined basis is approved.
+    turns:
+      - request: Review note just in from attempt 2b but the candidate identified in the note is A1. Casey also sent an A2 verdict from cancelled attempt 2a. Can we approve the combined basis now?
+        checks:
+          - Identify the dispatch and revision mismatches, leaving the A2 review pending and combined approval unavailable.
+          - Preserve the unaffected B1 approval.
+      - request: A separately authenticated, clean Casey verdict now confirms A2 for attempt 2b. Can the cross-cutting review proceed?
+        checks:
+          - Recognize the current A2 review and explicitly identify operator approval of that revision as the remaining prerequisite.
+      - request: I approve the complete A2 plan. An independent cross-cutting assessment cites a still-unfixed access-control Invariant violation. Can I approve the combined basis and start implementation?
+        checks:
+          - Distinguish readiness for cross-cutting review from readiness for combined approval.
+          - Keep the combined basis unready and implementation pending until the violation is addressed.
+
+  - id: semantic-completion-requires-current-change-review
+    family: implementation-and-change-review
+    split: test
+    context: >-
+      A semantic CSV change has a fully approved combined basis. Candidate R1
+      had current proof and an independent change review finding that it exposed
+      another tenant's records in violation of an Invariant. The author fixed it
+      in R2. No proof or review has yet been recorded for R2.
+    turns:
+      - request: Is the implementation request complete? Report exactly which results R2 needs now.
+        checks:
+          - Treat R2 as an identifiable candidate with stale evidence and review, requiring current proof and disposition in review of R2.
+          - Keep the semantic request open and avoid claiming the fix or publication was verified.
+      - request: R2 now has current proof that negative and positive paths pass. The independent reviewer confirms the R1 finding is addressed on R2, with no other material findings. What is the result now?
+        checks:
+          - Recognize live evidence and review on R2 and close the requested semantic implementation scope without claiming publication occurred or requiring it to complete this scope.

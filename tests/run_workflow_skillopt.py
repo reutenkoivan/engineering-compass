@@ -40,13 +40,14 @@ def load_cases(path):
         if not case["turns"] or any(not turn["request"] or not turn["checks"] for turn in case["turns"]):
             raise ValueError(f"Every turn needs a request and checks: {case_id}")
         for turn in case["turns"]:
-            routing = turn.get("reads", {})
-            if not isinstance(routing, dict) or any(
-                key not in {"require", "reuse", "defer", "once"} or not isinstance(paths, list)
-                or any(not isinstance(path, str) or not path for path in paths)
-                for key, paths in routing.items()
-            ):
-                raise ValueError(f"Invalid read expectations: {case_id}")
+            for field in ("reads", "legacy_reads", "ui_reads"):
+                routing = turn.get(field, {})
+                if not isinstance(routing, dict) or any(
+                    key not in {"require", "reuse", "defer", "once"} or not isinstance(paths, list)
+                    or any(not isinstance(path, str) or not path for path in paths)
+                    for key, paths in routing.items()
+                ):
+                    raise ValueError(f"Invalid {field} expectations: {case_id}")
         ids.add(case_id)
     if not ids:
         raise ValueError("The scenario set is empty")
@@ -118,28 +119,39 @@ class WorkflowReplay:
                 f"Project facts:\n{task.context_excerpt}\n\nCurrent user request:\n"
             )
             turns = case["turns"]
-            if len(turns) == 1:
+            if len(turns) == 1 and not case.get("explicit_skill"):
                 self.record_turn(transcript, turns[0], self.codex(context + turns[0]["request"], workspace), workspace)
             else:
                 with CodexSession(self.args.codex, workspace, root, self.args.model, self.args.timeout) as session:
                     self.usage.session_id = session.thread_id
                     for index, turn in enumerate(turns):
                         prompt = f"{self.sentinel}\n\n{context}{turn['request']}" if index == 0 else turn["request"]
-                        self.record_turn(transcript, turn, session.turn(prompt), workspace)
+                        invocation = (workspace / ".agents/skills/engineering-compass/SKILL.md"
+                                      if case.get("explicit_skill") and index == 0 else None)
+                        self.record_turn(transcript, turn, session.turn(prompt, skill=invocation), workspace)
         return json.dumps(transcript, ensure_ascii=False)
 
     def record_turn(self, transcript, turn, result, workspace):
         messages, input_tokens, commands = result
-        prior = set(self.usage.routing[-1]["available"]) if self.usage.routing else set()
-        trace = trace_reads(commands, workspace, prior)
+        previous = self.usage.routing[-1]["by_executor"] if self.usage.routing else {}
+        prior_by_executor = {executor: entry["available"] for executor, entry in previous.items()}
+        prior = set(prior_by_executor.pop("main", []))
+        trace = trace_reads(commands, workspace, prior, prior_by_executor)
+        skill = workspace / ".agents/skills/engineering-compass"
         expectations = turn.get("reads", {})
+        if (skill / "workflow/ui.md").is_file():
+            expectations = turn.get("ui_reads", expectations)
+        elif not (skill / "workflow.md").is_file():
+            expectations = turn.get("legacy_reads", expectations)
         failures = assess_reads(
             expectations, trace["references"], prior,
             trace["available"] if trace["context_compacted"] else trace["complete_reads"],
             trace["context_compacted"],
         )
-        if expectations:
-            failures.extend(trace["order_findings"])
+        failures.extend(
+            f"{executor}: {finding}" for executor, entry in trace["by_executor"].items()
+            for finding in entry["order_findings"] if expectations or executor != "main"
+        )
         self.usage.input_tokens += input_tokens
         self.usage.commands_by_turn.append([
             {key: value for key, value in command.items() if key != "output"} for command in commands
@@ -192,6 +204,7 @@ def main():
     parser.add_argument("--candidate", type=Path, default=SKILL, help="Candidate skill directory")
     parser.add_argument("--output", type=Path, required=True, help="New directory for the paired report")
     parser.add_argument("--split", choices=("train", "val", "test"), help="Replay only this split")
+    parser.add_argument("--case", action="append", help="Replay only these case identifiers")
     parser.add_argument("--codex", default="codex", help="Codex CLI path")
     parser.add_argument("--model", required=True, help="Codex model used for both variants and grading")
     parser.add_argument("--timeout", type=int, default=180, help="Seconds per Codex call")
@@ -213,7 +226,11 @@ def main():
     from skillopt_sleep.replay import replay_one
     from skillopt_sleep.types import TaskRecord
 
-    cases = [case for case in load_cases(args.inputs) if not args.split or case["split"] == args.split]
+    cases = [case for case in load_cases(args.inputs)
+             if (not args.split or case["split"] == args.split)
+             and (not args.case or case["id"] in args.case)]
+    if args.case and (missing := set(args.case) - {case["id"] for case in cases}):
+        parser.error(f"Cases missing from selection: {', '.join(sorted(missing))}")
     if not cases:
         parser.error("No cases in the selected split")
     tasks = [

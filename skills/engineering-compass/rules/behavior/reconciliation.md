@@ -2,8 +2,11 @@
 
 ## Implementation and reconciliation
 
-For an agreed behavior change, use:
-**plan → target MD → implementation and tests → checks → reconciliation**.
+For an agreed behavior change, the approved plan establishes the expected
+target, and target MD identifies the guarantee for dependent implementation
+and tests. Current checks on the actual implementation supply the proof for
+reconciliation. Use the applicable contextual choices below for work on only
+part of that basis.
 Independent project evidence obligations remain effective. Identify the
 affected Scenario and Checks and establish the accepted guarantee from its
 canonical owner. Classify changes to Test or Todo evidence and assessments of

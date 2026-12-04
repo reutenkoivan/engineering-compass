@@ -8,10 +8,11 @@ from time import monotonic
 
 
 class CodexSession:
-    def __init__(self, executable, workspace, state_dir, model, timeout):
+    def __init__(self, executable, workspace, state_dir, model, timeout, sandbox="read-only"):
         self.workspace = workspace
         self.model = model
         self.timeout = timeout
+        self.sandbox = sandbox
         self.command = [
             executable, "app-server", "--listen", "stdio://", "--disable", "hooks",
             "-c", 'web_search="disabled"', "-c", "mcp_servers={}",
@@ -33,10 +34,11 @@ class CodexSession:
             self._request("initialize", {"clientInfo": {"name": "compass-workflow", "version": "1.0.0"}})
             self._write({"method": "initialized"})
             result = self._request("thread/start", {
-                "cwd": str(self.workspace), "model": self.model, "sandbox": "read-only",
+                "cwd": str(self.workspace), "model": self.model, "sandbox": self.sandbox,
                 "approvalPolicy": "never", "ephemeral": True,
             })
             self.thread_id = result["thread"]["id"]
+            self.actual_model = result.get("model")
         except BaseException:
             self.__exit__(None, None, None)
             raise
@@ -93,40 +95,68 @@ class CodexSession:
             if notifications is not None:
                 notifications.append(event)
 
-    def turn(self, prompt):
+    def turn(self, prompt, skill=None):
         deadline = monotonic() + self.timeout
         events = []
         before = self.input_tokens
+        inputs = [{"type": "text", "text": prompt, "text_elements": []}]
+        if skill is not None:
+            inputs.append({"type": "skill", "name": skill.parent.name, "path": str(skill)})
         result = self._request("turn/start", {
             "threadId": self.thread_id, "effort": "low",
-            "input": [{"type": "text", "text": prompt, "text_elements": []}],
+            "input": inputs,
         }, events, deadline)
         turn_id = result["turn"]["id"]
         messages, commands = [], []
+        self.last_call_input_tokens = []
+        usage = {}
         while True:
             event = events.pop(0) if events else self._receive(deadline)
             params = event.get("params", {})
-            if params.get("threadId") != self.thread_id:
+            executor = params.get("threadId")
+            if not executor:
                 continue
+            primary = executor == self.thread_id
             method = event.get("method")
-            if method == "turn/completed" and params["turn"]["id"] == turn_id:
+            if primary and method == "turn/completed" and params["turn"]["id"] == turn_id:
                 if params["turn"]["status"] != "completed" or not messages:
                     raise RuntimeError(f"Codex turn finished with status {params['turn']['status']} and no usable result")
+                if sum(self.last_call_input_tokens) != self.input_tokens - before:
+                    self.last_call_input_tokens = None
                 return messages, self.input_tokens - before, commands
-            if params.get("turnId") != turn_id:
+            if primary and params.get("turnId") != turn_id:
                 continue
             if method == "thread/tokenUsage/updated":
-                self.input_tokens = params["tokenUsage"]["total"]["inputTokens"]
-            elif method == "item/completed":
+                token_usage = params["tokenUsage"]
+                total = token_usage["total"]["inputTokens"]
+                if primary and total > self.input_tokens:
+                    self.last_call_input_tokens.append(token_usage.get("last", {}).get("inputTokens", 0))
+                    self.input_tokens = total
+                elif not primary and total != usage.get(executor):
+                    usage[executor] = total
+                    commands.append({"event": "token_usage", "executor": executor,
+                                     "turn": params.get("turnId"), "input_tokens_total": total})
+            elif method in {"item/started", "item/completed"}:
                 item = params["item"]
-                if item["type"] == "agentMessage":
+                if item["type"] == "collabAgentToolCall":
+                    commands.append({"event": "collaboration", **attribution, "call": item})
+                    continue
+                if method != "item/completed":
+                    continue
+                attribution = {} if primary else {"executor": executor, "turn": params.get("turnId")}
+                if item["type"] == "agentMessage" and primary:
                     messages.append(item["text"])
+                elif item["type"] == "agentMessage":
+                    commands.append({"event": "executor_result", **attribution, "text": item["text"]})
                 elif item["type"] == "commandExecution":
                     commands.append({
+                        **attribution,
                         "command": item["command"], "exit_code": item["exitCode"],
                         "read_paths": [action["path"] for action in item["commandActions"]
                                        if action["type"] == "read"],
                         "cwd": item["cwd"], "output": item["aggregatedOutput"],
                     })
                 elif item["type"] == "contextCompaction":
-                    commands.append({"event": "context_compaction"})
+                    commands.append({"event": "context_compaction", **attribution})
+                elif item["type"] == "subAgentActivity":
+                    commands.append({"event": "executor_activity", **attribution, "activity": item})

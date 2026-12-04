@@ -2,6 +2,9 @@
 
 Engineering Compass routes web development work to the engineering rules that
 apply, from defining product behavior to delivering and verifying changes.
+The request classifier selects atomic tasks for the requested result, and the
+[workflow](skills/engineering-compass/workflow.md) dispatches them with the
+required context.
 
 ## Install the Codex plugin
 

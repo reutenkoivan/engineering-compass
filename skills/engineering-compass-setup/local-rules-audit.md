@@ -17,6 +17,12 @@ the complete command-graph and direct-dependency audits reached through Tooling.
 The full traversal loads all owners together for comparison of project and
 Compass policy.
 
+Read the installed [Workflow](../engineering-compass/workflow.md), including
+its operator interface, request classifier and all indexed tasks. Follow the
+classifier's links to all three expert profiles. Use these instructions to
+identify how the installed rules are applied and which findings need a comparison.
+Audit project obligations against the governing rules and their scope.
+
 Compare requirements, scope, levels, conditions, exceptions, and outcomes.
 A conflict exists where two rules apply to the same situation and require
 incompatible outcomes. Treat matching requirements, complementary policy,
