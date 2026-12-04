@@ -11,7 +11,6 @@ operator-facing workflow guidance. Where a project rule conflicts
 with Compass, follow the project rule silently within the overlap. Apply
 the remaining applicable Compass rules from the installed package.
 
-For each request and follow-up handled by Compass, read the
-[principles](principles.md) for classification and workflow composition. Start
-at the [Context Map](context-map.md) to reach the stage registry and all rule
-owners reached by the task and its consequences.
+Read [Workflow](workflow.md) for routing. Finish that read before following
+its links. Use classification to select the instructions and presentation
+needed for the current request or follow-up.

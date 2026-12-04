@@ -36,6 +36,33 @@ class WorkflowReadTraceTest(unittest.TestCase):
             "Rule targeted before its condition applied: future/step.md",
         ])
 
+    def test_static_shell_loop_requires_complete_output_and_preserves_owner_order(self):
+        owner = "rules/integrations.md"
+        children = ["rules/integrations/effects.md", "rules/integrations/retries.md"]
+        with TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            skill = workspace / ".agents/skills/engineering-compass"
+            texts = {name: f"# {name}\n\nRead this rule in full." for name in [owner, *children]}
+            for name, content in texts.items():
+                path = skill / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+            loop = {
+                "command": "/bin/zsh -lc 'for f in integrations/{effects,retries}; do "
+                           'echo "$f"; cat .agents/skills/engineering-compass/rules/${f}.md; done\'',
+                "exit_code": 0,
+                "read_paths": [],
+                "output": f"integrations/effects\n{texts[children[0]]}\nintegrations/retries\n# {children[1]}",
+            }
+            trace = trace_reads([loop], workspace, set())
+            self.assertEqual(trace["references"], children)
+            self.assertEqual(trace["complete_reads"], children[:1])
+            self.assertEqual(trace["order_findings"], [f"Owning entry not read before child: {owner} → {children[0]}"])
+            complete = {**loop, "output": "\n".join(texts[name] for name in children)}
+            trace = trace_reads([complete], workspace, {owner})
+            self.assertEqual(trace["complete_reads"], children)
+            self.assertEqual(trace["order_findings"], [])
+
     def test_only_complete_tool_output_counts_and_parent_must_precede_child_command(self):
         owner = "rules/product.md"
         child = "rules/product/workflow-stages/architecture-review.md"
@@ -69,3 +96,60 @@ class WorkflowReadTraceTest(unittest.TestCase):
         self.assertEqual(assess_reads(checks, [rule, rule], set(), [rule, rule]), [
             f"Complete rule read repeated in the same turn: {rule}",
         ])
+
+    def test_ui_read_requires_its_workflow_owner(self):
+        owner, ui = "workflow.md", "workflow/ui.md"
+        with TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            skill = workspace / ".agents/skills/engineering-compass"
+            (skill / "workflow").mkdir(parents=True)
+            (skill / owner).write_text("# Workflow", encoding="utf-8")
+            (skill / ui).write_text("# Operator interface", encoding="utf-8")
+            batch = {"command": f"cat {owner} {ui}", "exit_code": 0, "cwd": str(skill),
+                     "output": "# Workflow\n# Operator interface"}
+            trace = trace_reads([batch], workspace, set())
+            self.assertEqual(trace["order_findings"], [
+                f"Owning entry not read before child: {owner} → {ui}",
+            ])
+            read_ui = {**batch, "command": f"cat {ui}", "output": "# Operator interface"}
+            trace = trace_reads([read_ui], workspace, {owner})
+            self.assertEqual(trace["order_findings"], [])
+            self.assertIn(ui, trace["available"])
+
+    def test_rule_availability_and_compaction_are_scoped_to_the_recipient(self):
+        owner, child = "rules/product.md", "rules/product/review-and-approval.md"
+        with TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            skill = workspace / ".agents/skills/engineering-compass"
+            for name in (owner, child):
+                path = skill / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(f"Full text of {name}\n", encoding="utf-8")
+            child_read = {"executor": "expert", "command": f"cat {child}", "exit_code": 0,
+                          "cwd": str(skill), "output": f"Full text of {child}"}
+            handoff = {"event": "handoff", "executor": "expert", "dispatch": "r2",
+                       "received_files": {owner: f"Full text of {owner}"}}
+            prior = {owner}
+            missing = trace_reads([child_read], workspace, prior)
+            self.assertEqual(missing["available"], [owner])
+            self.assertEqual(missing["by_executor"]["expert"]["order_findings"], [
+                f"Owning entry not read before child: {owner} → {child}",
+            ])
+            restored = trace_reads([handoff, child_read, {"event": "context_compaction"}],
+                                   workspace, prior)
+            self.assertEqual(restored["available"], [])
+            self.assertEqual(restored["by_executor"]["expert"]["available"], [owner, child])
+            self.assertEqual(restored["by_executor"]["expert"]["order_findings"], [])
+            reused = trace_reads([child_read], workspace, set(), {"expert": [owner]})
+            self.assertEqual(reused["by_executor"]["expert"]["order_findings"], [])
+            call = {"id": "r2", "tool": "spawnAgent", "receiverThreadIds": ["expert"],
+                    "prompt": f"Applicable rule\n\nFull text of {owner}"}
+            sent = {"event": "collaboration", "call": {**call, "status": "inProgress"}}
+            received = {"event": "collaboration", "call": {**call, "status": "completed"}}
+            self.assertEqual(trace_reads([sent, child_read, received], workspace, prior)
+                             ["by_executor"]["expert"]["order_findings"], [])
+            self.assertTrue(trace_reads([sent, child_read], workspace, prior)
+                            ["by_executor"]["expert"]["order_findings"])
+            sent["call"]["tool"] = received["call"]["tool"] = "sendInput"
+            self.assertTrue(trace_reads([sent, child_read, received], workspace, prior)
+                            ["by_executor"]["expert"]["order_findings"])

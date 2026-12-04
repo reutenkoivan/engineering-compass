@@ -1,4 +1,4 @@
-# Structural refactoring workflow
+# Refactoring preservation
 
 ## Establish the baseline and preservation target
 
