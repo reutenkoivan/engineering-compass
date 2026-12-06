@@ -69,13 +69,15 @@ Setup for affected project changes.
 Require `Validate plugin` on an up-to-date PR. The owner confirms its
 tested merge, merges the reviewed head, and verifies the resulting
 `main` commit before creating its version tag. Release and delivery are
-separate owner operations. The channel advances to the tree built from the
-published tag against the expected previous `release` SHA. After delivery,
-verify the package on the channel before updating installed copies.
+separate owner operations. Prepare the package from the published tag
+against the expected previous `release` SHA and open a delivery pull request
+into `release`. The owner checks the base and generated package and merges
+the exact reviewed head. Verify the merged package before updating installed
+copies.
 
 If publication or delivery stops, read the actual tag, Release and channel
-before repeating an action. A rollback is a new fast-forward channel commit
-for an earlier confirmed tag. Remove retired workflows and legacy script
+before repeating an action. A rollback is a delivery pull request for an
+earlier confirmed tag. Remove retired workflows and legacy script
 entry points after confirmed delivery and verification, once active callers
 have moved.
 

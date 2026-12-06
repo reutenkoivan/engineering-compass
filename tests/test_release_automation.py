@@ -44,6 +44,8 @@ class ReleaseAutomationTest(unittest.TestCase):
 
         self.published = {"v0.1.0"}
         self.created = []
+        self.delivery_prs = {}
+        self.delivery_pr_creates = 0
         self.immutable_releases = True
         self.native_run = release.run
         provider = patch.multiple(release, github_api=self.github_api, run=self.run_command)
@@ -81,6 +83,19 @@ class ReleaseAutomationTest(unittest.TestCase):
         self.git("push", "-q", "origin", "main")
         return self.git("rev-parse", "HEAD")
 
+    def seed_channel(self):
+        tree = release.channel_tree(self.base, "v0.1.0")
+        channel = self.git("commit-tree", tree, "-p", self.base, "-m", "Initial channel")
+        self.git("push", "-q", "origin", f"{channel}:{release.CHANNEL}")
+        return channel
+
+    def merge_delivery_pr(self, base, head):
+        self.assertEqual(release.remote_commit(release.CHANNEL), base)
+        tree = self.git("rev-parse", f"{head}^{{tree}}")
+        merge = self.git("commit-tree", tree, "-p", base, "-p", head, "-m", "Merge delivery PR")
+        self.git("push", "-q", "origin", f"{merge}:{release.CHANNEL}")
+        return merge
+
     def github_api(self, path, *, missing_ok=False):
         if path == "immutable-releases":
             return {"enabled": self.immutable_releases}
@@ -96,8 +111,27 @@ class ReleaseAutomationTest(unittest.TestCase):
             self.git("ls-remote", "--exit-code", "origin", f"refs/tags/{args[3]}")
             self.created.append(args[3])
             self.published.add(args[3])
-        else:
-            return self.native_run(*args, **options)
+            return None
+        if args[:2] == ("gh", "pr"):
+            self.assertEqual(args[args.index("--repo") + 1], f"github.com/{release.REPOSITORY}")
+            self.assertEqual(args[args.index("--base") + 1], "release")
+            branch = args[args.index("--head") + 1]
+            if args[2] == "create":
+                self.assertIn("--draft", args)
+                self.assertNotIn(branch, self.delivery_prs)
+                head = release.remote_commit(f"refs/heads/{branch}")
+                self.assertIsNotNone(head)
+                self.delivery_pr_creates += 1
+                self.delivery_prs[branch] = {
+                    "headRefOid": head,
+                    "isCrossRepository": False,
+                    "url": f"https://github.com/{release.REPOSITORY}/pull/{self.delivery_pr_creates}",
+                }
+                return subprocess.CompletedProcess(args, 0, "", "")
+            self.assertEqual(args[2], "list")
+            pulls = [self.delivery_prs[branch]] if branch in self.delivery_prs else []
+            return subprocess.CompletedProcess(args, 0, json.dumps(pulls), "")
+        return self.native_run(*args, **options)
 
     def test_docs_only_does_not_produce_a_candidate(self):
         self.write("README.md", "Only the documentation changed.\n")
@@ -124,7 +158,7 @@ class ReleaseAutomationTest(unittest.TestCase):
         commit = self.merge_release()
         self.git("push", "-q", "origin", f"{commit}:refs/tags/v0.2.0")
         with self.assertRaisesRegex(ValueError, "confirmed published"):
-            release.deliver("v0.2.0", "missing")
+            release.prepare_delivery("v0.2.0", "missing")
         release.publish(commit)
         release.publish(commit)
         self.assertEqual(self.created, ["v0.2.0"])
@@ -155,20 +189,34 @@ class ReleaseAutomationTest(unittest.TestCase):
             release.publish(draft)
         self.assertEqual(self.created, [])
 
-    def test_release_branch_rollback_uses_the_current_head(self):
+    def test_delivery_and_rollback_pass_through_a_pr(self):
         commit = self.merge_release()
         release.publish(commit)
-        release.deliver("v0.1.0", "missing")
-        initial_channel = release.remote_commit(release.CHANNEL)
-        release.deliver("v0.2.0", initial_channel)
-        next_channel = release.remote_commit(release.CHANNEL)
-        self.assertEqual(self.git("rev-parse", f"{next_channel}^"), initial_channel)
+        initial_channel = self.seed_channel()
+        release.prepare_delivery("v0.1.0", initial_channel)
+        self.assertEqual(self.delivery_pr_creates, 0)
+
+        release.prepare_delivery("v0.2.0", initial_channel)
+        release.prepare_delivery("v0.2.0", initial_channel)
+        self.assertEqual(self.delivery_pr_creates, 1)
+        self.assertEqual(release.remote_commit(release.CHANNEL), initial_channel)
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            release.verify_delivery("v0.2.0", initial_channel)
+        head = self.delivery_prs[f"codex/deliver/v0.2.0-{initial_channel}"]["headRefOid"]
+        self.assertEqual(self.git("rev-parse", f"{head}^"), initial_channel)
+        next_channel = self.merge_delivery_pr(initial_channel, head)
+        release.verify_delivery("v0.2.0", next_channel)
+
         with self.assertRaisesRegex(ValueError, "Expected release head"):
-            release.deliver("v0.1.0", initial_channel)
+            release.prepare_delivery("v0.1.0", initial_channel)
+        self.assertEqual(self.delivery_pr_creates, 1)
+        release.prepare_delivery("v0.1.0", next_channel)
+        self.assertEqual(self.delivery_pr_creates, 2)
         self.assertEqual(release.remote_commit(release.CHANNEL), next_channel)
-        release.deliver("v0.1.0", next_channel)
-        rollback = release.remote_commit(release.CHANNEL)
-        self.assertEqual(self.git("rev-parse", f"{rollback}^"), next_channel)
+        rollback_head = self.delivery_prs[f"codex/deliver/v0.1.0-{next_channel}"]["headRefOid"]
+        self.assertEqual(self.git("rev-parse", f"{rollback_head}^"), next_channel)
+        rollback = self.merge_delivery_pr(next_channel, rollback_head)
+        release.verify_delivery("v0.1.0", rollback)
         self.assertEqual(self.git("rev-parse", f"{rollback}:skills"), self.git("rev-parse", f"{self.base}:skills"))
         catalog = json.loads(self.git("show", f"{rollback}:{release.CATALOG}"))
         self.assertEqual(catalog["plugins"][0]["source"], {
