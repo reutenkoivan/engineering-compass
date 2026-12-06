@@ -17,22 +17,21 @@ or accept a requirement change, not deletion/exclusion/skip. Report passed, fail
 pending, skipped and unexecuted separately, even for one Check. Stale models, defects,
 missing proof and unknown results differ. No status MD/coverage registry is required.
 
-## Maintain evidence
+## Reconcile evidence
 
-**Invariant:** Scenario-tree changes and Test changes independently trigger maintenance,
-even with an unchanged tree. Preserve guarantees and truthful completion.
-**Default:** reconcile the affected responsibility:
+**Invariant:** either a Scenario-tree change or a Test change independently
+triggers evidence maintenance. Preserve accepted guarantees and truthful
+completion. **Default:** review the affected guarantees and conditions,
+prerequisites, neighbors, resources, consumers and supported environments.
+Determine the affected declarations and evidence by meaning and references.
 
-1. Establish changed guarantees/conditions, prerequisites, neighbors, resources,
-   consumers and supported environments.
-2. Search definitions/references and semantic dependents beyond literal IDs.
-3. Retain/change/replace/remove/add evidence preserving guarantees and distinguishing
-   regressions; equal IDs/counts, green runs or higher seams alone justify no removal.
-4. Reconcile MD references, declarations, Cases, observations, preparation, environments
-   and layout. Behavior requires MD updates before changed behavior's
-   implementation; cosmetic test refactors invent no MD change.
-5. Verify native collection after declaration/layout/discovery changes and execute
-   sufficient affected proof. Keep project gates; narrow checks waive none and imply
-   no manual repository-wide ritual on every edit.
-6. Remove obsolete support/data/references/Todos. Unknown use proves no obsolescence. Record gaps without a permanent mapping registry.
+A replacement preserves every relevant guarantee, condition, environment and
+distinguishing regression. Equal IDs, counts and green runs do not establish
+that property alone. Reconcile declarations, Cases, preparation, observations,
+environments and layout with the canonical model. Changed behavior needs its
+target Markdown before implementation; a cosmetic Test change can keep it.
 
+Require native collection for affected declaration, layout or discovery
+changes, and enough executed evidence for affected guarantees. Preserve
+applicable project gates. Remove obsolete support, data, references and Todos
+with their consumers accounted for. Unknown use remains an open question.

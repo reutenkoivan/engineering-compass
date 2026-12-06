@@ -2,6 +2,18 @@
 
 ## Common verification and completion
 
+Establish the concrete defect or evidence gap before proposing tooling changes.
+For each affected guarantee, identify its defect, claim, actual invocation
+scope, and sufficient observation or pass criterion. Plan proof of the
+protected claim. Static checks establish the
+property they inspect. Native discovery establishes which inputs are selected.
+Build a candidate when outputs, entry resolution, generated files or compiled
+composition establish the claim. Run the actual command or applicable tests
+when execution, runtime behavior, status or fulfillment matters. Inspect the
+native packed or installed candidate when making delivery or consumer claims.
+Verify the actual condition and matching attempt for an external effect.
+Use the applicable project gate, and add evidence only for unresolved
+properties. Record the decisive observation and what it cannot establish.
 Readiness, collection, execution, build and publication prove different facts. Zero
 selected required tests or Todo is not executed proof; an empty scope may be valid
 under the actual command contract. Verify actual invocation and selected/result scope. Wrappers need no

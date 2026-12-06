@@ -7,17 +7,12 @@ universal executor. **Invariant:** wrappers preserve failure status, diagnostics
 evidence links; swallowed failures/trailing success messages cannot manufacture success.
 Verify argument forwarding; do not assume universal `--`. Finite checks use finite modes.
 
-During a full Setup audit, audit the **whole repository
-task graph**: root/package commands, runner configuration, hooks, CI and implicit
-invocation dependencies. Compare every edge with command policy; show current/recommended
-structure, missing/unnecessary/inconsistent prerequisites and concrete reasons. This
-differs from the direct-dependency audit. Later tasks inspect causal changes, not the
-whole graph by ritual.
-
 **Invariant:** edges implement approved policies and consumer guarantees through actual
 data, artifact, effect, readiness or separately approved admission reasons. Aggregate
 membership does not impose sequencing. Consumers do not copy upstream prerequisites;
-current configuration does not establish desired policy. Include missing/conflicting
+current configuration does not establish desired policy. For affected relations,
+check root and package invocations, runners, hooks, CI and implicit prerequisites
+at their native owners. Include missing/conflicting
 policies in the proposal before dependent changes.
 
 **Invariant:** before adding, removing or changing an effective dependency, obtain operator approval of
@@ -34,4 +29,3 @@ package dependencies do not automatically run upstream tests; broader delivery p
 has explicit scope. Missing prerequisites cannot yield successful dependent proof.
 Distinguish failed/interrupted/not-attempted work. Verify native graph/order/readiness
 without old `dist`; no perpetual clean build or graph framework is implied.
-

@@ -2,9 +2,25 @@
 
 Engineering Compass routes web development work to the engineering rules that
 apply, from defining product behavior to delivering and verifying changes.
-The request classifier selects atomic tasks for the requested result, and the
-[workflow](skills/engineering-compass/workflow.md) dispatches them with the
-required context.
+The request classifier organizes the needed result, scope and authority.
+[Workflow](skills/engineering-compass/workflow.md) chooses the path and sends
+the applicable rules and current inputs to the executor.
+
+## How Compass works
+
+![Requests become structured inputs. Workflow selects a task or local action with the applicable rules, receives its result, and resumes waiting branches on matching events.](docs/engineering-compass-workflow.svg)
+
+Ready branches can run an indexed task or an authorized local action.
+Each result returns to Workflow for reconciliation with the current scope,
+basis and evidence. A waiting branch resumes only on the event matching its
+prerequisite, subject and attempt. Other ready branches can continue.
+
+A task contract describes when to use the task, what it requires, how it runs,
+and what it produces. Find the contract for a particular result in the
+[task index](skills/engineering-compass/workflow.md#task-index).
+
+Project instructions take precedence where they overlap with and conflict with
+Compass rules.
 
 ## Install the Codex plugin
 
@@ -21,8 +37,7 @@ in the first step. In the desktop app, choose the Engineering Compass marketplac
 in the Plugins Directory and install the plugin. Start a new chat after installation.
 
 Compass is available globally after installation. Codex can select it for
-engineering tasks from its description. Project instructions take precedence
-where their requirements overlap with and conflict with Compass.
+engineering tasks from its description.
 
 ## Reconcile project rules
 

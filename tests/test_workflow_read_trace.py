@@ -57,7 +57,9 @@ class WorkflowReadTraceTest(unittest.TestCase):
             trace = trace_reads([loop], workspace, set())
             self.assertEqual(trace["references"], children)
             self.assertEqual(trace["complete_reads"], children[:1])
-            self.assertEqual(trace["order_findings"], [f"Owning entry not read before child: {owner} → {children[0]}"])
+            self.assertEqual(trace["order_findings"], [
+                f"Owning entry not read before child: {owner} → {child}" for child in children
+            ])
             complete = {**loop, "output": "\n".join(texts[name] for name in children)}
             trace = trace_reads([complete], workspace, {owner})
             self.assertEqual(trace["complete_reads"], children)
@@ -153,3 +155,38 @@ class WorkflowReadTraceTest(unittest.TestCase):
             sent["call"]["tool"] = received["call"]["tool"] = "sendInput"
             self.assertTrue(trace_reads([sent, child_read, received], workspace, prior)
                             ["by_executor"]["expert"]["order_findings"])
+
+    def test_split_components_require_order_and_current_source_bytes(self):
+        owner = "workflow.md"
+        classifier = "workflow/classifiers/request.md"
+        ui = "workflow/ui.md"
+        graph = "workflow/ui/progress-graph.md"
+        with TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            skill = workspace / ".agents/skills/engineering-compass"
+            texts = {name: f"# {name}" for name in (owner, classifier, ui, graph)}
+            for name, text in texts.items():
+                path = skill / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+
+            def read(*paths):
+                return {"command": "cat " + " ".join(paths), "cwd": str(skill), "exit_code": 0,
+                        "output": "\n".join(texts[path] for path in paths)}
+
+            message = {"event": "assistant_message", "text": "```text\n◆ Current step\n```"}
+            initial = trace_reads([read(owner), read(classifier, ui), message], workspace, {})
+            self.assertIn("The first classifier read must be in its own tool call", initial["order_findings"])
+            self.assertIn(f"Progress graph shown before full read: {graph}", initial["order_findings"])
+            partial = {**read(classifier, ui), "output": texts[classifier]}
+            same_batch = trace_reads([read(owner), partial], workspace, {})
+            self.assertEqual(same_batch["complete_reads"], [owner, classifier])
+            self.assertIn("The first classifier read must be in its own tool call", same_batch["order_findings"])
+            early = trace_reads([read(owner), {**read(ui), "output": "Partial interface"}], workspace, {})
+            self.assertIn(f"Owning entry not read before child: {classifier} → {ui}", early["order_findings"])
+            correct = trace_reads([read(owner), read(classifier), read(ui), read(graph), message], workspace, {})
+            self.assertEqual(correct["order_findings"], [])
+            (skill / graph).write_text("Changed graph procedure", encoding="utf-8")
+            resumed = trace_reads([message], workspace, correct["available_digests"])
+            self.assertNotIn(graph, resumed["available"])
+            self.assertEqual(resumed["order_findings"], [f"Progress graph shown before full read: {graph}"])

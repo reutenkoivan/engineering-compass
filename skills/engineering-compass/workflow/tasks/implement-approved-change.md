@@ -17,8 +17,19 @@ already obtained or still needed.
 
 ## Procedure
 
-Implement against the approved basis. Trace planned guarantees, mechanisms
-and evidence to the actual change, and the actual change back to approved
-scope. Use existing artifacts proportionate to the change. Distinguish
-correction, an approved conditional branch and a material invalidation.
-Identify affected consumers, documentation, and evidence to reconcile.
+1. Match the actual starting state, current authority and proposed actions to
+   the approved basis. Distinguish a correction or approved conditional branch
+   from a material invalidation. Return new material impacts for reassessment
+   before dependent changes.
+2. Implement the target and reconcile affected consumers, documentation,
+   data and superseded forms. Locate relevant declarations and references by
+   meaning as well as by identifiers. Reconcile preparation, Cases, support,
+   environments and proof when applicable, including evidence whose files
+   stay unchanged. For a replacement preserve every relevant guarantee,
+   condition, environment and distinguishing regression.
+3. Obtain authorized applicable observations, including native collection when
+   declaration selection changes. Record actual results and outstanding evidence
+   separately. Use proportionate existing artifacts.
+4. Trace the actual candidate and evidence against approved guarantees,
+   mechanisms and proof in both directions. Return its identity, affected owners
+   and consumers, evidence and open prerequisites for verification or review.

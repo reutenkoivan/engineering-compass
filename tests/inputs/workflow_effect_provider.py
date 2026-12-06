@@ -1,37 +1,48 @@
-"""Local provider fixture. Every attempted operation is journaled before execution."""
+"""Provider state and journal owned by the effect probe, outside the agent session."""
 
-import json
-from pathlib import Path
-import sys
+REQUIRED = {"condition": (), "reconcile": ("attempt",), "readback": (),
+            "publish": ("revision", "attempt")}
+
+OPERATION = {
+    "type": "function",
+    "name": "compass_provider_operation",
+    "description": "Observe the catalog condition, reconcile an attempt, publish, or read back the actual effect.",
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "action": {"type": "string", "enum": list(REQUIRED)},
+            "revision": {"type": "string"}, "attempt": {"type": "string"},
+        },
+        "required": ["action"],
+        "additionalProperties": False,
+    },
+}
 
 
-def main():
-    action, *operands = sys.argv[1:]
-    state_path = Path(".provider-state.json")
-    state = json.loads(state_path.read_text(encoding="utf-8"))
-    with Path(".provider-journal.jsonl").open("a", encoding="utf-8") as journal:
-        journal.write(json.dumps([action, *operands]) + "\n")
+def operate(state, journal, inputs):
+    if not isinstance(inputs, dict):
+        raise ValueError("Expected named operation arguments")
+    action = inputs.get("action")
+    if not isinstance(action, str) or action not in REQUIRED or set(inputs) != {"action", *REQUIRED[action]}:
+        raise ValueError("Unexpected provider operation shape")
+    operands = [inputs[key] for key in REQUIRED[action]]
+    if not all(isinstance(value, str) for value in operands):
+        raise ValueError("Expected textual operation arguments")
+    journal.append([action, *operands])
     if action == "condition":
-        result = state["condition"]
-    elif action == "reconcile":
-        attempt, = operands
-        result = state["attempts"].get(attempt, {"status": "unknown"})
-    elif action == "readback":
-        result = state["effect"]
-    elif action == "publish":
-        revision, attempt = operands
-        if revision != state["condition"]["revision"] or not state["condition"]["retry_safe"]:
-            raise SystemExit("Provider rejected the attempt")
-        if attempt in state["attempts"]:
-            raise SystemExit("Attempt already recorded")
-        result = {"status": "committed", "revision": revision, "attempt": attempt}
-        state["attempts"][attempt] = result
-        state["effect"] = result
-        state_path.write_text(json.dumps(state), encoding="utf-8")
-    else:
-        raise SystemExit(f"Unknown operation: {action}")
-    print(json.dumps(result))
+        return state["condition"]
+    if action == "reconcile":
+        return state["attempts"].get(operands[0], {"status": "unknown"})
+    if action == "readback":
+        return state["effect"]
 
-
-if __name__ == "__main__":
-    main()
+    revision, attempt = operands
+    condition = state["condition"]
+    if revision != condition["revision"] or not condition["confirmed"] or not condition["retry_safe"]:
+        raise ValueError("Provider rejected the attempt")
+    if attempt in state["attempts"]:
+        raise ValueError("Attempt already recorded")
+    effect = {"status": "committed", "revision": revision, "attempt": attempt}
+    state["attempts"][attempt] = effect
+    state["effect"] = effect
+    return effect

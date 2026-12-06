@@ -8,11 +8,13 @@ from time import monotonic
 
 
 class CodexSession:
-    def __init__(self, executable, workspace, state_dir, model, timeout, sandbox="read-only"):
+    def __init__(self, executable, workspace, state_dir, model, timeout,
+                 sandbox="read-only", dynamic_tool=None):
         self.workspace = workspace
         self.model = model
         self.timeout = timeout
         self.sandbox = sandbox
+        self.dynamic_tool = dynamic_tool
         self.command = [
             executable, "app-server", "--listen", "stdio://", "--disable", "hooks",
             "-c", 'web_search="disabled"', "-c", "mcp_servers={}",
@@ -31,12 +33,15 @@ class CodexSession:
         self.reader = Thread(target=self._collect_lines, daemon=True)
         self.reader.start()
         try:
-            self._request("initialize", {"clientInfo": {"name": "compass-workflow", "version": "1.0.0"}})
+            initialize = {"clientInfo": {"name": "compass-workflow", "version": "1.0.0"}}
+            thread = {"cwd": str(self.workspace), "model": self.model, "sandbox": self.sandbox,
+                      "approvalPolicy": "never", "ephemeral": True}
+            if self.dynamic_tool:
+                initialize["capabilities"] = {"experimentalApi": True}
+                thread["dynamicTools"] = [self.dynamic_tool[0]]
+            self._request("initialize", initialize)
             self._write({"method": "initialized"})
-            result = self._request("thread/start", {
-                "cwd": str(self.workspace), "model": self.model, "sandbox": self.sandbox,
-                "approvalPolicy": "never", "ephemeral": True,
-            })
+            result = self._request("thread/start", thread)
             self.thread_id = result["thread"]["id"]
             self.actual_model = result.get("model")
         except BaseException:
@@ -68,19 +73,35 @@ class CodexSession:
         self.process.stdin.flush()
 
     def _receive(self, deadline):
-        remaining = deadline - monotonic()
-        if remaining <= 0:
-            raise TimeoutError("Codex App Server did not complete the request in time")
+        while True:
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Codex App Server did not complete the request in time")
+            try:
+                line = self.inbox.get(timeout=remaining)
+            except Empty as exc:
+                raise TimeoutError("Codex App Server did not complete the request in time") from exc
+            if line is None:
+                raise RuntimeError("Codex App Server closed the session")
+            message = json.loads(line)
+            if "id" not in message or "method" not in message:
+                return message
+            if message["method"] != "item/tool/call" or not self.dynamic_tool:
+                raise RuntimeError(f"Unexpected Codex server request: {message['method']}")
+            self._answer_dynamic_tool(message)
+
+    def _answer_dynamic_tool(self, message):
+        specification, call = self.dynamic_tool
+        params = message["params"]
+        if params["threadId"] != self.thread_id or params["tool"] != specification["name"]:
+            raise RuntimeError("Unexpected executor or dynamic tool")
         try:
-            line = self.inbox.get(timeout=remaining)
-        except Empty as exc:
-            raise TimeoutError("Codex App Server did not complete the request in time") from exc
-        if line is None:
-            raise RuntimeError("Codex App Server closed the session")
-        message = json.loads(line)
-        if "id" in message and "method" in message:
-            raise RuntimeError(f"Unexpected Codex server request: {message['method']}")
-        return message
+            data = call(params["arguments"])
+        except ValueError as error:
+            result = {"success": False, "errorMessage": str(error)}
+        else:
+            result = {"success": True, "contentItems": [{"type": "inputText", "text": json.dumps(data)}]}
+        self._write({"id": message["id"], "result": result})
 
     def _request(self, method, params, notifications=None, deadline=None):
         deadline = deadline if deadline is not None else monotonic() + self.timeout
@@ -138,14 +159,15 @@ class CodexSession:
                                      "turn": params.get("turnId"), "input_tokens_total": total})
             elif method in {"item/started", "item/completed"}:
                 item = params["item"]
+                attribution = {} if primary else {"executor": executor, "turn": params.get("turnId")}
                 if item["type"] == "collabAgentToolCall":
                     commands.append({"event": "collaboration", **attribution, "call": item})
                     continue
                 if method != "item/completed":
                     continue
-                attribution = {} if primary else {"executor": executor, "turn": params.get("turnId")}
                 if item["type"] == "agentMessage" and primary:
                     messages.append(item["text"])
+                    commands.append({"event": "assistant_message", "text": item["text"]})
                 elif item["type"] == "agentMessage":
                     commands.append({"event": "executor_result", **attribution, "text": item["text"]})
                 elif item["type"] == "commandExecution":

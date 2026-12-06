@@ -7,11 +7,11 @@ ownership, invariants or non-obvious consequences without a documentation quota.
 at its stable owner, not mere public visibility. **Invariant:** branch/expression/
 workaround rationale stays adjacent.
 Preserve contract tags and type-bearing JS JSDoc without repeating TS parameters/
-returns. **Default:** apply the rationale principle to narrative comments
+returns. **Default:** preserve the decision driver, choice and consequence in narrative comments where needed
 and remove stale rationale. Deprecation
 text does not authorize compatibility code.
 
-When working on code comments, include function extraction for comments in the
-classification, including in a comment-only edit. Treat any type or code
+When working on code comments, apply the [Code extraction invariant](../code.md)
+including for a comment-only edit. Treat any type or code
 contract that a comment or JSDoc defines or changes as an affected code
 responsibility.

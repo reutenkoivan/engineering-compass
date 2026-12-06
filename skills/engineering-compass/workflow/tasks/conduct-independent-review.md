@@ -3,7 +3,10 @@
 ## Use when
 
 The operator or applicable rules require a separate assessment of a
-specific candidate.
+specific proposal or existing change and the endpoint is findings against the
+stated criteria. A standalone review may take place before approval of an
+implementation basis; mark the basis gap for acceptance of any implementation.
+Use Review change for the approved-basis implementation result.
 
 ## Requires
 
