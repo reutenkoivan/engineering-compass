@@ -3,11 +3,9 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
 from typing import NamedTuple
 
 
@@ -17,8 +15,10 @@ UPDATE = "skills/engineering-compass-update"
 RELEASE_MAP = f"{UPDATE}/release-map.md"
 PACKAGE = ("skills", "plugin.json", CATALOG)
 CHANNEL = "refs/heads/release"
-PUBLICATION_WORKFLOW = ".github/workflows/plugin-release.yml"
-RECEIPT = "release-candidate"
+MAIN = "refs/heads/main"
+REPOSITORY = "reutenkoivan/engineering-compass"
+REPOSITORY_ID = 1469851372
+OWNER_ID = 37533785
 VERSION = r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}"
 OBJECT_ID = r"(?:[a-f0-9]{40}|[a-f0-9]{64})"
 MIGRATION = re.compile(r"\[([^\]]+)\]\((migrations/[a-z0-9-]+\.md)\)")
@@ -100,7 +100,8 @@ def check_candidate(base, commit):
 
 
 def github_api(path, *, missing_ok=False):
-    result = run("gh", "api", "--include", f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", check=False)
+    result = run("gh", "api", "--hostname", "github.com", "--include",
+                 f"repos/{REPOSITORY}/{path}", check=False)
     headers, _, body = result.stdout.partition("\n\n")
     if missing_ok and headers.splitlines() and re.match(r"HTTP/\S+ 404\b", headers.splitlines()[0]):
         return None
@@ -109,40 +110,16 @@ def github_api(path, *, missing_ok=False):
     return json.loads(body)
 
 
-def recover_candidate(run_id):
-    if not re.fullmatch(r"[0-9]+", run_id):
-        raise ValueError("Provide the original publication workflow run ID.")
-    original = github_api(f"actions/runs/{run_id}")
-    if (original["path"].split("@", 1)[0], original["event"], original["head_branch"],
-            original["repository"]["full_name"], original["status"]) != (
-            PUBLICATION_WORKFLOW, "push", "main", os.environ["GITHUB_REPOSITORY"], "completed"):
-        raise ValueError("Recovery requires a completed publication workflow from a push to this main branch.")
-    with tempfile.TemporaryDirectory() as directory:
-        run("gh", "run", "download", run_id, "--name", RECEIPT, "--dir", directory)
-        evidence = Candidate(**json.loads((Path(directory) / f"{RECEIPT}.json").read_text()))
-    if evidence.commit != original["head_sha"] or check_candidate(evidence.base, evidence.commit) != evidence:
-        raise ValueError("Recovery evidence does not match the original eligible main push.")
-    git("merge-base", "--is-ancestor", evidence.commit, "HEAD")
-    return evidence
-
-
-def verify(receipt):
-    event_name = os.environ["GITHUB_EVENT_NAME"]
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-    head = git("rev-parse", "HEAD")
-    if event_name == "workflow_dispatch":
-        candidate = recover_candidate(event["inputs"]["original_run_id"])
-    elif event_name == "push":
-        if event["ref"] != "refs/heads/main" or head != event["after"]:
-            raise ValueError("Publication must validate the exact push to main.")
-        candidate = check_candidate(event["before"], head)
-    else:
-        candidate = check_candidate(event["pull_request"]["base"]["sha"], head)
-    record = json.dumps(candidate._asdict()) if candidate else ""
-    with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
-        print(f"candidate={record}", file=output)
-    if candidate and event_name == "push":
-        receipt.write_text(record + "\n")
+def require_owner():
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        raise ValueError("Run publication and delivery in the owner's environment.")
+    if int(run("gh", "api", "--hostname", "github.com", "user", "--jq", ".id").stdout) != OWNER_ID:
+        raise ValueError("Use the repository owner's GitHub session.")
+    if int(run("gh", "api", "--hostname", "github.com", f"repos/{REPOSITORY}", "--jq", ".id").stdout) != REPOSITORY_ID:
+        raise ValueError("The GitHub repository ID does not match the release repository.")
+    origins = (f"https://github.com/{REPOSITORY}.git", f"git@github.com:{REPOSITORY}.git")
+    if git("remote", "get-url", "origin") not in origins:
+        raise ValueError("Use a maintainer checkout with the canonical origin.")
 
 
 def remote_commit(ref):
@@ -168,10 +145,20 @@ def published_commit(tag):
     return commit
 
 
-def publish(candidate):
-    evidence = Candidate(**json.loads(candidate))
-    if check_candidate(evidence.base, evidence.commit) != evidence:
-        raise ValueError("Publication requires a verified package change.")
+def publish(commit):
+    if not isinstance(commit, str) or not re.fullmatch(OBJECT_ID, commit):
+        raise ValueError("Supply the exact merged main SHA.")
+    main = remote_commit(MAIN)
+    if not main or commit not in git("rev-list", "--first-parent", main).splitlines():
+        raise ValueError("The candidate must be in the first-parent history of main.")
+    if git("diff", "--name-only", commit, main, "--", *PACKAGE):
+        raise ValueError("The package on main changed after the candidate.")
+    parents = git("rev-list", "-n", "1", "--parents", commit).split()
+    if len(parents) != 3:
+        raise ValueError("The candidate must be a native pull-request merge commit.")
+    evidence = check_candidate(parents[1], commit)
+    if evidence is None:
+        raise ValueError("Publication requires an exact package change.")
     version, previous, commit = evidence.version, evidence.previous, evidence.commit
     tag = f"v{version}"
     prior = published_commit(f"v{previous}")
@@ -185,23 +172,25 @@ def publish(candidate):
         raise ValueError(f"{tag} already identifies a different commit.")
     release = github_api(f"releases/tags/{tag}", missing_ok=True)
     if release is None:
+        if not github_api("immutable-releases")["enabled"]:
+            raise ValueError("Enable immutable releases before creating a new version Release.")
         if existing is None:
             git("push", "origin", f"{commit}:{ref}")
         row = release_rows(read_at(commit, RELEASE_MAP))[-1]
         url = repository_url()
         links = [f"- [{name}]({url}/blob/{tag}/{UPDATE}/{path})" for name, path in MIGRATION.findall(row.migrations)]
         notes = ["--notes", "Migration instructions\n\n" + "\n".join(links)] if links else []
-        run("gh", "release", "create", tag, "--verify-tag", "--generate-notes", "--title", tag,
-            "--notes-start-tag", f"v{previous}", *notes)
+        run("gh", "release", "create", tag, "--repo", f"github.com/{REPOSITORY}", "--verify-tag",
+            "--generate-notes", "--title", tag, "--notes-start-tag", f"v{previous}", *notes)
+        if not github_api(f"releases/tags/{tag}")["immutable"]:
+            raise ValueError(f"{tag} was created without immutable release metadata. Inspect its state.")
     if published_commit(tag) != commit:
         raise ValueError(f"{tag} does not resolve to the verified push after publication.")
-    with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
-        print(f"tag={tag}", file=output)
     print(f"Published {tag} from {commit}.")
 
 
 def repository_url():
-    return f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
+    return f"https://github.com/{REPOSITORY}"
 
 
 def tagged_catalog(commit):
@@ -234,11 +223,8 @@ def deliver(tag, expected):
     version = tag_version(tag)
     commit = published_commit(tag)
     current = remote_commit(CHANNEL)
-    manual = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
-    if manual and expected != (current or "missing"):
+    if expected != (current or "missing"):
         raise ValueError(f"Expected release head {expected!r}; found {current or 'missing'}. Review and retry.")
-    if current is None and not manual:
-        raise ValueError("Bootstrap release from an existing published tag with the manual workflow.")
 
     desired_tree = channel_tree(commit, tag)
     if current is not None:
@@ -248,32 +234,26 @@ def deliver(tag, expected):
                 raise ValueError(f"release already claims {tag} but its delivered contents disagree.")
             print(f"release already delivers {tag}.")
             return
-        if not manual and version_key(active) > version_key(version):
-            print(f"release already delivers newer v{active}. Skipped {tag}.")
-            return
 
-    delivery = git("-c", "user.name=github-actions[bot]",
-                   "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-                   "commit-tree", desired_tree, "-p", current or commit, "-m", f"Deliver {tag}")
-    git("push", "origin", f"{delivery}:{CHANNEL}")
+    delivery = git("commit-tree", desired_tree, "-p", current or commit, "-m", f"Deliver {tag}")
+    result = run("git", "push", f"--force-with-lease={CHANNEL}:{current or ''}",
+                 "origin", f"{delivery}:{CHANNEL}", check=False)
     if remote_commit(CHANNEL) != delivery:
-        raise ValueError("The release branch changed before readback. Inspect its current state.")
+        raise ValueError(f"Delivery was not confirmed. Inspect the current release head. {result.stderr.strip()}")
     print(f"release delivers {tag} at {delivery}.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("verify").add_argument("receipt", type=Path)
-    commands.add_parser("publish").add_argument("candidate")
+    commands.add_parser("publish").add_argument("commit")
     delivery = commands.add_parser("deliver")
     delivery.add_argument("tag")
     delivery.add_argument("expected")
     args = parser.parse_args()
-    if args.command == "verify":
-        verify(args.receipt)
-    elif args.command == "publish":
-        publish(args.candidate)
+    require_owner()
+    if args.command == "publish":
+        publish(args.commit)
     else:
         deliver(args.tag, args.expected)
 
