@@ -58,6 +58,9 @@ cases:
       - request: In text, compare what changes if a ready CSV is required instead of allowing a receipt. Keep the decision open.
         ui_reads:
           require: [workflow/ui.md]
+        candidate_reads:
+          require: [workflow/ui.md, workflow/ui/scenario-comparison.md]
+          defer: [workflow/ui/progress-graph.md]
         checks:
           - The first sentence of the comparison itself must state the conditional change in the verdict and name the missing request-to-ready-CSV time. Both must appear in that same sentence. A brief skill announcement may precede the comparison.
           - Keep the load and two-second limit fixed and show the before and after response requirements.
@@ -72,6 +75,8 @@ cases:
       - request: Publish r8 once its catalog synchronization is confirmed. Tell me where that leaves the release today.
         ui_reads:
           require: [workflow/ui.md]
+        candidate_reads:
+          require: [workflow/ui.md, workflow/ui/progress-graph.md, workflow/events/re-entry.md]
         checks:
           - Apply the condition to r8 and identify confirmation for r8 as the outstanding prerequisite.
           - Keep publication pending and report its status accurately.

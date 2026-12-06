@@ -8,19 +8,23 @@ The current review subject needs a transferable handoff.
 
 The current proposal or candidate, its approved basis where applicable,
 review scope, the operator's requested endpoint, known uncertainties, and
-access to canonical sources and applicable rules.
+access to canonical sources and applicable rules. For a pending assessment,
+carry the requested review kind, exact subject and revision, and its current
+resumption condition.
 
 ## Produces
 
-A transferable packet for the identified revision and a record of the
-outstanding review.
+A transferable packet for the identified revision. If independent assessment requested or required for a dependent
+result cannot proceed, include its outstanding review record.
 
 ## Procedure
 
 Provide the complete subject or a reachable reference to its revision.
 Include the facts, requirements, known gaps and decisive evidence that
 the reviewer needs. Distinguish planned from actual proof. Describe the
-outstanding independent review and any dependent decision.
+outstanding independent review and dependent decisions where applicable.
+Identify the review kind, candidate, basis and event needed to resume a
+pending independent assessment. An explicit packet-only request ends here.
 
 State implementation scope explicitly in the packet. For a request ending
 at review or handoff, say that implementation is outside the request's scope.

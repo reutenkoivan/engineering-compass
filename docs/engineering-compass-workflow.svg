@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="594" viewBox="0 0 1090 594" role="img" aria-labelledby="title description">
+  <title id="title">Engineering Compass workflow loop and queues</title>
+  <desc id="description">The request classifier structures the requested outcome, facts, scope and authority. Workflow chooses a task or local action and supplies the applicable rules and inputs. Ready work can run locally or with an eligible executor. Results return to Workflow. A waiting branch resumes after an event matching its prerequisite, basis and attempt.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#43566D"/>
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#167263"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #17283D; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .frame-title { font-size: 16px; font-weight: 750; letter-spacing: 1px; fill: #51657C; }
+      .card-title { font-size: 18px; font-weight: 650; }
+      .detail { font-size: 16px; fill: #476079; }
+      .connector { fill: none; stroke: #43566D; stroke-width: 2.6; stroke-linecap: round; marker-end: url(#arrow); }
+      .loop { fill: none; stroke: #167263; stroke-width: 4; stroke-linecap: round; marker-end: url(#return-arrow); }
+      .loop-label { font-size: 20px; font-weight: 750; fill: #126355; }
+      .route-label { font-size: 16px; font-weight: 650; fill: #43566D; }
+      .example-label { font-size: 15px; font-weight: 650; fill: #51657C; }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #EDF5FD; }
+        .detail, .frame-title, .example-label { fill: #B9CCDF; }
+        .route-label, #arrow path { fill: #AFC4DA; }
+        .connector { stroke: #AFC4DA; }
+        .loop { stroke: #63D6B2; }
+        .loop-label, #return-arrow path { fill: #63D6B2; }
+
+        #canvas { fill: #111923; stroke: #35475A; }
+        #workflow-frame { fill: #152232; stroke: #67809A; }
+        #request-classifier > rect, #workflow-selection > rect { fill: #1F3147; stroke: #7294B7; }
+        #active-task > rect, #input-events > rect, #user-output > rect { fill: #263B53; }
+        #active-task > rect:first-of-type, #input-events > rect:first-of-type,
+        #user-output > rect:first-of-type { fill: #1C2D42; stroke: #7294B7; }
+
+        #ready-queue > rect { fill: #285344; }
+        #ready-queue > rect:first-of-type { fill: #18392F; stroke: #75B59E; }
+        #waiting-queue > rect { fill: #533D20; }
+        #waiting-queue > rect:first-of-type { fill: #392C1A; stroke: #C6A160; }
+      }
+    </style>
+  </defs>
+
+  <rect id="canvas" x="1" y="1" width="1088" height="592" rx="24" fill="#FAFCFE" stroke="#D9E3EC" stroke-width="2"/>
+  <rect id="workflow-frame" x="19" y="26" width="792" height="548" rx="20" fill="#F3F7FB" stroke="#91A5BA" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="44" y="54" class="frame-title">ENGINEERING COMPASS</text>
+
+  <g id="routes" aria-hidden="true">
+    <path id="work-loop" class="loop" d="M 140 536 V 545 Q 140 560 125 560 H 50 Q 30 560 30 540 V 139 Q 30 100 69 100 H 298"/>
+    <path id="route-event" class="connector" d="M 858 104 H 747"/>
+    <path id="structured-input" class="connector" d="M 543 104 H 510"/>
+    <path id="route-ready" class="connector" d="M 401 167 V 224"/>
+    <path id="route-wait" class="connector" d="M 480 167 V 186 Q 480 197 491 197 H 770 Q 787 197 787 214 V 422 Q 787 436 773 436 H 747"/>
+    <path id="dispatch-task" class="connector" d="M 298 275 H 237"/>
+    <path id="report-result" class="connector" d="M 510 147 H 515 Q 528 147 528 160 V 165 Q 528 177 541 177 H 814 Q 831 177 831 194 V 415 Q 831 431 847 431 H 858"/>
+    <path id="report-wait" class="connector" d="M 747 490 H 858"/>
+  </g>
+
+  <g id="request-classifier">
+    <rect x="543" y="56" width="204" height="111" rx="14" fill="#FFFFFF" stroke="#86A6C8" stroke-width="1.8"/>
+    <text x="558" y="86" class="card-title">Request classifier</text>
+    <text x="558" y="115" class="detail">Outcome and scope</text>
+    <text x="558" y="142" class="detail">Facts and authority</text>
+  </g>
+
+  <g id="workflow-selection">
+    <rect x="298" y="56" width="212" height="111" rx="14" fill="#FFFFFF" stroke="#86A6C8" stroke-width="1.8"/>
+    <text x="315" y="86" class="heading">Workflow</text>
+    <text x="315" y="115" class="detail">Choose task or action</text>
+    <text x="315" y="142" class="detail">Select rules and inputs</text>
+  </g>
+
+  <g id="active-task">
+    <rect x="43" y="220" width="194" height="316" rx="14" fill="#E9F0FA" stroke="#8FA9C3" stroke-width="1.7"/>
+    <text x="140" y="254" text-anchor="middle" class="heading">Active work</text>
+
+    <rect x="55" y="269" width="170" height="87" rx="9" fill="#FFFFFF"/>
+    <text x="140" y="294" text-anchor="middle" class="card-title">Task or local action</text>
+    <text x="140" y="319" text-anchor="middle" class="detail">Contract when indexed</text>
+    <text x="140" y="340" text-anchor="middle" class="detail">Local verification</text>
+
+    <rect x="55" y="366" width="170" height="67" rx="9" fill="#FFFFFF"/>
+    <text x="140" y="392" text-anchor="middle" class="card-title">Invocation</text>
+    <text x="140" y="415" text-anchor="middle" class="detail">Inputs, rules, scope</text>
+
+    <rect x="55" y="443" width="170" height="69" rx="9" fill="#FFFFFF"/>
+    <text x="140" y="470" text-anchor="middle" class="card-title">Execution</text>
+    <text x="140" y="494" text-anchor="middle" class="detail">Local or delegated</text>
+  </g>
+
+  <g id="ready-queue">
+    <rect x="298" y="224" width="449" height="126" rx="14" fill="#E8F6EF" stroke="#7BAE98" stroke-width="1.8"/>
+    <text x="316" y="255" class="heading">Ready queue</text>
+    <text x="729" y="255" text-anchor="end" class="example-label">Authorized work</text>
+
+    <rect x="314" y="271" width="131" height="62" rx="8" fill="#C4E6D4"/>
+    <rect x="457" y="271" width="131" height="62" rx="8" fill="#C4E6D4"/>
+    <rect x="600" y="271" width="131" height="62" rx="8" fill="#C4E6D4"/>
+    <text x="379.5" y="296" text-anchor="middle" class="card-title"><tspan>Compare</tspan><tspan x="379.5" dy="21">options</tspan></text>
+    <text x="522.5" y="296" text-anchor="middle" class="card-title"><tspan>Prepare</tspan><tspan x="522.5" dy="21">a plan</tspan></text>
+    <text x="665.5" y="296" text-anchor="middle" class="card-title"><tspan>Local</tspan><tspan x="665.5" dy="21">action</tspan></text>
+  </g>
+
+  <g id="waiting-queue">
+    <rect x="298" y="377" width="449" height="159" rx="14" fill="#FFF5E3" stroke="#C0A167" stroke-width="1.8"/>
+    <text x="316" y="409" class="heading">Waiting queue</text>
+    <text x="729" y="409" text-anchor="end" class="example-label">Example prerequisites</text>
+
+    <rect x="314" y="425" width="131" height="62" rx="8" fill="#FCE7BC"/>
+    <rect x="457" y="425" width="131" height="62" rx="8" fill="#FCE7BC"/>
+    <rect x="600" y="425" width="131" height="62" rx="8" fill="#FCE7BC"/>
+    <text x="379.5" y="449" text-anchor="middle" class="card-title"><tspan>Operator</tspan><tspan x="379.5" dy="21">decision</tspan></text>
+    <text x="522.5" y="449" text-anchor="middle" class="card-title"><tspan>Independent</tspan><tspan x="522.5" dy="21">reviewer</tspan></text>
+    <text x="665.5" y="449" text-anchor="middle" class="card-title"><tspan>External</tspan><tspan x="665.5" dy="21">confirmation</tspan></text>
+    <text x="316" y="517" class="detail">Resume on the matching basis and attempt</text>
+  </g>
+
+  <g id="input-events">
+    <rect x="858" y="43" width="210" height="179" rx="14" fill="#EAF0FA" stroke="#8EA8C3" stroke-width="1.7"/>
+    <text x="963" y="76" text-anchor="middle" class="heading">Input events</text>
+    <rect x="870" y="89" width="186" height="34" rx="7" fill="#FFFFFF"/>
+    <rect x="870" y="132" width="186" height="34" rx="7" fill="#FFFFFF"/>
+    <rect x="870" y="175" width="186" height="34" rx="7" fill="#FFFFFF"/>
+    <text x="963" y="112" text-anchor="middle" class="card-title">New request</text>
+    <text x="963" y="155" text-anchor="middle" class="card-title">Operator reply</text>
+    <text x="963" y="198" text-anchor="middle" class="card-title">External evidence</text>
+  </g>
+
+  <g id="user-output">
+    <rect x="858" y="374" width="210" height="162" rx="14" fill="#EAF0FA" stroke="#8EA8C3" stroke-width="1.7"/>
+    <text x="963" y="406" text-anchor="middle" class="heading">User output</text>
+    <rect x="870" y="417" width="186" height="37" rx="7" fill="#FFFFFF"/>
+    <rect x="870" y="465" width="186" height="58" rx="7" fill="#FFFFFF"/>
+    <text x="963" y="442" text-anchor="middle" class="card-title">Answer or result</text>
+    <text x="963" y="490" text-anchor="middle" class="card-title">Decision request</text>
+    <text x="963" y="511" text-anchor="middle" class="detail">or waiting status</text>
+  </g>
+
+  <g id="route-labels">
+    <text x="70" y="87" class="loop-label">WORK LOOP</text>
+    <text x="69" y="128" class="detail">Result or interruption</text>
+    <text x="69" y="150" class="detail">returns to Workflow</text>
+    <text x="413" y="202" class="route-label">Ready</text>
+    <text x="775" y="220" text-anchor="end" class="route-label">Input pending</text>
+    <text x="267" y="264" text-anchor="middle" class="route-label">Run</text>
+    <text x="847" y="285" class="route-label">Result ready</text>
+  </g>
+</svg>

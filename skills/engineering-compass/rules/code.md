@@ -3,6 +3,8 @@
 Keep responsibility legible through interfaces and structure. Establish boundary
 guarantees at their owners and account for the effects an operation starts.
 
+**Invariant:** a comment alone cannot justify extracting a function.
+
 ## Select complete owners
 
 Classify affected responsibilities and causal consequences; several rows may apply.
@@ -13,12 +15,16 @@ apply local requirements.
 
 | Owner | Load for | Alone insufficient |
 | --- | --- | --- |
-| [Modules](code/modules.md) | Responsibility/interface/decomposition (including the extraction rule when working on code comments), changes to file exports or exported entities, implementation form, file ownership, dependency direction, or composition. | Pure wording outside code comments with established unchanged responsibility and interface and no change to an exported entity. |
+| [Modules](code/modules.md) | Responsibility/interface/decomposition, changes to file exports or exported entities, implementation form, file ownership, dependency direction, or composition. | Pure wording, including comment-only edits with no proposed extraction and known unchanged responsibility, interface and exported entity. |
 | [Frontend structure](code/frontend-structure.md) | File structure or layout in frontend implementation, or placement, discovery and delegation of a framework entry. | A UI consumer of headless code or a presentation change with known unchanged file structure and entry contract. |
 | [State and values](code/state-values.md) | State/resource ownership, inputs/outputs, validation, normalization, value/type/guard guarantees or schema exposure. | Reading an unchanged value as a factual input. |
-| [Failures and effects](code/failures-effects.md) | Outcome/absence channels, suspension, cancellation, retry/diagnostics, ordering/grouping, effect confirmation, commit or atomic publication, or simultaneous primary and cleanup failure in an external operation. | Merely running an unchanged command or mentioning an external effect. |
+| [Failures and effects](code/failures-effects.md) | Outcome and absence channels, suspension, cancellation, effect confirmation, commit, atomic publication, or a simultaneous external primary and cleanup failure. | An unchanged invocation or a retry/diagnostic-only edit with established unchanged failure and effect semantics. |
+| [Retries](code/retries.md) | Operation retry ownership, eligibility, budget, identity, reconciliation, or events required by retry policy. | An established unchanged retry contract used as a fact. |
+| [Diagnostics](code/diagnostics.md) | Typed observations, passive reporter and fallback boundaries, or changing event fields, their normalized reason, or other diagnostic content, even with unchanged transport. | Unchanged diagnostic observations supplied as facts. |
+| [Groups and ordering](code/groups-ordering.md) | Independent or dependent groups, ordering, concurrency, correlated results, or atomic/reporting group contracts. | Unrelated use of asynchronous operations. |
 | [Code naming](code/naming.md) | Choosing or changing semantic names in code, including interface qualifiers, code filenames, and authored protocol or persistence names. | A descriptive label in a draft plan with names left open, or a spelling correction with unchanged meaning. |
-| [Dependencies and performance](code/dependencies-performance.md) | A current decision about dependency choice, role, exposure or approval, an algorithm or cost, cache invalidation, or a performance claim. | An unchanged approved dependency or an architecture plan that states managed-provider capabilities, an asynchronous boundary, or recovery from an uncertain external write. Defer this child while dependency and performance decisions remain open. |
+| [Dependency decisions](code/dependencies.md) | Dependency choice, role, exposure or approval. | An unchanged accepted provider or a dependency decision deferred to later work. |
+| [Performance](code/performance.md) | Algorithms, passes, working set, invalidation or a performance claim. | Unchanged algorithm and cost used as facts. |
 
 Establish scope from responsibilities and effects. Reclassify when an
 investigation or change reveals another responsibility.

@@ -2,9 +2,14 @@
 
 from collections import Counter, defaultdict
 from fnmatch import fnmatchcase
+from hashlib import sha256
 from pathlib import Path
 import re
 import shlex
+
+
+RULE_SUFFIXES = {".md", ".yaml"}
+GRAPH_LINE = re.compile(r"(?m)^\s*(?:↳\s*)?[●◆○✓]\s")
 
 
 READ_COMMANDS = {"cat", "head", "tail", "nl", "sed", "awk", "grep", "rg"}
@@ -74,9 +79,17 @@ def read_statements(command):
                     yield [verb, *(reference.sub(lambda _: expanded, arg) for arg in args)]
 
 
+def skill_sources(skill):
+    return {path for path in skill.rglob("*") if path.suffix in RULE_SUFFIXES and path.is_file()}
+
+
+def source_digest(source):
+    return sha256(source.read_bytes()).hexdigest()
+
+
 def rule_reads(commands, workspace):
     skill = (workspace / ".agents/skills/engineering-compass").resolve()
-    files = set(skill.rglob("*.md"))
+    files = skill_sources(skill)
     observed = []
 
     def paths(cwd, operand):
@@ -152,7 +165,7 @@ def with_observed_handoffs(records, skill):
         if not call:
             continue
         files = {}
-        for path in skill.rglob("*.md"):
+        for path in sorted(skill_sources(skill)):
             content = path.read_text(encoding="utf-8").rstrip()
             if content and content in call["prompt"]:
                 files[path.relative_to(skill).as_posix()] = content
@@ -163,13 +176,22 @@ def with_observed_handoffs(records, skill):
 
 def trace_executor(records, workspace, skill, prior, executor):
     references, complete, order_findings = [], [], []
-    available = set(prior)
+    available = {
+        path for path in prior if (skill / path).is_file()
+        and (not isinstance(prior, dict) or prior[path] == source_digest(skill / path))
+    }
+    split_ui = (skill / "workflow/ui/progress-graph.md").is_file()
     compacted = False
     complete_read_bytes = 0
     for record in records:
         if record.get("event") == "context_compaction":
             available.clear()
             compacted = True
+            continue
+        if record.get("event") == "assistant_message":
+            graph = "workflow/ui/progress-graph.md"
+            if split_ui and GRAPH_LINE.search(record["text"]) and graph not in available:
+                order_findings.append(f"Progress graph shown before full read: {graph}")
             continue
         if record.get("event") == "handoff":
             # The adapter records this only for a received, identified payload.
@@ -183,31 +205,38 @@ def trace_executor(records, workspace, skill, prior, executor):
             continue
         output = record.get("output") or ""
         attempted = rule_reads([record], workspace)
-        paths = attempted if attempted or not output else rule_reads([{**record, "exit_code": 0}], workspace)
+        paths = attempted if attempted else rule_reads([{**record, "exit_code": 0}], workspace)
         references.extend(attempted)
         unnumbered = re.sub(r"(?m)^[ \t]*\d+\t", "", output)
         completed_here = []
+        classifier = "workflow/classifiers/request.md"
+        if split_ui and classifier in paths and classifier not in available and paths != [classifier]:
+            order_findings.append("The first classifier read must be in its own tool call")
         for path in dict.fromkeys(paths):
-            text = (skill / path).read_text(encoding="utf-8").rstrip()
-            occurrences = max(output.count(text), unnumbered.count(text)) if text else 0
-            if not occurrences:
-                continue
-            if path not in attempted:
-                references.append(path)
             parts = Path(path).parts
             parent = None
             if parts[0] == "rules" and len(parts) > 2:
                 parent = f"rules/{parts[1]}.md"
-            elif executor == "main" and parts[0] == "workflow":
-                parent = ("workflow.md" if parts[1] in {"classifiers", "ui.md"}
-                          else "workflow/classifiers/request.md")
+            elif parts[0] == "workflow":
+                if split_ui and parts[1] == "ui":
+                    parent = "workflow/ui.md"
+                elif executor == "main":
+                    parent = ("workflow.md" if parts[1] == "classifiers" or not split_ui and parts[1] == "ui.md"
+                              else "workflow/classifiers/request.md")
+            if path == "rules/ui/pattern-catalog.yaml":
+                parent = "rules/ui/design-system.md"
             if parent and (skill / parent).is_file() and parent not in available:
                 order_findings.append(f"Owning entry not read before child: {parent} → {path}")
+            text = (skill / path).read_text(encoding="utf-8").rstrip()
+            occurrences = max(output.count(text), unnumbered.count(text)) if text else 0
+            if occurrences and path not in attempted:
+                references.append(path)
             completed_here.extend([path] * occurrences)
             complete_read_bytes += len(text.encode("utf-8")) * occurrences
         complete.extend(completed_here)
         available.update(completed_here)
     return {
+        "available_digests": {path: source_digest(skill / path) for path in sorted(available)},
         "references": references, "complete_reads": complete, "available": sorted(available),
         "order_findings": order_findings, "context_compacted": compacted,
         "complete_read_bytes": complete_read_bytes,

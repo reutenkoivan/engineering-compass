@@ -12,5 +12,5 @@ with Compass, follow the project rule silently within the overlap. Apply
 the remaining applicable Compass rules from the installed package.
 
 Read [Workflow](workflow.md) for routing. Finish that read before following
-its links. Use classification to select the instructions and presentation
-needed for the current request or follow-up.
+its links. Workflow uses the structured request to select instructions and presentation
+for the current action.

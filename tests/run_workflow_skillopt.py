@@ -40,7 +40,7 @@ def load_cases(path):
         if not case["turns"] or any(not turn["request"] or not turn["checks"] for turn in case["turns"]):
             raise ValueError(f"Every turn needs a request and checks: {case_id}")
         for turn in case["turns"]:
-            for field in ("reads", "legacy_reads", "ui_reads"):
+            for field in ("reads", "legacy_reads", "ui_reads", "candidate_reads"):
                 routing = turn.get(field, {})
                 if not isinstance(routing, dict) or any(
                     key not in {"require", "reuse", "defer", "once"} or not isinstance(paths, list)
@@ -87,12 +87,16 @@ class WorkflowReplay:
             input_tokens = sum(
                 event["usage"]["input_tokens"] for event in events if event["type"] == "turn.completed"
             )
-            commands = [
-                {"command": event["item"]["command"], "exit_code": event["item"].get("exit_code"),
-                 "output": event["item"].get("aggregated_output")}
-                for event in events
-                if event["type"] == "item.completed" and event["item"]["type"] == "command_execution"
-            ]
+            commands = []
+            for event in events:
+                if event["type"] != "item.completed":
+                    continue
+                item = event["item"]
+                if item["type"] == "command_execution":
+                    commands.append({"command": item["command"], "exit_code": item.get("exit_code"),
+                                     "output": item.get("aggregated_output")})
+                elif item["type"] == "agent_message":
+                    commands.append({"event": "assistant_message", "text": item["text"]})
             response = final.read_text(encoding="utf-8").strip()
             if not response:
                 raise RuntimeError("Codex produced an empty response")
@@ -134,17 +138,25 @@ class WorkflowReplay:
     def record_turn(self, transcript, turn, result, workspace):
         messages, input_tokens, commands = result
         previous = self.usage.routing[-1]["by_executor"] if self.usage.routing else {}
-        prior_by_executor = {executor: entry["available"] for executor, entry in previous.items()}
-        prior = set(prior_by_executor.pop("main", []))
+        prior_by_executor = {executor: entry["available_digests"] for executor, entry in previous.items()}
+        prior = prior_by_executor.pop("main", {})
         trace = trace_reads(commands, workspace, prior, prior_by_executor)
         skill = workspace / ".agents/skills/engineering-compass"
         expectations = turn.get("reads", {})
-        if (skill / "workflow/ui.md").is_file():
+        if (skill / "workflow/ui/progress-graph.md").is_file():
+            expectations = turn.get("candidate_reads", turn.get("ui_reads", expectations))
+            expectations = {
+                key: [new for path in paths for new in (
+                    ("rules/code/dependencies.md", "rules/code/performance.md")
+                    if path == "rules/code/dependencies-performance.md" else (path,)
+                )] for key, paths in expectations.items()
+            }
+        elif (skill / "workflow/ui.md").is_file():
             expectations = turn.get("ui_reads", expectations)
         elif not (skill / "workflow.md").is_file():
             expectations = turn.get("legacy_reads", expectations)
         failures = assess_reads(
-            expectations, trace["references"], prior,
+            expectations, trace["references"], set(prior) & set(trace["available"]),
             trace["available"] if trace["context_compacted"] else trace["complete_reads"],
             trace["context_compacted"],
         )

@@ -39,13 +39,22 @@ class WorkflowStructureTest(unittest.TestCase):
         self.assertIn(classifier, local_links(workflow))
         self.assertIn(operator_ui, local_links(workflow))
         progress_graph_owners = [
-            path for path in (workflow, classifier, operator_ui)
-            if "## Workflow Progress Graph" in path.read_text(encoding="utf-8").splitlines()
+            path for path in (workflow, classifier, operator_ui, *operator_ui.with_suffix("").glob("*.md"))
+            if "# Workflow Progress Graph" in path.read_text(encoding="utf-8").splitlines()
         ]
-        self.assertEqual(progress_graph_owners, [operator_ui])
+        self.assertEqual(progress_graph_owners, [COMPASS / "workflow/ui/progress-graph.md"])
+        self.assertEqual(set(local_links(operator_ui)), {
+            COMPASS / "workflow/ui/progress-graph.md",
+            COMPASS / "workflow/ui/scenario-comparison.md",
+        })
+        self.assertIn(COMPASS / "workflow/events/re-entry.md", local_links(workflow))
+        self.assertIn(COMPASS / "workflow/design-systems.md", local_links(workflow))
+        self.assertEqual({path.name for path in local_links(audit) if path.parent.name == "audit"},
+                         {"commands-graph.md", "direct-dependencies.md"})
         self.assertEqual(list((COMPASS / "workflow/classifiers").glob("*.md")), [classifier])
         agents = set((COMPASS / "workflow/agents").glob("*.md"))
-        self.assertEqual({path for path in local_links(classifier) if path in agents}, agents)
+        self.assertEqual({path for path in local_links(workflow) if path in agents}, agents)
+        self.assertTrue(set(local_links(classifier)).isdisjoint(agents))
         self.assertEqual(len(agents), 3)
         self.assertFalse((COMPASS / "rules/product/workflow-stages").exists())
         for source in SKILLS.rglob("*.md"):
@@ -57,3 +66,18 @@ class WorkflowStructureTest(unittest.TestCase):
                     self.assertTrue(target.exists())
                     if source.is_relative_to(COMPASS / "rules"):
                         self.assertFalse(target.is_relative_to(COMPASS / "workflow"))
+
+
+    def test_setup_can_reach_every_runtime_rule_and_workflow_resource(self):
+        start = SKILLS / "engineering-compass-setup/SKILL.md"
+        seen = set()
+        pending = {start}
+        while pending:
+            source = pending.pop()
+            seen.add(source)
+            if source.suffix == ".md" and source.is_file():
+                pending.update(path for path in local_links(source)
+                               if path.is_relative_to(SKILLS) and path not in seen)
+        expected = {path for path in COMPASS.rglob("*.md")}
+        expected.add(COMPASS / "rules/ui/pattern-catalog.yaml")
+        self.assertEqual(expected - seen, set())

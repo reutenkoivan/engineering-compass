@@ -4,6 +4,11 @@ When proof work changes or evaluates an interaction, an external effect, or
 resource lifetime, classify those guarantees alongside the observation and
 environment needed to prove them.
 
+Evaluate sufficient proof for any guarantee by identifying the practical
+boundary, an independent oracle, the defect that its observation distinguishes,
+and a method and environment capable of producing it. Use UI and Integration
+rules for the specialized observations their guarantees require.
+
 ## Test boundary and seam
 
 **Default:** one Test proves one independently nameable guarantee; assertions can
@@ -53,6 +58,7 @@ contract, and observing `abort()` proves no cancellation effect.
 project names, skips or typechecks. Each claim needs at least one real end-to-end
 example, not complete feature coverage by that minimum. Use a requirement/capability
 matrix and justified combinations, not a Cartesian product. Shared data creates no
-new Check IDs. Required unrun environments stay gaps; matching-candidate CI can cover
-local unavailability. An accidental run creates no support promise.
+new Check IDs. Required unrun environments stay gaps; CI can cover local unavailability when its exact candidate,
+supported environment and affected execution scope match. Product owns the
+support promise and Tooling owns the actual job and native selection facts. An accidental run creates no support promise.
 
