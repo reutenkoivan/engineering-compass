@@ -10,7 +10,8 @@ current result needs to address.
 
 | Owner | Select when the current result requires |
 | --- | --- |
-| [Scenarios and Checks](behavior/scenarios.md) | Defining, changing or evaluating the model, a Check, or their meaning, structure or addresses. |
+| [Scenarios](behavior/scenarios.md) | Defining, changing or evaluating a Scenario model and its Markdown form. |
+| [Checks](behavior/checks.md) | Defining, changing, recovering or evaluating a canonical Check, including its first definition, guarantee, scope, address or Markdown form. Use Scenarios as well for a Scenario definition. |
 | [Behavior reconciliation](behavior/reconciliation.md) | Planning an identified canonical Scenario or Check change, or reconciling the model with implementation or evidence. |
 
 Use the accepted Scenarios and Checks as inputs when an architecture plan

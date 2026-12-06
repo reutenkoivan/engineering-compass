@@ -68,7 +68,3 @@ which access and guarantees the boundary supports for those consumers. Plan
 or execute sufficient evidence for the affected guarantees and identify the
 transition for consumers of a changed contract. Scale the assessment to the
 consequences and uncertainty.
-
-## Decomposition for comments
-
-**Invariant:** a comment alone cannot justify extracting a function.

@@ -7,19 +7,27 @@ owners that apply to parts of the repository. Account for rules that are
 written in configuration, schemas, or executable checks. Record each
 requirement's source and effective scope.
 
-Read the installed [principles](../engineering-compass/principles.md) for
+Use the [Compass entry](../engineering-compass/SKILL.md) for effective project
+precedence. Read the installed [principles](../engineering-compass/principles.md) for
 the meaning of rule levels. Use the installed
 [Context Map](../engineering-compass/context-map.md) to read every scope
 entry and follow all category routes in full, including categories normally
 read only conditionally. Read data that defines policy through its owning
-category, including the UI pattern catalog through Design systems. Follow
-the complete command-graph and direct-dependency audits reached through Tooling.
-The full traversal loads all owners together for comparison of project and
-Compass policy.
+category, including the UI pattern catalog through Design systems. Run the [complete command-graph audit](audit/commands-graph.md) and
+[direct-dependency audit](audit/direct-dependencies.md) through their native owners.
+Find current virtual packages and their effective owners and consumers, and
+check that ordinary routes discover the applicable decisions.
+The full traversal makes every owner available for comparison of project and
+Compass policy. Bound each read to fit the available output. Recover any
+truncated portion before counting that source as covered. When checking a
+large policy data file in sections, verify complete coverage of the document.
+Keep an audit checklist of expected sources and completed reads in the working
+context. Finding a conflict does not close the traversal. Leave the audit
+incomplete while any required source is inaccessible or incompletely read.
 
 Read the installed [Workflow](../engineering-compass/workflow.md), including
-its operator interface, request classifier and all indexed tasks. Follow the
-classifier's links to all three expert profiles. Use these instructions to
+its operator interface, request classifier and all indexed tasks. Follow Workflow’s links to its components, event rules, nested Design systems
+workflow and all expert profiles. Use these instructions to
 identify how the installed rules are applied and which findings need a comparison.
 Audit project obligations against the governing rules and their scope.
 

@@ -80,35 +80,5 @@ mark the successful route and early outcomes. Terminal States own their `Holds`,
 `Kind`, and `Outcome`, have no outgoing edges, and are not redefined inside `To`.
 Avoid a parallel `Parent` field or separately authored tree.
 
-### Check meaning and identity
 
-**Default:** place a Check in the narrowest category that expresses its complete
-guarantee. A state result belongs to that State; a guarantee shared by branches
-belongs to their nearest common ancestor, possibly the Scenario root.
-
-**Invariant:** category is the definition's address, not an inferred execution
-path. `Guarantee` states the property or references a specific fact at its owner.
-It does not duplicate the whole contract, setup, observation mechanism, or oracle.
-**Contextual choice:** use `At: [[scenario-id/state-id]]` for a property at a state,
-or `Paths` containing explicit Entry/Target pairs for a path/transition guarantee.
-List all covered semantic paths for a shared guarantee. Add `Conditions` when
-events, applicability, or alternative guarded edges need clarification; a unique
-State chain need not identify a unique edge choice. Use existing definitions
-instead of new transition IDs or a second edge list.
-
-Root Checks still refer to real States. `At` does not waive preparation; Entry
-does not create a private pause/resume seam. Concrete input values and environment
-combinations belong to evidence. One Check may have several proofs; Paths count,
-Checks count, tests count, and assertions count are different quantities.
-
-**Default:** semantic kebab-case IDs identify the subject, not a revision or tree
-position. Preserve identity across human renaming, moving MD, and evolution of
-the same responsibility; explicitly rename an ID that became misleading.
-**Invariant:** a different responsibility/guarantee needs its own identity; never
-reassign an old ID to unrelated meaning. Keeping an ID does not prove behavior
-unchanged. A State moved within its Scenario keeps `scenario-id/state-id` when
-identity is preserved; review edges, Check scopes, and affected test nesting.
-Moving a Check between categories changes its full address even if its local
-`check-id` stays the same. Rename, split, merge, or delete definitions together
-with causal references, scopes, declarations, and navigation. Confirm ownership
-transfer or removal before deletion; no automatic legacy aliases.
+Read [Checks](checks.md) for guarantee meaning, scope and identity.

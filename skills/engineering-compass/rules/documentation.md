@@ -12,6 +12,8 @@ contract explanations in conversation.
   or JSDoc.
 - Read [Document structure](documentation/document-structure.md) for document
   ownership, arrangement, navigation, and lifecycle.
+- Read [Virtual packages](documentation/virtual-packages.md) to assess use,
+  establish, adopt, revise, transfer or retire an entry for accepted system decisions.
 
 A substantive explanation can expose an affected code interface or guarantee.
 Classify that responsibility when the task also evaluates or changes it.

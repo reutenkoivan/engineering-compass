@@ -1,12 +1,4 @@
-# UI customization
-
-## Customization and its maintenance
-
-**Invariant:** adding, changing, or removing UI reviews existing and new customization
-within the affected responsibility and its consequences. Decide whether to retain,
-introduce, change, or remove a Slot. A confirmed sufficient design may stay unchanged.
-**Default:** start with defined child composition. Customization needs a concrete
-accepted use, including planned use; there is no minimum actual-consumer count.
+# Slot composition and SlotSet
 
 Prefer Slot composition for alternative child implementations sharing one semantic
 role contract. Configuration configures one cohesive implementation. Do not hide
@@ -33,7 +25,7 @@ parent. Moving alternatives behind configuration flags is not simplification.
 Migrate to the target without compatibility-only parallel forms; fewer Slots or
 successful rendering alone does not prove the transition complete.
 
-### SlotSet and styling contracts
+## SlotSet
 
 **Invariant:** a SlotSet is a flat set of one owner's immediate public child
 presentations, named by semantic role. Each takes its narrow child interface,
@@ -51,14 +43,3 @@ deep merge, resolver, or `undefined`/`null` semantics. Migrate overrides/default
 interfaces, entries, and consumers together. Matching names/props do not establish
 behavioral interchangeability. Verify data updates versus actual replacement and
 their relevant lifecycle/import consequences.
-
-The owner defines its supported styling surface, preserving behavior/actions.
-Avoid arbitrary DOM/platform passthrough and dependence on private markup.
-**Default:** narrow appearance values configure one cohesive implementation;
-density/variant options undergo the same responsibility analysis. Concrete caller
-needs can justify tokens, CSS variables, class hooks, or other points with explicit
-target, scope, defaults, and precedence. Neither `className` nor `style` is universally
-forbidden. Styling does not authorize replacing semantic actions with event props
-or removing Slots by hiding implementations behind conditionals. Ordinary state/
-availability conditions alone need not be a Slot. Remove obsolete styling surfaces
-with their causal uses. No CSS system or visual-test infrastructure is mandated.

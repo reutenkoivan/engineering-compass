@@ -2,6 +2,10 @@
 
 ## Implementation and reconciliation
 
+Use these criteria when verifying a defined Scenario and its established
+guarantees as a standalone actual result. Initial inventory can establish
+scope without asserting completeness. Resolve discovered discrepancies through
+the work authorized for them.
 For an agreed behavior change, the approved plan establishes the expected
 target, and target MD identifies the guarantee for dependent implementation
 and tests. Current checks on the actual implementation supply the proof for

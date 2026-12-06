@@ -16,3 +16,4 @@ historical rule sources and prerequisite evidence.
 | `0.3.0` | `0.2.0` | [use-active-global-version.md](migrations/use-active-global-version.md) |
 | `0.4.0` | `0.3.0` | [reconcile-project-policy.md](migrations/reconcile-project-policy.md) |
 | `0.5.0` | `0.4.0` | — |
+| `0.6.0` | `0.5.0` | [verify-structure-transition.md](migrations/verify-structure-transition.md) |
