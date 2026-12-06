@@ -54,52 +54,30 @@ the skill as incidental cleanup.
 
 ## Plugin releases
 
-Bump the version in [plugin.json](plugin.json) when publishing changes to the
-installed skills.
-Append the matching row to Update's
-[release map](skills/engineering-compass-update/release-map.md), including
-releases with no migration files. Name its predecessor and the newly
-introduced migration files in order. Preserve published rows and bindings.
+Use the [owner-operated release procedure](docs/plans/engineering-compass-release-protection-r2.md).
+Before changing the installed package, merge validation and release-control
+changes separately from `PACKAGE`.
 
-Verify installation and marketplace upgrade from a Git-backed catalog in an
-isolated Codex configuration. Verify that relevant tasks can discover the
-global skill in a repository with self-contained rules and that the project
-rule wins a genuine conflict. In a repository with a legacy binding, verify
-that Update checks the installed package and offers explicit Setup for the
-project transition.
+Bump [plugin.json](plugin.json) and append the matching row to the
+[release map](skills/engineering-compass-update/release-map.md). Preserve
+published rows and migration records. Run
+`python3 -B -m unittest discover -s tests`. For structural changes, verify
+installation and update through an isolated Git-backed catalog and verify
+discovery of the exact package. A legacy project binding requires explicit
+Setup for affected project changes.
 
-The original channel bootstrap used the manual Deliver plugin workflow on
-`main` with tag `v0.1.0` and expected release head `missing`. Verify that a
-release introducing an adoption change has reached `release` before assessing
-the migration against a live installation.
+Require `Validate plugin` on an up-to-date PR. The owner confirms its
+tested merge, merges the reviewed head, and verifies the resulting
+`main` commit before creating its version tag. Release and delivery are
+separate owner operations. The channel advances to the tree built from the
+published tag against the expected previous `release` SHA. After delivery,
+verify the package on the channel before updating installed copies.
 
-The **Validate plugin** check runs on every PR to `main`. Require that check
-and up-to-date branches before merging. A push to `main` creates a version
-tag only when the package changes. Keep `v*` tags protected from changes
-and deletion and protect `release` from force pushes. Verify repository
-settings allow the Actions token to create a version tag and append a
-delivery commit in the intended jobs.
-
-For a pause, add `# Skip release: <reason>` and comment out the entire
-automatic `deliver` job in `plugin-release.yml`. Keep the manual delivery
-workflow available. Before manually delivering a rollback, let eligible
-old pushes reach the candidate upload or finish publication before
-cancelling their runs. Confirm that old runs capable of delivery are
-terminal and keep their old delivery configurations out of retries while
-paused. Cancellation can also interrupt publication. Check the tag, the
-GitHub Release, and the delivered version separately.
-
-Recover interrupted publication by dispatching **Plugin release** on
-`main` with the eligible original push's run ID. Recovery verifies the
-candidate evidence uploaded before publication and performs publication
-only. Retain that artifact until publication is confirmed. If the run
-stopped before the candidate upload or the artifact expired, report
-publication as blocked pending trusted evidence of that exact eligible
-push. A newer push with the same version cannot supply that evidence.
-While paused, deliver a confirmed version by dispatching **Deliver plugin**
-on `main` with its tag and the observed current `release` commit. Uncomment
-the automatic job to resume delivery for future runs. Versions published
-during the pause are available for manual delivery.
+If publication or delivery stops, read the actual tag, Release and channel
+before repeating an action. A rollback is a new fast-forward channel commit
+for an earlier confirmed tag. Remove retired workflows and legacy script
+entry points after confirmed delivery and verification, once active callers
+have moved.
 
 ## Migration records
 
@@ -125,7 +103,15 @@ validate the map and records.
 ## UI pattern catalog
 
 When editing the [UI pattern catalog](skills/engineering-compass/rules/ui/pattern-catalog.yaml),
-use its identity rule. Verify a single YAML document, unique keys and IDs,
+use its identity rule. Require one `selection_policy` mapping and the
+`screen_archetypes`, `layout_navigation_patterns` and
+`interaction_workflow_patterns` sequences. Each pattern has textual `id`,
+`name` and `name_origin`, and sequences for `problems`, `prerequisites`,
+`constraints`, `contrasts` and `sources`. Optional `exclusions` list textual
+conditions. Each contrast has a target `id` and textual `distinction`. Each source
+has textual `kind`, `description` and textual `search_terms` entries.
+Source text such as `entry` or `title` helps retrieval. Optional `aliases` and
+`compatible_with` list names and pattern IDs. Verify a single YAML document, unique keys and IDs,
 textual scalars, required fields, valid internal links and reciprocal
 compatibility. Keep references local-first through textual descriptions and
 search terms. Verify candidate selection with independent expectations for
