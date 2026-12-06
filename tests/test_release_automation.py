@@ -28,14 +28,9 @@ class ReleaseAutomationTest(unittest.TestCase):
         self.git("remote", "add", "origin", str(self.remote))
         self.git("config", "user.name", "Release Test")
         self.git("config", "user.email", "test@example.invalid")
-        env = patch.dict(os.environ, {
-            "GITHUB_REPOSITORY": "example/engineering-compass",
-            "GITHUB_SERVER_URL": "https://github.com",
-            "GITHUB_EVENT_NAME": "push",
-            "GITHUB_OUTPUT": str(self.root / "output"),
-        })
-        env.start()
-        self.addCleanup(env.stop)
+        config = patch.object(release, "REPOSITORY", "example/engineering-compass")
+        config.start()
+        self.addCleanup(config.stop)
         self.write(release.CATALOG, (ROOT / release.CATALOG).read_text())
         self.write("README.md", "A source repository.\n")
         for name in ("engineering-compass", "engineering-compass-setup", "engineering-compass-update"):
@@ -49,8 +44,7 @@ class ReleaseAutomationTest(unittest.TestCase):
 
         self.published = {"v0.1.0"}
         self.created = []
-        self.original_run = {}
-        self.recovery_evidence = {}
+        self.immutable_releases = True
         self.native_run = release.run
         provider = patch.multiple(release, github_api=self.github_api, run=self.run_command)
         provider.start()
@@ -79,43 +73,35 @@ class ReleaseAutomationTest(unittest.TestCase):
         self.write("skills/engineering-compass/SKILL.md", "# Updated skill\n")
         return self.commit("Publish new package")
 
+    def merge_release(self):
+        self.git("switch", "-qc", "candidate")
+        self.next_release()
+        self.git("switch", "-q", "main")
+        self.git("merge", "--no-ff", "-qm", "Merge release", "candidate")
+        self.git("push", "-q", "origin", "main")
+        return self.git("rev-parse", "HEAD")
+
     def github_api(self, path, *, missing_ok=False):
-        if path == "actions/runs/100":
-            return self.original_run
+        if path == "immutable-releases":
+            return {"enabled": self.immutable_releases}
         tag = path.rsplit("/", 1)[-1]
         if tag not in self.published and missing_ok:
             return None
         if tag not in self.published:
             self.fail(f"Unexpected lookup {path}")
-        return {"tag_name": tag, "draft": False, "prerelease": False}
+        return {"tag_name": tag, "draft": False, "prerelease": False, "immutable": True}
 
     def run_command(self, *args, **options):
         if args[:3] == ("gh", "release", "create"):
             self.git("ls-remote", "--exit-code", "origin", f"refs/tags/{args[3]}")
             self.created.append(args[3])
             self.published.add(args[3])
-        elif args[:4] == ("gh", "run", "download", "100"):
-            (Path(args[-1]) / "release-candidate.json").write_text(json.dumps(self.recovery_evidence))
         else:
             return self.native_run(*args, **options)
 
     def test_docs_only_does_not_produce_a_candidate(self):
         self.write("README.md", "Only the documentation changed.\n")
         self.assertIsNone(release.check_candidate(self.base, self.commit("Edit docs")))
-
-    def test_push_records_evidence_only_for_the_exact_checked_out_commit(self):
-        commit = self.next_release()
-        event = self.root / "event.json"
-        receipt = self.root / "receipt.json"
-        push = {"ref": "refs/heads/main", "before": self.base, "after": commit}
-        with patch.dict(os.environ, {"GITHUB_EVENT_PATH": str(event)}):
-            event.write_text(json.dumps(push))
-            release.verify(receipt)
-            self.assertEqual(json.loads(receipt.read_text())["commit"], commit)
-            push["after"] = self.base
-            event.write_text(json.dumps(push))
-            with self.assertRaisesRegex(ValueError, "exact push to main"):
-                release.verify(receipt)
 
     def test_package_change_requires_a_version_and_append_only_map(self):
         self.write("skills/engineering-compass/SKILL.md", "# Unversioned change\n")
@@ -135,59 +121,52 @@ class ReleaseAutomationTest(unittest.TestCase):
             release.check_candidate(self.base, self.commit("Rename marketplace"))
 
     def test_tag_only_recovery_publishes_once_and_preserves_the_channel(self):
-        commit = self.next_release()
-        candidate = release.check_candidate(self.base, commit)
+        commit = self.merge_release()
         self.git("push", "-q", "origin", f"{commit}:refs/tags/v0.2.0")
         with self.assertRaisesRegex(ValueError, "confirmed published"):
-            release.deliver("v0.2.0", "")
-        release.publish(json.dumps(candidate._asdict()))
-        release.publish(json.dumps(candidate._asdict()))
+            release.deliver("v0.2.0", "missing")
+        release.publish(commit)
+        release.publish(commit)
         self.assertEqual(self.created, ["v0.2.0"])
         self.assertIsNone(release.remote_commit(release.CHANNEL))
 
     def test_existing_version_tag_cannot_be_reassigned(self):
-        commit = self.next_release()
-        candidate = release.check_candidate(self.base, commit)
+        commit = self.merge_release()
         self.git("push", "-q", "origin", f"{self.base}:refs/tags/v0.2.0")
         with self.assertRaisesRegex(ValueError, "already identifies a different commit"):
-            release.publish(json.dumps(candidate._asdict()))
+            release.publish(commit)
         self.assertEqual(release.remote_commit("refs/tags/v0.2.0"), self.base)
         self.assertEqual(self.created, [])
 
-    def test_recovery_requires_evidence_of_the_exact_eligible_push(self):
-        commit = self.next_release()
-        self.original_run = {
-            "path": release.PUBLICATION_WORKFLOW + "@main",
-            "event": "push",
-            "head_branch": "main",
-            "repository": {"full_name": "example/engineering-compass"},
-            "status": "completed",
-            "head_sha": commit,
-        }
-        self.recovery_evidence = release.check_candidate(self.base, commit)._asdict()
-        self.assertEqual(release.recover_candidate("100").commit, commit)
-        self.write("README.md", "Different push, same version.\n")
-        docs_commit = self.commit("Docs-only push")
-        self.original_run["head_sha"] = docs_commit
-        self.recovery_evidence.update(base=commit, commit=docs_commit)
-        with self.assertRaisesRegex(ValueError, "original eligible main push"):
-            release.recover_candidate("100")
+    def test_publication_checks_immutability_before_creating_the_tag(self):
+        commit = self.merge_release()
+        self.immutable_releases = False
+        with self.assertRaisesRegex(ValueError, "Enable immutable releases"):
+            release.publish(commit)
+        self.assertIsNone(release.remote_commit("refs/tags/v0.2.0"))
+        self.assertEqual(self.created, [])
 
-    def test_release_branch_rollback_is_forward_only_and_manual(self):
-        commit = self.next_release()
-        release.publish(json.dumps(release.check_candidate(self.base, commit)._asdict()))
-        with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "workflow_dispatch"}):
-            release.deliver("v0.1.0", "missing")
+    def test_publication_requires_an_actual_main_merge(self):
+        draft = self.next_release()
+        with self.assertRaisesRegex(ValueError, "first-parent history"):
+            release.publish(draft)
+        self.git("push", "-q", "origin", "main")
+        with self.assertRaisesRegex(ValueError, "native pull-request merge"):
+            release.publish(draft)
+        self.assertEqual(self.created, [])
+
+    def test_release_branch_rollback_uses_the_current_head(self):
+        commit = self.merge_release()
+        release.publish(commit)
+        release.deliver("v0.1.0", "missing")
         initial_channel = release.remote_commit(release.CHANNEL)
-        release.deliver("v0.2.0", "")
+        release.deliver("v0.2.0", initial_channel)
         next_channel = release.remote_commit(release.CHANNEL)
         self.assertEqual(self.git("rev-parse", f"{next_channel}^"), initial_channel)
-        release.deliver("v0.1.0", "")
+        with self.assertRaisesRegex(ValueError, "Expected release head"):
+            release.deliver("v0.1.0", initial_channel)
         self.assertEqual(release.remote_commit(release.CHANNEL), next_channel)
-        with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "workflow_dispatch"}):
-            with self.assertRaisesRegex(ValueError, "Expected release head"):
-                release.deliver("v0.1.0", initial_channel)
-            release.deliver("v0.1.0", next_channel)
+        release.deliver("v0.1.0", next_channel)
         rollback = release.remote_commit(release.CHANNEL)
         self.assertEqual(self.git("rev-parse", f"{rollback}^"), next_channel)
         self.assertEqual(self.git("rev-parse", f"{rollback}:skills"), self.git("rev-parse", f"{self.base}:skills"))

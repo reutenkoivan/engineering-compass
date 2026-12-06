@@ -37,12 +37,15 @@ the current state.
    published migrations. Confirm that the published predecessor's
    package matches the actual merge base. Publish a verified tag for
    the exact merge SHA. A pre-existing tag or Release must refer to that
-   same commit and version.
+   same commit and version. Run
+   `python3 -B .github/scripts/release.py publish <merged-main-sha>` from
+   the maintainer checkout.
 3. Compare the expected and observed `release` HEAD immediately before
    delivery. Build the channel tree from the published tag. Append a
    fast-forward delivery commit against that exact previous HEAD. Read
    back the actual branch, catalog, manifest and skills. Apply the same
-   expected-HEAD check to a rollback to an earlier published tag.
+   expected-HEAD check to a rollback to an earlier published tag. Run
+   `python3 -B .github/scripts/release.py deliver <tag> <expected-release-sha>`.
 4. Run Engineering Compass Update from the existing installation type.
    Verify the active source, version, snapshot and complete installed
    package.

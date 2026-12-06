@@ -18,8 +18,8 @@ collaborators. Deploy keys відсутні. Ruleset `27989950` забороня
 workflow мають job з явним `contents: write`. Перелік установок сторонніх Apps
 залишається предметом перевірки власником в `Settings → Integrations` перед
 активацією. [Репозиторій і rulesets](https://github.com/reutenkoivan/engineering-compass/rules) ·
-[Чинна публікація](../../.github/workflows/plugin-release.yml) ·
-[Чинна доставка](../../.github/workflows/release-channel.yml)
+[Чинна публікація](https://github.com/reutenkoivan/engineering-compass/blob/4e9cc37fac22a967d9328980027126fd7da8cfcd/.github/workflows/plugin-release.yml) ·
+[Чинна доставка](https://github.com/reutenkoivan/engineering-compass/blob/4e9cc37fac22a967d9328980027126fd7da8cfcd/.github/workflows/release-channel.yml)
 
 ## Цільові налаштування GitHub
 
