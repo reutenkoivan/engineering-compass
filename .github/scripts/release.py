@@ -1,4 +1,4 @@
-"""Validate, publish, and deliver Engineering Compass releases."""
+"""Validate, publish, and prepare delivery of Engineering Compass releases."""
 
 import argparse
 import json
@@ -14,7 +14,8 @@ PLUGIN_NAME = "engineering-compass"
 UPDATE = "skills/engineering-compass-update"
 RELEASE_MAP = f"{UPDATE}/release-map.md"
 PACKAGE = ("skills", "plugin.json", CATALOG)
-CHANNEL = "refs/heads/release"
+CHANNEL_BRANCH = "release"
+CHANNEL = f"refs/heads/{CHANNEL_BRANCH}"
 MAIN = "refs/heads/main"
 REPOSITORY = "reutenkoivan/engineering-compass"
 REPOSITORY_ID = 1469851372
@@ -118,7 +119,8 @@ def require_owner():
     if int(run("gh", "api", "--hostname", "github.com", f"repos/{REPOSITORY}", "--jq", ".id").stdout) != REPOSITORY_ID:
         raise ValueError("The GitHub repository ID does not match the release repository.")
     origins = (f"https://github.com/{REPOSITORY}.git", f"git@github.com:{REPOSITORY}.git")
-    if git("remote", "get-url", "origin") not in origins:
+    if (git("remote", "get-url", "origin") not in origins
+            or git("remote", "get-url", "--push", "--all", "origin") not in origins):
         raise ValueError("Use a maintainer checkout with the canonical origin.")
 
 
@@ -219,43 +221,82 @@ def channel_tree(commit, tag):
     return git("mktree", data=f"040000 tree {agents}\t.agents\n{package}\n")
 
 
-def deliver(tag, expected):
-    version = tag_version(tag)
-    commit = published_commit(tag)
+def delivery_base(expected):
     current = remote_commit(CHANNEL)
-    if expected != (current or "missing"):
+    if current is None or expected != current:
         raise ValueError(f"Expected release head {expected!r}; found {current or 'missing'}. Review and retry.")
+    return current
 
-    desired_tree = channel_tree(commit, tag)
-    if current is not None:
-        active = json.loads(read_at(current, "plugin.json"))["version"]
-        if active == version:
-            if git("rev-parse", f"{current}^{{tree}}") != desired_tree:
-                raise ValueError(f"release already claims {tag} but its delivered contents disagree.")
-            print(f"release already delivers {tag}.")
-            return
 
-    delivery = git("commit-tree", desired_tree, "-p", current or commit, "-m", f"Deliver {tag}")
-    result = run("git", "push", f"--force-with-lease={CHANNEL}:{current or ''}",
-                 "origin", f"{delivery}:{CHANNEL}", check=False)
-    if remote_commit(CHANNEL) != delivery:
-        raise ValueError(f"Delivery was not confirmed. Inspect the current release head. {result.stderr.strip()}")
-    print(f"release delivers {tag} at {delivery}.")
+def open_delivery_pr(branch, head, tag, base):
+    target = ("--repo", f"github.com/{REPOSITORY}", "--base", CHANNEL_BRANCH, "--head", branch)
+    listing = ("gh", "pr", "list", *target, "--state", "open",
+               "--json", "headRefOid,isCrossRepository,url")
+    pulls = [pr for pr in json.loads(run(*listing).stdout) if not pr["isCrossRepository"]]
+    if not pulls:
+        body = (f"Deliver the package built from published tag `{tag}`.\n\n"
+                f"Expected release base: `{base}`\n\nDelivery head: `{head}`")
+        result = run("gh", "pr", "create", *target, "--draft", "--title", f"Deliver {tag}",
+                     "--body-file", "-", data=body, check=False)
+        pulls = [pr for pr in json.loads(run(*listing).stdout) if not pr["isCrossRepository"]]
+        if not pulls:
+            raise ValueError(f"Could not confirm a delivery PR for {branch}. {result.stderr.strip()}")
+    if len(pulls) != 1 or pulls[0]["headRefOid"] != head:
+        raise ValueError(f"The open delivery PR does not match {head}. Inspect {branch}.")
+    return pulls[0]["url"]
+
+
+def prepare_delivery(tag, expected):
+    commit = published_commit(tag)
+    base = delivery_base(expected)
+    tree = channel_tree(commit, tag)
+    if git("rev-parse", f"{base}^{{tree}}") == tree:
+        print(f"release already delivers {tag} at {base}.")
+        return
+    if json.loads(read_at(base, "plugin.json"))["version"] == tag_version(tag):
+        raise ValueError(f"release already claims {tag} but its delivered contents disagree.")
+
+    branch = f"codex/deliver/{tag}-{base}"
+    ref = f"refs/heads/{branch}"
+    head = remote_commit(ref)
+    if head is None:
+        delivery = git("commit-tree", tree, "-p", base, "-m", f"Deliver {tag}")
+        result = run("git", "push", "origin", f"{delivery}:{ref}", check=False)
+        head = remote_commit(ref)
+        if head is None:
+            raise ValueError(f"Could not confirm delivery branch {branch}. {result.stderr.strip()}")
+
+    if git("rev-list", "-n", "1", "--parents", head).split() != [head, base] or (
+            git("rev-parse", f"{head}^{{tree}}") != tree):
+        raise ValueError(f"{branch} does not contain the expected delivery commit. Inspect the branch.")
+    delivery_base(base)
+    print(open_delivery_pr(branch, head, tag, base))
+
+
+def verify_delivery(tag, expected):
+    commit = published_commit(tag)
+    current = delivery_base(expected)
+    if git("rev-parse", f"{current}^{{tree}}") != channel_tree(commit, tag):
+        raise ValueError(f"release at {current} does not match the package built from {tag}.")
+    print(f"release delivers {tag} at {current}.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("publish").add_argument("commit")
-    delivery = commands.add_parser("deliver")
-    delivery.add_argument("tag")
-    delivery.add_argument("expected")
+    for name in ("prepare-delivery", "verify-delivery"):
+        delivery = commands.add_parser(name)
+        delivery.add_argument("tag")
+        delivery.add_argument("expected_release_sha")
     args = parser.parse_args()
     require_owner()
     if args.command == "publish":
         publish(args.commit)
+    elif args.command == "prepare-delivery":
+        prepare_delivery(args.tag, args.expected_release_sha)
     else:
-        deliver(args.tag, args.expected)
+        verify_delivery(args.tag, args.expected_release_sha)
 
 
 if __name__ == "__main__":

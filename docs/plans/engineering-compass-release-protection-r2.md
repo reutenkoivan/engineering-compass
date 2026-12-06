@@ -11,11 +11,14 @@ the current state.
 - Require an up-to-date pull request and `Validate plugin` from GitHub
   Actions (integration ID `15368`) on `main`. Allow merge commits.
   Preserve separate history rules that prohibit deletion and force pushes.
-- Restrict updates to `main` to the owner through pull requests. Restrict
-  updates to `release` and version tag creation to the owner. Protect version
-  tags against updates and deletion separately. Keep the delivery branch
-  fast-forward-only. Use immutable releases for future published assets
-  where the repository supports it.
+- Restrict updates to `main` and `release` to the owner through pull
+  requests. In `R2 owner delivers release`, give the owner the
+  `For pull requests only` bypass mode for the existing `Restrict updates`
+  rule. The independent history rules still prohibit branch deletion and
+  force pushes. Restrict version tag creation to the owner and protect tags
+  from updates and deletion separately. Use immutable releases for future
+  published assets where the repository supports it.
+  [GitHub ruleset bypass modes](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#adding-bypass-permissions)
 - First merge the read-only validation workflow in a PR outside
   `PACKAGE`. The bootstrap test merge has one `Validate plugin` job.
   Retire the legacy publication and delivery workflows, including their
@@ -40,13 +43,23 @@ the current state.
    same commit and version. Run
    `python3 -B .github/scripts/release.py publish <merged-main-sha>` from
    the maintainer checkout.
-3. Compare the expected and observed `release` HEAD immediately before
-   delivery. Build the channel tree from the published tag. Append a
-   fast-forward delivery commit against that exact previous HEAD. Read
-   back the actual branch, catalog, manifest and skills. Apply the same
-   expected-HEAD check to a rollback to an earlier published tag. Run
-   `python3 -B .github/scripts/release.py deliver <tag> <expected-release-sha>`.
-4. Run Engineering Compass Update from the existing installation type.
+3. Run `python3 -B .github/scripts/release.py prepare-delivery <tag> <expected-release-sha>`.
+   The script builds the channel tree from the published tag and checks
+   the observed base. It pushes a generated commit to a delivery branch
+   and opens a draft pull request with base `release`.
+4. The owner handles one delivery at a time. Immediately before merging,
+   confirm that the pull request targets `release`, the base is still
+   the recorded SHA from the pull request, and the head is the prepared
+   commit. If the base moved, close the stale pull request and prepare
+   the delivery again against the new base. Merge the exact reviewed head
+   using a merge commit. GitHub's merge API can pin the pull request
+   head SHA. The owner is responsible for serializing merges and checking
+   the channel base. Run
+   `python3 -B .github/scripts/release.py verify-delivery <tag> <merged-release-sha>`
+   to check the actual channel tree. A rollback follows the same pull
+   request and verification steps with an earlier published tag.
+   [GitHub pull request merge API](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request)
+5. Run Engineering Compass Update from the existing installation type.
    Verify the active source, version, snapshot and complete installed
    package.
 
