@@ -11,13 +11,18 @@ installation before comparing its rules.
 
 ## Audit and agree
 
-1. If the project still binds itself to Compass, follow the
+1. Determine the affected local scope from its effective instructions, including
+   nested owners even when the root has no Compass binding. Use the
+   [release map](../engineering-compass-update/release-map.md) and the
+   [0.7.0 migration](../engineering-compass-update/migrations/reconcile-v0-7-0-practices.md)
+   when comparing an affected previous package, binding or policy.
+2. If the project still binds itself to Compass, follow the
    [project policy migration](../engineering-compass-update/migrations/reconcile-project-policy.md)
    to identify the previous rule source and the exact binding to retire.
-2. Follow the [full audit](local-rules-audit.md) to compare all current
+3. Follow the [full audit](local-rules-audit.md) to compare all current
    project rules with all installed Compass rules and identify every conflict
    and affected mandatory check.
-3. When conflicts exist, use [conflict reconciliation](reconcile-conflicts.md)
+4. When conflicts exist, use [conflict reconciliation](reconcile-conflicts.md)
    to collect the operator's decisions and prepare the local rule changes.
    Include removal of any legacy binding in the agreed transition. If the
    audit finds neither conflicts nor a legacy binding, report the result and
@@ -28,7 +33,8 @@ installation before comparing its rules.
 
 If an earlier Update reaches this section through its verification link,
 use the [migration handoff](../engineering-compass-update/migrations/reconcile-project-policy.md#handoff-from-earlier-update).
-Project writes require an explicit Setup request.
+Project writes require an explicit Setup request and approval of the exact
+local changes under the current audit.
 
 Apply the agreed changes together once every conflict has a decision and
 every mandatory check affected by the proposed changes can accept the result.

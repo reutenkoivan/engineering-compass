@@ -18,8 +18,9 @@ direction, question, and the basis needed to decide.
 
 ## Procedure
 
-Group closely related decisions into the current request. Keep other
-unresolved choices for separate rounds. Attach the affected scenario or
+Present the operator's current choice as a direct question with the
+applicable options. Group closely related decisions into the current request.
+Keep other unresolved choices for separate rounds. Attach the affected scenario or
 contract, rationale, viable alternatives, consequences and relevant findings.
 Provide reachable references to the full current proposal and supporting
 evidence. Record the exact revision or direction the decision covers.

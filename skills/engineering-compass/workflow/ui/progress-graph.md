@@ -18,7 +18,9 @@ endpoint is open.
 - `◆` Current stage. Label a paused stage `[Paused]` in the graph. Expand the
   addressed branch, including the full active nested workflow. Mark the exact
   action or blocking prerequisite with one `HEAD`. Show relevant completed
-  actions and open choices. Show other active branches compactly as concurrent.
+  actions and open choices. If a task name repeats, qualify the action or
+  wait with its subject or needed result. Show other active branches compactly
+  as concurrent.
 - `○` Upcoming stage, named in order. Show the common future path while a
   choice is open, with its alternatives and conditions in the active branch.
 

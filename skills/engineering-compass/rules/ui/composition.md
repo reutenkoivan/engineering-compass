@@ -29,6 +29,11 @@ Include live platform handles in the interaction classification when
 composition supplies them. Classify changes to frontend file structure or
 framework entry placement when composition affects those boundaries.
 
+When a request changes, keep visible data, status and actions tied to the
+same known identity. If results for A remain visible while B loads, identify
+them as A and make any allowed action explicitly target A. Otherwise make
+that action unavailable. A late response for A cannot replace the accepted B.
+
 ### Widgets and Pages
 
 **Invariant:** design a widget as a module: bounded problem, invariants, narrow
