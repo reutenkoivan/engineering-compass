@@ -46,7 +46,12 @@ class WorkflowStructureTest(unittest.TestCase):
         self.assertEqual(set(local_links(operator_ui)), {
             COMPASS / "workflow/ui/progress-graph.md",
             COMPASS / "workflow/ui/scenario-comparison.md",
+            COMPASS / "workflow/ui/review-evidence.md",
+            COMPASS / "workflow/ui/architecture-delta.md",
         })
+        for component in ("review-evidence.md", "architecture-delta.md"):
+            self.assertIn(COMPASS / "workflow/ui/review-visual-reference.html",
+                          local_links(COMPASS / "workflow/ui" / component))
         self.assertIn(COMPASS / "workflow/events/re-entry.md", local_links(workflow))
         self.assertIn(COMPASS / "workflow/design-systems.md", local_links(workflow))
         self.assertEqual({path.name for path in local_links(audit) if path.parent.name == "audit"},
@@ -58,8 +63,9 @@ class WorkflowStructureTest(unittest.TestCase):
         self.assertEqual(len(agents), 3)
         self.assertFalse((COMPASS / "rules/product/workflow-stages").exists())
         for source in SKILLS.rglob("*.md"):
-            if source.parent == SKILLS / "engineering-compass-update/migrations":
-                # Published migration links resolve in the introducing release.
+            if (source.parent == SKILLS / "engineering-compass-update/migrations"
+                    and source.name != "reconcile-v0-7-0-practices.md"):
+                # Earlier migrations resolve their links in the introducing release.
                 continue
             for target in local_links(source):
                 with self.subTest(source=source.relative_to(SKILLS), target=target):
@@ -80,4 +86,5 @@ class WorkflowStructureTest(unittest.TestCase):
                                if path.is_relative_to(SKILLS) and path not in seen)
         expected = {path for path in COMPASS.rglob("*.md")}
         expected.add(COMPASS / "rules/ui/pattern-catalog.yaml")
+        expected.add(COMPASS / "workflow/ui/review-visual-reference.html")
         self.assertEqual(expected - seen, set())

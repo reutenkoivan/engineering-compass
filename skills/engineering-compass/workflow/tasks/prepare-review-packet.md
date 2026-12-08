@@ -23,6 +23,8 @@ Provide the complete subject or a reachable reference to its revision.
 Include the facts, requirements, known gaps and decisive evidence that
 the reviewer needs. Distinguish planned from actual proof. Describe the
 outstanding independent review and dependent decisions where applicable.
+If independent review gates approval, record both as outstanding while
+that review is blocked, including at a handoff-only endpoint.
 Identify the review kind, candidate, basis and event needed to resume a
 pending independent assessment. An explicit packet-only request ends here.
 

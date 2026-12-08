@@ -31,3 +31,24 @@ enforced by the operation owner and are not safeguarded only by a button.
 a concrete need and complete interaction contract. Preserve these guarantees through
 Slot, styling, and composition changes; no universal ARIA/tag/scanner/WCAG-version
 policy is introduced here.
+
+When a control moves under a stationary pointer, observe hover and activate
+near its boundary in the real platform. Verify that the promised target stays
+available and receives the action. Check focus and activation independently
+when motion affects the keyboard path. Cover the supported reduced-motion mode.
+
+When drag moves or reorders an item and the gesture is incidental to the
+task, provide and exercise an equivalent single-pointer path without dragging.
+For example, a Move action can offer a destination choice. Check the keyboard
+path separately. Verify an allowed move and the result for a disallowed
+destination under the same operation contract.
+
+When composing platform props, preserve the owning component's required
+semantics and protection. A menu trigger in a form keeps its non-submit type.
+Where handlers compose, check which run, their order and effect, including
+the outcome of an allowed cancellation.
+
+When several supported inputs supply one value, normalize them through the
+same contract. For a verification code, compare the validator's exact value
+after typing, pasting the complete code and supported autofill. Verify
+incomplete and expired cases separately.

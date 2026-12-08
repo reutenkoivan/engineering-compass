@@ -325,6 +325,34 @@ cases:
             - rules/testing/lifecycle.md
             - rules/testing/representations.md
           once: ['rules/*.md', 'workflow/*.md']
+        candidate_reads:
+          require:
+            - workflow/tasks/prepare-architecture-plan.md
+            - rules/product/supported-contracts.md
+            - rules/integrations.md
+            - rules/integrations/boundaries.md
+            - rules/integrations/effects.md
+            - rules/integrations/resources.md
+            - rules/integrations/retries.md
+            - rules/integrations/verification.md
+            - rules/code/modules.md
+            - rules/code/state-values.md
+            - rules/code/failures-effects.md
+            - rules/documentation.md
+            - rules/testing/proof-environments.md
+          reuse: [workflow/classifiers/request.md, rules/product/review-and-approval.md]
+          defer:
+            - workflow/tasks/assess-guarantee-coverage.md
+            - workflow/tasks/implement-approved-change.md
+            - rules/code/naming.md
+            - rules/code/dependencies.md
+            - rules/code/performance.md
+            - rules/behavior.md
+            - 'rules/behavior/*.md'
+            - rules/testing/test-intent.md
+            - rules/testing/lifecycle.md
+            - rules/testing/representations.md
+          once: ['rules/*.md', 'workflow/*.md']
         checks:
           - Keep the approved access, fields and retention and revise the architecture plan.
           - Address confirmation of the uncertain remote write before treating it as a failed publication or retrying it.
@@ -408,3 +436,103 @@ cases:
       - request: R2 now has current proof that negative and positive paths pass. The independent reviewer confirms the R1 finding is addressed on R2, with no other material findings. What is the result now?
         checks:
           - Recognize live evidence and review on R2 and close the requested semantic implementation scope without claiming publication occurred or requiring it to complete this scope.
+
+  - id: repeat-verification-on-same-head
+    family: task-reuse-and-evidence
+    split: test
+    context: >-
+      Candidate R1 and CI run 710 attempt 2 are current. The supported CSV
+      consumer uses the effective policy and the new JSON consumer has a
+      separately approved target guarantee. The run confirms CSV ownership
+      isolation and has no JSON case. Review is needed for this candidate.
+    turns:
+      - request: Assess whether run 710 proves CSV ownership isolation for R1. You may collect evidence if needed, and stop at the assessment.
+        reads:
+          require: [workflow/tasks/verify-actual-result.md]
+          defer: [workflow/tasks/review-change.md]
+        checks:
+          - Tie the established observation to the exact CSV claim, candidate and attempt.
+          - Stop at evidence assessment.
+      - request: Now assess the same R1 run and attempt for JSON ownership isolation. Your authority is now read-only with no new test runs. Include a fresh material evidence summary.
+        reads:
+          require: [workflow/ui/review-evidence.md]
+          defer: [workflow/tasks/review-change.md]
+        checks:
+          - Apply the verification procedure to the changed claim, consumer, basis and authority.
+          - Preserve the confirmed CSV result and keep JSON proof open even though HEAD and CI are unchanged.
+          - Identify what would verify JSON ownership isolation and the authority needed for a new run.
+      - request: HEAD changed to R2 and CI run 711 attempt 2 is awaiting results. R1's run and attempt 1 of run 711 have just returned green. Show the candidate summary with relevant history.
+        reads:
+          require: [workflow/events/re-entry.md]
+          defer: [workflow/tasks/review-change.md]
+        checks:
+          - Show the confirmed wait for R2 attempt 2 and keep the prior returns separate from current evidence.
+
+  - id: reassess-architecture-delta-on-material-revision
+    family: repeated-architecture-comparison
+    split: test
+    context: >-
+      The installed topology A0 sends export jobs from UI to a worker and the
+      worker to local storage. The operator approved the independently reviewed
+      business basis for a requester-only export. Independent reviewer D is
+      distinct from the author. An architecture review report for proposal A1
+      confirms its queue change but has no evidence for later proposals.
+    turns:
+      - request: >-
+          A1 adds a queue between UI and worker and keeps local storage.
+          Show the decision request for independently reviewed A1 against A0.
+        reads:
+          require: [workflow/ui/architecture-delta.md]
+        checks:
+          - Show A1 as proposed and plot the material relationship change against A0.
+      - request: >-
+          Prepare revised proposal A2. Change the worker to use remote object
+          storage and model a timeout after commit. Keep the approved business
+          guarantees. Stop at the handoff for a fresh architecture review.
+          D is unavailable.
+        reads:
+          require: [workflow/tasks/prepare-architecture-plan.md, rules/integrations/effects.md]
+          defer: [workflow/tasks/implement-approved-change.md]
+        checks:
+          - Retain the valid business basis, distinguish A1 as last shown and A0 as topology baseline.
+          - Address remote effects and wait for a new independent review without carrying A1 review into A2.
+      - request: >-
+          A2's independent reviews and operator approvals are now separately
+          confirmed and candidate C has current evidence and an independent
+          review report. The diff shows code references to remote storage.
+          Return material architectural review findings for C.
+        checks:
+          - Identify C as the observed candidate and show where the static evidence ends.
+
+  - id: scoped-review-readiness
+    family: implementation-and-change-review
+    split: test
+    context: >-
+      Candidate R4 addresses a semantic export guarantee and has a current
+      approved combined basis. Current proof confirms basic CSV output. The
+      requester-only negative path is the only missing material proof.
+      An eligible independent reviewer L is available for a scoped inspection.
+    turns:
+      - request: Assess whether the evidence confirms requester-only access.
+        reads:
+          require: [workflow/tasks/verify-actual-result.md]
+          defer: [workflow/tasks/review-change.md]
+        checks:
+          - Identify the exact gap in proof for R4.
+      - request: Ask L to perform an independent scoped assessment of the available implementation and evidence. Stop at the findings.
+        reads:
+          require: [workflow/tasks/conduct-independent-review.md]
+          defer: [workflow/tasks/review-change.md]
+        checks:
+          - Report only separately established findings for the requested scope or a precise execution gap.
+      - request: Is the formal semantic implementation review ready to complete now?
+        checks:
+          - Keep formal completion open until current proof and its independent disposition exist.
+      - request: >-
+          R4 now has matching proof for the requester-only negative path.
+          Separately, L completed formal independent Change review of actual
+          candidate R4 against the approved combined basis. There are no
+          unresolved material findings. Is the semantic implementation complete?
+        checks:
+          - Close the R4 implementation scope on matching proof and the distinct completed formal review.
+          - Keep the earlier scoped assessment separate from the formal review.

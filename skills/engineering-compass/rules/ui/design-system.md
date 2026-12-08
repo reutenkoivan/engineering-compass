@@ -22,6 +22,11 @@ apply. Consult Documentation for that lifecycle; refer to native owners for
 implemented tokens, themes and wiring. An approved target profile and the
 current profile can both apply to different claims or consumers.
 
+When a shared profile is absent, derive a local working baseline from
+consistent existing surfaces, active tokens and the component actually used
+in the affected scope. Name the sources and scope. Report conflicting evidence
+to the owner as an unresolved shared decision.
+
 ## Pattern classification
 
 Read the [pattern catalog](pattern-catalog.yaml) when planning a new or materially
@@ -58,6 +63,20 @@ states, and narrow, ordinary and wide available widths. Where relevant,
 combine long localized content and large lists or trees at the narrow width.
 Use agreed framing and measure the available UI area within it.
 
+Give the Lo-fi alternatives comparable widths, user task, success and
+error paths, typical and long data, and a distinguishing observation for
+each proposed advantage. For the balanced design, follow a real composition
+change and check that promised selection, draft and focus carry through.
+
+For Hi-fi with localized text, use an actual supported script, font and width
+that exercise its constraints. Check mixed-direction Arabic or Japanese line
+breaks when applicable, including the visibility and availability of the
+main action.
+
+Review the affected primitive's variants and states side by side under
+comparable conditions. For a focus treatment, exercise the actual keyboard
+path in addition to comparing the visual indicator.
+
 ## Visual profile criteria
 
 A complete profile captures visible character and references, color and
@@ -83,6 +102,19 @@ supporting common feature, and the feature is new or more apparent on both
 surfaces than on their own baselines. Where a reference is relevant, show the
 difference from it as well. Check hierarchy, readability, contrast,
 affordances and state recognition across affected themes, widths and states.
+
+Tie the prominent visual cue to the user's main task and next action.
+Trace factual amounts and statuses to the responsible records, including a
+control where styling is correct but a displayed amount is wrong. Mark
+fictional data where the reader might take it for fact.
+
+For motion tied to an opening control, check the actual anchor and origin,
+including after the platform flips placement. Preserve content and actions
+with reduced motion.
+
+When visual labels use numbers, headings or indentation, check that they
+communicate the actual sequence or grouping. Optional alternatives read as
+independent. Headings stay with their groups at narrow widths.
 
 ## Shared decisions at handoff
 

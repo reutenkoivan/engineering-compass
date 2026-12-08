@@ -29,3 +29,9 @@ package dependencies do not automatically run upstream tests; broader delivery p
 has explicit scope. Missing prerequisites cannot yield successful dependent proof.
 Distinguish failed/interrupted/not-attempted work. Verify native graph/order/readiness
 without old `dist`; no perpetual clean build or graph framework is implied.
+
+For a partial dependency in CI/CD, a job consuming the artifact of A may
+start while unrelated B runs. Preserve required admission and final delivery
+conditions, resource limits and independently reported failures. Check native
+invocation timestamps and artifact identity on the critical path, including a
+failed A and a case where B actually supplies a prerequisite.

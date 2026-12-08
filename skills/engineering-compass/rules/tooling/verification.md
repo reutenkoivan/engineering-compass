@@ -28,3 +28,8 @@ Traces/screenshots serve needed guarantees, not a quota. Never substitute anothe
 candidate's evidence or expose credentials. Unexecuted CI/hooks stay explicit; local success is not
 executed CI. Do not commit/publish merely for evidence. Use local policy for
 issue management.
+
+For an intermittent CI failure, confirm the actual tool mode retains evidence
+for the first failed attempt. Read that attempt's trace or log using the exact
+candidate, job, environment and attempt identity. A successful retry establishes
+its own outcome and leaves the first failure open when its evidence is absent.
