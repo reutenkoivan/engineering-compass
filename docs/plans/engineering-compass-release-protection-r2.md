@@ -68,3 +68,12 @@ the previous package through a pull request. On an interrupted write,
 read the exact PR merge, tag, draft or published Release, and channel HEAD
 before repeating the operation. The private control repository and separate
 release journal from the earlier R2 draft are superseded by this procedure.
+
+## Migration handoff proof for 0.7.0
+
+Before preparing delivery, the owner reads the actual published 0.7.0
+Release notes, both after initial publication and after recovery. Verify
+the migration link resolves to the record at the confirmed tag and that
+its Setup link reaches `setup.md#audit-and-agree` in that package.
+Treat an absent Release, missing link or invalid target as an outstanding
+handoff and resolve it before continuing delivery.
