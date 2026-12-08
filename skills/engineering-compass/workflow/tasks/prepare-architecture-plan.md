@@ -39,7 +39,12 @@ current → target → transition.
    localizes the decisions expected to change. Compare viable options
    against the same scenarios, including effort, risks, preserved guarantees
    and the cost of a later change of that class. Include broader restructuring
-   when the cause spans responsibilities or is systemic.
+   when the cause spans responsibilities or is systemic. For a consequential
+   choice that benefits from distinct mechanisms, brief eligible independent
+   designers with the same approved basis, interfaces, scenarios and evaluation
+   criteria before sharing drafts. Compare independently developed API or UI
+   options on those criteria, including preserved guarantees and consequences.
+   Identify an author-only comparison when independent work is unavailable.
 4. Detail the recommended target tree with one owner per contract. Specify
    mechanisms, state and resources, lifecycle, exact affected supported
    interfaces, and guarantees for access, compatibility and transition.

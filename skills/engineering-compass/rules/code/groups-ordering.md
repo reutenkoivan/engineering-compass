@@ -19,3 +19,10 @@ not establish either contract; atomicity needs a real common commit. The owner
 defines exact types and defect combinations. **Default:** buffered results preserve
 input/contractual canonical order. Completion order requires a named streaming
 contract and concrete consumer; execution and result order differ.
+
+Let actual prerequisites and the governing contract determine when work can
+start. If C consumes A while B is independent, C may start before B finishes
+under the same resource and concurrency limits. C still waits when its scenario
+also consumes B. Where timing informs the decision, compare the critical path
+under equal limits. Preserve failure isolation and the result or publication
+contract.

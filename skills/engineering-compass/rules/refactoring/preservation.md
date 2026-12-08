@@ -66,3 +66,11 @@ State remaining evidence gaps.
 - For restructured documentation, verify retained meaning, working references,
   and reader navigation. When the delivered documentation set is affected,
   confirm that it includes the linked pages.
+
+- For edited evidence, compare the meaning with the original and its source.
+  Preserve revision, environment, metric identity, quantity and units or
+  their established equivalent, conditions, scope, references, and whether
+  the claim was observed, planned or still open.
+  For example, a staging measurement at one revision stays limited to that
+  revision and environment after shortening the report. Establish separate
+  authority for a correction if the original differs from the source.

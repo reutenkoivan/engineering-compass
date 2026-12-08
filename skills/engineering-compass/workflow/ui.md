@@ -27,6 +27,8 @@ viable alternatives, consequences and findings needed for this round.
 Make the complete current proposal and its supporting evidence reachable.
 State the dependent action or decision that awaits the reply.
 
+For a first architecture proposal, include the [Architecture delta](ui/architecture-delta.md) when a change of dependency, boundary or responsibility affects the decision.
+
 ## Revised proposal
 
 Use for a further agreement round with the differences from the last
@@ -36,6 +38,8 @@ conditions and proof. Surface the earliest affected decision, newly open
 decisions, changes in review or approval validity and the action now needed.
 Keep the complete current proposal reachable.
 
+Include the [Architecture delta](ui/architecture-delta.md) when a changed relationship, boundary or responsibility affects the current decision.
+
 ## Review findings and handoff
 
 Use when returning findings or presenting a review packet. Name the
@@ -44,6 +48,8 @@ needed, and retain the supplied distinction among findings, proof gaps and
 optional improvements. Show decisive evidence and unresolved material
 differences. Identify outstanding independent review or approval when
 the packet records one.
+
+Use the [Review evidence summary](ui/review-evidence.md) for material candidate evidence. Use the [Architecture delta](ui/architecture-delta.md) when a relationship, boundary or responsibility affects the review.
 
 ## Status and result
 
@@ -55,3 +61,5 @@ actual change or effect, distinguish implemented, verified, pending and
 external outcomes by the evidence supplied. Keep planned evidence distinct
 from actual observations, and identify any pending condition with the
 applicable revision or attempt.
+
+Use the [Review evidence summary](ui/review-evidence.md) for material candidate evidence, including a requested fresh summary. Use plain text for a narrow lookup.

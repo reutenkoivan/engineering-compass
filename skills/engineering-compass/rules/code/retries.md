@@ -22,5 +22,27 @@ Select [Diagnostics](diagnostics.md) when event content or its diagnostic
 contract changes.
 
 **Invariant:** planned retries emit nonterminal `retry-scheduled` with safe normalized reason,
-attempt, elapsed time and delay. Exhaustion emits one terminal logical-operation failure;
-eventual success emits none solely for earlier attempts. No raw causes in payloads.
+attempt, elapsed time and delay. Budget end stops repetition. A confirmed final
+failure emits one terminal logical-operation failure. An unknown effect remains
+open for reconciliation of the same attempt, with neither a confirmed failure
+event nor an increment in the confirmed failure count. Record a later confirmed
+effect once and retain the earlier uncertainty in the attempt history. No raw
+causes in payloads.
+
+## Receiving interface
+
+Apply retry identity and effect proof at any API boundary, including module or
+package APIs. For a retryable effect, the receiving owner must establish the
+promised duplicate protection under concurrency and throughout the supported
+redelivery window. With keyed deduplication, reserve the key and input identity
+atomically with respect to competing requests. Reject conflicting input for the
+same active key and define what a duplicate sees while the first is in flight.
+Replay the original result when the contract promises it. Align key and result
+retention with the redelivery window and define what expiration means.
+
+For example, through a package's exported API exercise an in-flight duplicate,
+an identical repeat after completion, a conflicting value and the window boundary.
+Check the effect at its owner. A timeout after a possible write stays unknown
+after budget end until that same attempt is reconciled. Verify no new submission
+and no confirmed failure during uncertainty, then one accounted result when the
+effect is known. Check the confirmed failure case separately.
