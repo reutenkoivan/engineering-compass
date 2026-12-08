@@ -31,3 +31,15 @@ transition, planned verification and remaining decisions.
 4. For a revision, reconcile the complete proposal and downstream decisions
    with the changed basis. Return any missing fact that could alter viability,
    and keep readiness open until it is resolved.
+
+For a splittable change, plan a thin path to one usable consumer outcome.
+Saving and reading one field exercises the interface, API and storage.
+A compatible migration can establish a prerequisite. When old and new
+versions cannot coexist, plan the indivisible transition with joint proof. Among ready steps, prefer the one that resolves
+the material uncertainty soonest and checks the affected guarantee.
+
+For a causal experiment, set common eligibility before treatment, assignment
+unit, changed condition, metric, side effects, sufficient sample and observation window, stop rule and
+treatment of insufficient data up front. Keep experiment authority and
+execution prerequisites. Check whether assignment and instrumentation support
+the comparison and limit the conclusion when either is invalid.

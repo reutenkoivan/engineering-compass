@@ -22,3 +22,11 @@ justified Default departures. Static heuristics do not prove semantic responsibi
 or replace runtime/artifact/environment evidence. Verify actual scope and distinguishing
 permitted/forbidden cases; installation/incomplete green runs are insufficient. No
 mandatory rule registry or speculative declaration suite follows.
+
+When a command wrapper shortens evidence that a reviewer needs, preserve the
+exit status and an exact attempt locator. Filter prohibited values before
+passing data to storage and keep the full permitted output recoverable by an
+authorized reader through the promised review window. Label omissions. Check
+readback for the intended attempt, denied access, expired retention and
+storage failure. When the store is unavailable, provide the full permitted
+output through an authorized fallback or report the evidence gap.

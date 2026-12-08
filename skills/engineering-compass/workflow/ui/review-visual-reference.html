@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Compass · Погоджені макети рев’ю</title>
+</head>
+<body>
+<div id="compass-review-all-states" lang="uk">
+  <style>
+    #compass-review-all-states {
+      --paper: light-dark(#fff, #202328);
+      --surface: light-dark(#f3f5f7, #292d34);
+      --ink: light-dark(#1e2531, #f2f4f7);
+      --quiet: light-dark(#525d6e, #b0bbc9);
+      --divider: light-dark(#d8dee6, #444b56);
+      --done: light-dark(#176047, #85d7b9);
+      --waiting: light-dark(#79520a, #f1c273);
+      --error: light-dark(#a32635, #ffa7b1);
+      --proposed: light-dark(#384b9e, #afbaff);
+      color-scheme: light dark;
+      display: grid;
+      gap: 24px;
+      font: 14px/1.45 system-ui, sans-serif;
+      text-align: left;
+    }
+    #compass-review-all-states * { box-sizing: border-box; }
+    #compass-review-all-states h2,
+    #compass-review-all-states h3,
+    #compass-review-all-states p { margin: 0; }
+    #compass-review-all-states h2 { font: 600 17px/1.3 system-ui, sans-serif; }
+    #compass-review-all-states h3 { font: 600 14px/1.45 system-ui, sans-serif; }
+    #compass-review-all-states .states {
+      margin-top: 9px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    #compass-review-all-states .state {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 6px;
+      min-width: 0;
+    }
+    #compass-review-all-states .stage { border-radius: 14px; padding: 12px; }
+    #compass-review-all-states .result {
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--divider);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      height: 100%;
+    }
+    #compass-review-all-states .identity {
+      display: flex;
+      gap: 4px 12px;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    #compass-review-all-states .quiet { color: var(--quiet); }
+    #compass-review-all-states .evidence {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      border-block: 1px solid var(--divider);
+      padding: 10px 0;
+    }
+    #compass-review-all-states .evidence p,
+    #compass-review-all-states .history,
+    #compass-review-all-states details p { overflow-wrap: anywhere; }
+    #compass-review-all-states .evidence p + p { margin-top: 2px; }
+    #compass-review-all-states [data-tone="done"] { color: var(--done); }
+    #compass-review-all-states [data-tone="waiting"] { color: var(--waiting); }
+    #compass-review-all-states [data-tone="error"] { color: var(--error); }
+    #compass-review-all-states [data-tone="unknown"] { color: var(--quiet); }
+    #compass-review-all-states [data-tone="proposed"] { color: var(--proposed); }
+    #compass-review-all-states .topology {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 62px auto;
+      max-width: 460px;
+      width: 100%;
+      margin-inline: auto;
+      align-items: center;
+      justify-items: center;
+    }
+    #compass-review-all-states .node {
+      padding: 6px 9px;
+      border: 1px solid var(--divider);
+      border-radius: 7px;
+      background: var(--surface);
+      font-weight: 600;
+      text-align: center;
+    }
+    #compass-review-all-states .consumer { grid-column: 1 / -1; grid-row: 1; }
+    #compass-review-all-states .old-owner { grid-column: 1; grid-row: 3; }
+    #compass-review-all-states .new-owner { grid-column: 2; grid-row: 3; }
+    #compass-review-all-states .paths {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    #compass-review-all-states .paths path { fill: none; stroke-width: 1.5px; }
+    #compass-review-all-states .base-edge { stroke: var(--quiet); }
+    #compass-review-all-states .target-edge { stroke: var(--done); }
+    #compass-review-all-states [data-map-state="proposal"] .target-edge {
+      stroke: var(--proposed);
+      stroke-dasharray: 4 3;
+    }
+    #compass-review-all-states [data-map-state="gap"] .target-edge {
+      stroke: var(--quiet);
+      stroke-dasharray: 2 4;
+    }
+    #compass-review-all-states .edge-label {
+      grid-row: 2;
+      align-self: center;
+      z-index: 1;
+      margin-top: 24px;
+      padding: 0 4px;
+      background: var(--paper);
+      color: var(--quiet);
+      text-align: center;
+    }
+    #compass-review-all-states .left-label { grid-column: 1; }
+    #compass-review-all-states .right-label { grid-column: 2; }
+    #compass-review-all-states details { border-top: 1px solid var(--divider); padding-top: 8px; }
+    #compass-review-all-states details p { margin-top: 4px; }
+    @media (min-width: 960px) {
+      #compass-review-all-states .map-states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 639px) {
+      #compass-review-all-states .states { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 400px) {
+      #compass-review-all-states .stage { padding: 7px; }
+      #compass-review-all-states .result { padding: 10px; }
+      #compass-review-all-states .evidence { gap: 8px; }
+    }
+  </style>
+
+  <section aria-labelledby="compass-all-evidence">
+    <h2 id="compass-all-evidence">№26 · Підсумок перевірок PR</h2>
+    <div class="states">
+      <article class="state" data-state="passed" aria-labelledby="compass-evidence-passed">
+        <h3 id="compass-evidence-passed">Перевірено</h3>
+        <div class="stage viz-dotted-background">
+          <div class="result">
+            <div class="identity">
+              <strong>PR #42 · Зміна маршруту резервування</strong>
+              <span class="quiet">HEAD <code data-field="head">7a12f40</code></span>
+            </div>
+            <div class="evidence">
+              <div>
+                <p><strong>CI</strong></p>
+                <p data-field="ci-status" data-tone="done">Пройшов</p>
+                <p class="quiet" data-field="ci-source">Прогін #182 · 7a12f40</p>
+              </div>
+              <div>
+                <p><strong>Рев’ю</strong></p>
+                <p data-field="review-status" data-tone="done">Завершено</p>
+                <p class="quiet" data-field="review-source">Запис #19 · 7a12f40</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="state" data-state="pending" aria-labelledby="compass-evidence-pending">
+        <h3 id="compass-evidence-pending">Новий HEAD</h3>
+        <div class="stage viz-dotted-background">
+          <div class="result">
+            <div class="identity">
+              <strong>PR #42 · Зміна маршруту резервування</strong>
+              <span class="quiet">HEAD <code data-field="head">c9e4a71</code></span>
+            </div>
+            <div class="evidence">
+              <div>
+                <p><strong>CI</strong></p>
+                <p data-field="ci-status" data-tone="waiting">Прогін триває</p>
+                <p class="quiet" data-field="ci-source">Прогін #183 · c9e4a71</p>
+              </div>
+              <div>
+                <p><strong>Рев’ю</strong></p>
+                <p data-field="review-status" data-tone="unknown">Статус невідомий</p>
+                <p class="quiet" data-field="review-source">Запису для c9e4a71 не знайдено</p>
+              </div>
+            </div>
+            <p class="history quiet" data-field="history">Попередня ревізія 7a12f40 · CI #182 пройшов · рев’ю #19 завершено</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="state" data-state="failed" aria-labelledby="compass-evidence-failed">
+        <h3 id="compass-evidence-failed">CI не пройшов</h3>
+        <div class="stage viz-dotted-background">
+          <div class="result">
+            <div class="identity">
+              <strong>PR #42 · Зміна маршруту резервування</strong>
+              <span class="quiet">HEAD <code data-field="head">c9e4a71</code></span>
+            </div>
+            <div class="evidence">
+              <div>
+                <p><strong>CI</strong></p>
+                <p data-field="ci-status" data-tone="error">Прогін не пройшов</p>
+                <p class="quiet" data-field="ci-source">Прогін #183 · c9e4a71 · впав тест резервування</p>
+              </div>
+              <div>
+                <p><strong>Рев’ю</strong></p>
+                <p data-field="review-status" data-tone="done">Завершено</p>
+                <p class="quiet" data-field="review-source">Запис #20 · c9e4a71</p>
+              </div>
+            </div>
+            <p class="history quiet" data-field="history">Попередня ревізія 7a12f40 · CI #182 пройшов · рев’ю #19 завершено</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="state" data-state="unavailable" aria-labelledby="compass-evidence-unavailable">
+        <h3 id="compass-evidence-unavailable">Джерело недоступне</h3>
+        <div class="stage viz-dotted-background">
+          <div class="result">
+            <div class="identity">
+              <strong>PR #42 · Зміна маршруту резервування</strong>
+              <span class="quiet">HEAD <code data-field="head">c9e4a71</code></span>
+            </div>
+            <div class="evidence">
+              <div>
+                <p><strong>CI</strong></p>
+                <p data-field="ci-status" data-tone="unknown">Статус невідомий</p>
+                <p class="quiet" data-field="ci-source">Доступу до CI зараз немає</p>
+              </div>
+              <div>
+                <p><strong>Рев’ю</strong></p>
+                <p data-field="review-status" data-tone="done">Завершено</p>
+                <p class="quiet" data-field="review-source">Запис #20 · c9e4a71</p>
+              </div>
+            </div>
+            <p class="history quiet" data-field="history">Попередня ревізія 7a12f40 · CI #182 пройшов · рев’ю #19 завершено</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="compass-all-map">
+    <h2 id="compass-all-map">№35 · Карта зміни залежності</h2>
+    <div class="states map-states">
+      <article class="state" data-state="proposal" aria-labelledby="compass-map-proposal">
+        <h3 id="compass-map-proposal">Запропоновано</h3>
+        <div class="stage viz-dotted-background">
+          <div class="result" data-map-state="proposal">
+            <div class="identity">
+              <strong>Резервування товару</strong>
+              <span class="quiet" data-field="basis">База 7a12f40 → пропозиція v2</span>
+            </div>
+            <div class="topology" aria-hidden="true">
+              <span class="node consumer">Checkout</span>
+              <svg class="paths" viewBox="0 0 200 62" preserveAspectRatio="none">
+                <path class="base-edge" vector-effect="non-scaling-stroke" d="M100 0 V11 H50 V60 M48 56 L50 60 L52 56" />
+                <path class="target-edge" vector-effect="non-scaling-stroke" d="M100 0 V11 H150 V60 M148 56 L150 60 L152 56" />
+              </svg>
+              <span class="edge-label left-label">База</span>
+              <span class="edge-label right-label" data-field="edge-label" data-tone="proposed">Запропоновано</span>
+              <span class="node old-owner">Orders</span>
+              <span class="node new-owner" data-field="target-node">Inventory</span>
+            </div>
+            <p data-field="map-summary">У коді бази резервування спрямовано з Checkout до Orders. Пропозиція переносить цей зв’язок до Inventory.</p>
+            <details open>
+              <summary>Джерело зміни (умовне)</summary>
+              <p class="quiet" data-field="map-source">Архітектурна пропозиція v2 · Розділ «Резервування товару»</p>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <article class="state" data-state="confirmed" aria-labelledby="compass-map-confirmed">
+        <h3 id="compass-map-confirmed">Підтверджено в коді</h3>
+        <div class="stage viz-dotted-background">
+          <div class="result" data-map-state="confirmed">
+            <div class="identity">
+              <strong>Резервування товару</strong>
+              <span class="quiet" data-field="basis">База 7a12f40 → кандидат c9e4a71</span>
+            </div>
+            <div class="topology" aria-hidden="true">
+              <span class="node consumer">Checkout</span>
+              <svg class="paths" viewBox="0 0 200 62" preserveAspectRatio="none">
+                <path class="base-edge" vector-effect="non-scaling-stroke" d="M100 0 V11 H50 V60 M48 56 L50 60 L52 56" />
+                <path class="target-edge" vector-effect="non-scaling-stroke" d="M100 0 V11 H150 V60 M148 56 L150 60 L152 56" />
+              </svg>
+              <span class="edge-label left-label">База</span>
+              <span class="edge-label right-label" data-field="edge-label" data-tone="done">Кандидат</span>
+              <span class="node old-owner">Orders</span>
+              <span class="node new-owner" data-field="target-node">Inventory</span>
+            </div>
+            <p data-field="map-summary">У коді кандидата резервування спрямовано з Checkout до Inventory замість Orders. Фактичне виконання цього шляху не підтверджено.</p>
+            <details open>
+              <summary>Джерело зміни (умовне)</summary>
+              <p class="quiet" data-field="map-source">PR #42 · diff до c9e4a71 · checkout/reserve.ts:41–45</p>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <article class="state" data-state="gap" aria-labelledby="compass-map-gap">
+        <h3 id="compass-map-gap">Бракує доказу</h3>
+        <div class="stage viz-dotted-background">
+          <div class="result" data-map-state="gap">
+            <div class="identity">
+              <strong>Резервування товару</strong>
+              <span class="quiet" data-field="basis">База 7a12f40 → кандидат c9e4a71</span>
+            </div>
+            <div class="topology" aria-hidden="true">
+              <span class="node consumer">Checkout</span>
+              <svg class="paths" viewBox="0 0 200 62" preserveAspectRatio="none">
+                <path class="base-edge" vector-effect="non-scaling-stroke" d="M100 0 V11 H50 V60 M48 56 L50 60 L52 56" />
+                <path class="target-edge" vector-effect="non-scaling-stroke" d="M100 0 V11 H150 V60 M148 56 L150 60 L152 56" />
+              </svg>
+              <span class="edge-label left-label">База</span>
+              <span class="edge-label right-label" data-field="edge-label" data-tone="unknown">? Не підтверджено</span>
+              <span class="node old-owner">Orders</span>
+              <span class="node new-owner" data-field="target-node">Невідомий сервіс</span>
+            </div>
+            <p data-field="map-summary">У коді бази резервування спрямовано до Orders. Ціль кандидата невідома.</p>
+            <details open>
+              <summary>Джерело зміни (умовне)</summary>
+              <p class="quiet" data-field="map-source">Місце виклику видно в checkout/reserve.ts:41. Конфігурація маршрутизації кандидата недоступна.</p>
+            </details>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+</body>
+</html>

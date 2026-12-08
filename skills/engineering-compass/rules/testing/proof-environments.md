@@ -51,6 +51,12 @@ stubs/Spies before action. A throwing stub is insufficient if swallowed failure 
 assertions passing. Avoid duplicate target/interaction proof; call counts need a
 contract, and observing `abort()` proves no cancellation effect.
 
+Exercise the relationships that distinguish a defect when generating inputs.
+For stable ordering, distinct IDs in descending input order with equal
+priority distinguish an unintended ascending-ID tiebreaker. Verify the
+preserved relative order independently of the sorter. A filter that discards
+equal keys leaves the tie guarantee open.
+
 ## Environments
 
 **Default:** choose the smallest real environment that can falsify the guarantee.
@@ -62,3 +68,12 @@ new Check IDs. Required unrun environments stay gaps; CI can cover local unavail
 supported environment and affected execution scope match. Product owns the
 support promise and Tooling owns the actual job and native selection facts. An accidental run creates no support promise.
 
+
+For a claim about reproducibility of an agent workflow, use fresh sessions
+with the same skill revision, scenarios, model, permissions and settings.
+Use independent criteria and retain each attempt. Apply any technical rerun
+rule fixed before execution. Across complete groups, report the fraction
+with any success and the fraction with success on every attempt, using the
+same denominator. For example, success patterns `+++`, `+-+` and `-+-`
+give 3/3 for any success and 1/3 for all three. Identify incomplete groups,
+technical failures and limited traces separately from failed behavior.

@@ -44,3 +44,10 @@ and their scope, or a concrete proof gap or unresolved outcome.
    reassessment. Where execution or confirmation is unavailable, state the
    exact gap and the required condition for a fresh observation. Preserve the
    evidence and its limits in the existing result.
+
+For a requested ML reproduction, match data and split, preprocessing, code
+and version, model and weights, command, settings, seeds, runtime and metric
+inputs and definition. Use matching observations or run a new evaluation when
+needed and authorized. Compare independent measurements at the applicable
+tolerance. A run with material differences establishes results for its own
+configuration, even when the displayed values happen to match.

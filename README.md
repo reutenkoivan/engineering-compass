@@ -58,3 +58,10 @@ to synchronize with one `release` snapshot and verify the installed package.
 If an existing project still has a Compass binding in its instructions,
 run Setup explicitly in that project to follow the
 [legacy policy migration](skills/engineering-compass-update/migrations/reconcile-project-policy.md).
+
+When moving to 0.7.0, see the [release migration](skills/engineering-compass-update/migrations/reconcile-v0-7-0-practices.md)
+for affected scopes. An affected rule or binding can live in nested instructions
+even when the root has no Compass binding. Run Setup explicitly in the affected
+project after Update verifies the global installation. Review the exact local
+policy changes before applying them. A self-contained policy with no material
+conflict requires no project migration.

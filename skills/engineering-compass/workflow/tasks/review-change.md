@@ -9,8 +9,12 @@ its approved basis.
 
 The identifiable approved basis, current candidate, review scope and
 applicable requirements. Use accessible current proof, with missing or
-invalidated evidence marked explicitly. Where independent review is required,
-the executor is separate from the candidate's author.
+invalidated evidence marked explicitly. For formal Product change review,
+require current evidence for the material guarantees and an independent
+reviewer. Apply independence also when the request or effective policy
+requires it. An author may perform a preservation review when the request
+and policy permit. A separately scoped assessment can return findings on
+available evidence while formal prerequisites are outstanding.
 
 ## Produces
 

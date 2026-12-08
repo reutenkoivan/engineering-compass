@@ -53,6 +53,14 @@ that only rename constructors, delegate once or return input. Method count diffe
 from invocation count; stateless operations may have effects. Validation alone
 requires no factory.
 
+When evaluating a boundary, imagine deleting it. Trace where validation,
+decisions, configuration, access and proof would move. A private pass-through
+may leave all of them with the same owner. Removing a policy module may
+scatter eligibility and validation across callers. Removing a public facade
+can change the supported import path and expose private access even when it
+delegates the behavior. Evaluate these effects and the evidence for preserving
+them before choosing the boundary.
+
 ## File export contracts
 
 **Invariant:** assess the file contract when adding, removing, renaming, moving,

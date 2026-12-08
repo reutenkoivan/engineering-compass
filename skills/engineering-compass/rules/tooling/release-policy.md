@@ -16,3 +16,11 @@ A separate compatibility comparator needs a concrete missed change or proven dis
 manual-review cost; it fills the gap without replacing authored intent. Static priority
 does not activate speculative SemVer inference, API snapshots or declaration suites.
 Prepared intent, verified candidate and actual delivery differ; metadata permits no publish.
+
+For a staged risky release, agree the eligible comparison baseline, exact
+candidate, decision window, sufficient sample and what triggers continuation,
+a pause or rollback. Include the agreed error-budget burn signal when it applies.
+A confirmed critical breach applies its agreed action even when other signals
+are favorable. Read [Operations](../operations.md) for recovery evidence when
+the release relies on rollback or another recovery or containment path. The
+release owner applies the release condition.

@@ -11,7 +11,27 @@ records the question and subject. Treat explicit operator approval of the
 applicable revision as its own result.
 
 Match returned evidence to the specific dispatch and attempt, executor,
-subject, input revisions and source. Check author and reviewer identities
+subject, input revisions and source.
+
+For a nested wait retain the parent and child invocation identities, current
+attempt, owner of continuation, needed result and expected event. Deliver the
+matching event to that owner. The child rechecks its basis and authority and
+returns the result or next wait. Apply the matching completed child result
+once to the parent. Other branches retain their own waits.
+
+For a shared guarantee, accepted child results establish their own outputs.
+Verify the shared criterion separately when the conjunction does not establish
+it. For example, successful generation and publication steps leave channel
+agreement open until the observed channel tree matches the expected tree at
+the required revision.
+
+Before a dependent action starts, establish that its exact consumed state is
+available and matches the required basis. A squash revision can supply it
+when provenance and required inputs match. A generated client or deployed state
+must be available at its own matching identity when the action consumes it.
+Keep that action waiting for the matching input and continue eligible branches.
+
+Check author and reviewer identities
 when independence applies. An already accepted result for the same invocation
 and attempt cannot advance its branch again. Apply the matching conditions
 independently to distinct expected invocations, including equal conclusions.

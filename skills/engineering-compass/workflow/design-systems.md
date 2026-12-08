@@ -26,12 +26,16 @@ iterations before preparing the revision.
    screenshots and links, and clarify uncertain reference roles. Await the
    operator's explicit end of reference collection. Establish the business
    basis through its independent review and approval before dependent
-   architecture planning.
+   architecture planning. A bounded exploratory sketch can answer a material
+   research question before architecture approval. Record its conditions,
+   observation and limits, such as whether readers recognize a target in a
+   dense menu. Apply experiment authority and prerequisites when it runs code.
 3. **Structure and Lo-fi.** Prepare the architecture plan with module map,
    relationships, data flows and pattern classification. Get independent
-   architecture review and operator approval before drawing. Prepare the
-   Lo-fi variants and transition maps by authorized local action; explore
-   independent mechanisms in parallel while narrowing choices. Use Verify
+   architecture review and operator approval before preparing formal Lo-fi
+   variants and handoff maps by authorized local action. For consequential
+   alternatives carrying the same approved basis, apply the architecture
+   comparison method to distinct UI mechanisms before shared critique. Use Verify
    actual result for automatic checks of agreed coverage, transition
    availability and map-to-frame consistency. Walk a realistic scenario
    with the operator before Lo-fi approval.
