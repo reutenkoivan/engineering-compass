@@ -26,4 +26,5 @@ any independently settled points.
 On receipt reconcile the answer with prior evidence, showing what changed.
 Keep operator testimony separate from observations of target users. Ask
 again only where materially different interpretations remain. Clarification
-alone grants no approval.
+alone grants no approval. Return any additional explicit instruction in the
+reply separately for its own scope and authority check.

@@ -7,12 +7,19 @@ authorized.
 
 ## How Compass works
 
-The **coordinator** works backward from the user's goal, reuses valid results
+The **coordinator** first separates [work orders](skills/engineering-compass/workflow/coordinator/work-orders.md).
+Each requests one result with a stop boundary. Feedback or a screenshot
+alone invites discussion. A request for a plan ends at the plan. Before
+promising or making a change, Compass checks explicit permission for the
+action and scope. It plans through verification and recovery so related
+decisions can be asked together and answered separately.
+
+The coordinator works backward from the user's goal, reuses valid results
 and finds the next missing prerequisite. A lookup can end at its source.
 A small authorized change can use a local action and its check. When a
 specialized result is needed, the coordinator assembles a task assignment.
 
-![The coordinator selects a task by outcome and rules by impact. Inside the executor, the task uses its contract, inputs and rules to do the work. The coordinator checks the result, advances ready branches and rechecks blocked ones when the missing input arrives.](docs/engineering-compass-workflow.svg)
+![The coordinator checks the order and authority, then selects a task by outcome and rules by impact. Inside the executor, the task uses its contract, inputs and rules to do the work. The coordinator checks the result, advances ready branches and rechecks blocked ones when the missing input arrives.](docs/engineering-compass-workflow.svg)
 
 ### What the executor receives
 
@@ -37,10 +44,25 @@ Independent work continues. A [matching event](skills/engineering-compass/workfl
 triggers a fresh check of the inputs and permissions. The coordinator reports
 the supported outcome and any remaining limits.
 
+The [progress graph](skills/engineering-compass/workflow/ui/progress-graph.md)
+expands the current stage. Each selected task keeps its exact index name
+and shows the confirmed result, current action or next condition.
+
+### The Sharpening Loop
+
+For an open recommendation, review against criteria or a separate material
+evidence assessment before a specific action, the coordinator runs
+[isolated rounds](skills/engineering-compass/workflow/coordinator/isolated-rounds.md).
+“Review this plan” uses two independent reports and two new reviewers of
+the synthesis. “Review this plan in three isolated streams” uses three
+and three. Every verifier receives all accepted initial reports. The count
+applies to this order and its repeats. Both phases require permission to
+delegate and share their inputs. A factual comparison needs no loop.
+
 ## Install the Codex plugin
 
 Add the GitHub marketplace and install Engineering Compass. The plugin includes
-the Compass, Setup, and Update skills.
+the Workflow, Setup, and Update skills.
 
 ```sh
 codex plugin marketplace add reutenkoivan/engineering-compass --ref release
@@ -51,8 +73,9 @@ To test from a local checkout, use `codex plugin marketplace add /path/to/engine
 in the first step. In the desktop app, choose the Engineering Compass marketplace
 in the Plugins Directory and install the plugin. Start a new chat after installation.
 
-Compass is available globally after installation. Codex can select it for
-engineering tasks from its description.
+Codex can select Workflow automatically for engineering tasks in any repository,
+including feedback on a project screenshot. Selection can vary. Invoke
+`$engineering-compass:engineering-compass` for an explicit request.
 
 ## Reconcile project rules
 
@@ -61,11 +84,18 @@ whose rules you want to review. A standalone installation exposes
 `$engineering-compass-setup`. The
 [Setup procedure](skills/engineering-compass-setup/setup.md) audits the
 project's current rules against all installed Compass rules and applies
-the agreed project edits after review. Project rules stand on their own.
+the agreed project edits after review. Approve the exact edits and the
+limited recovery on failed verification together. Project rules stand on their own.
 
 ## Update the global installation
 
-**Upgrading to 0.8.0 from an earlier release.** Before invoking the installed
+**Crossing 0.9.0.** Before running the old Update, read the
+[work orders migration](skills/engineering-compass-update/migrations/reconcile-work-orders.md)
+in the verified incoming package. Preserve open orders, exact decisions,
+attempts and round membership. Cover events through activation. When
+crossing several versions apply all relevant records in release-map order.
+
+**Crossing 0.8.0.** Before invoking the installed
 Update, use the [release map](skills/engineering-compass-update/release-map.md)
 in the verified incoming package. Preserve the previous version, snapshot
 and open work. The four migrations belong to one upgrade.
@@ -80,7 +110,7 @@ installation exposes `$engineering-compass-update`. Update follows the
 [global refresh procedure](skills/engineering-compass-update/bundle-refresh.md)
 to synchronize with one `release` snapshot and verify the installed package.
 
-After the upgrade to 0.8.0, give the newly installed Update both actual
+After verifying the full package and all three skills, give the newly installed Update both actual
 versions and snapshot references in a fresh session. Request the post-refresh
 handoff to check the transition without refreshing again.
 

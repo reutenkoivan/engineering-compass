@@ -28,6 +28,10 @@ revision. A new attempt requires confirmation that the original effect is
 absent and that the owning contract permits retry. A general retry-safety
 flag alone is insufficient.
 
+Local edit authority alone cannot authorize delivery. Recheck the
+permitted actor, environment, payload and recipient even for a delegated
+attempt. Recovery also needs current authority. Return uncovered effects
+to the coordinator without issuing an attempt.
 Check the governing condition for the exact target, candidate and active
 authorization immediately before issuing an attempt. When evidence sufficiency
 is a separate prerequisite, match the accepted assessment to the current

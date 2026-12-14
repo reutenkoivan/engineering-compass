@@ -1,8 +1,18 @@
 # Reconcile project rule conflicts
 
-Present each conflict with both rules, their source and scope, the
-consequences of changing the project rule, and a recommended resolution.
-Ask the operator to choose one of these outcomes for each conflict.
+Reuse exact current decisions first. For a new recommendation among viable
+resolutions, have the active coordinator run The Sharpening Loop once for
+that result. On direct Setup use [Workflow](../engineering-compass/workflow.md)
+from this verified package. Audit reading alone does not run it. Respect
+effective project rules, including transfer limits. If a required executor,
+permission or input is unavailable, leave the recommendation and dependent
+decision open and continue independent audit work.
+
+Before asking, present both rules, sources, scope, risks, checked
+recommendation and exact change. Include the trigger, bounds and method
+for undoing only our changes on failed verification. Apply the
+[recovery checks](setup.md#apply-and-verify) even for legacy removal alone.
+Obtain separate answers for each ready conflict.
 
 1. **Project rule.** Keep the current project requirement.
 2. **Compass rule.** Remove the conflicting project requirement in the
@@ -19,8 +29,8 @@ choice removes the conflicting provision without copying the Compass rule
 into the project. Keep the audit findings and decisions in the Setup
 conversation.
 
-Group independent decisions and revisit related ones when an answer
-changes their scope or consequences. Reuse an exact approval when it
+Group only related ready questions. Revisit only dependent decisions
+when a shared basis changes. Reuse an exact approval when it
 still covers the proposed edit. After the last answer, compare the agreed
 rules with one another and with the mandatory project checks. If a check
 still requires incompatible behavior, present the exact check and wait
