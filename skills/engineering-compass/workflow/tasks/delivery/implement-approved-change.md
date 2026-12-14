@@ -23,7 +23,11 @@ Include source and rule revisions actually used, limits and outstanding inputs.
    the approved basis. Distinguish a correction or approved conditional branch
    from a material invalidation. Return new material impacts for reassessment
    before dependent changes.
-2. Implement the target and reconcile affected consumers, documentation,
+2. Immediately before each effect confirm the actor, action, environment,
+   revision and continuing permission, including writes by tests and
+   generators. Reconcile uncertain attempts before retry. Require separate
+   coverage for recovery and external effects. Return uncovered consequences
+   before acting. Implement the target and reconcile affected consumers, documentation,
    data and superseded forms. Locate relevant declarations and references by
    meaning as well as by identifiers. Reconcile preparation, Cases, support,
    environments and proof when applicable, including evidence whose files

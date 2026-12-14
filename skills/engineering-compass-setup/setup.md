@@ -23,17 +23,25 @@ installation before comparing its rules.
    when local policy uses a separate evidence assessment as an action prerequisite.
    Check the [coordinator migration](../engineering-compass-update/migrations/reconcile-workflow-coordinator.md#project-policy)
    for affected local routes, policy, bindings and unfinished work.
+   Apply the [work orders migration](../engineering-compass-update/migrations/reconcile-work-orders.md)
+   to affected instructions, checks, display formats and active orders.
 2. If the project still binds itself to Compass, follow the
    [project policy migration](../engineering-compass-update/migrations/reconcile-project-policy.md)
    to identify the previous rule source and the exact binding to retire.
 3. Follow the [full audit](local-rules-audit.md) to compare all current
    project rules with all installed Compass rules and identify every conflict
    and affected mandatory check.
-4. When conflicts exist, use [conflict reconciliation](reconcile-conflicts.md)
+4. Reading Workflow for comparison alone does not execute its procedures.
+   For a new recommendation on an open conflict use the current coordinator
+   or, on direct Setup, route that result through the same installed
+   [Workflow](../engineering-compass/workflow.md). Require its checked
+   synthesis before seeking the dependent decision. Reuse exact current
+   decisions and preserve project precedence and transfer restrictions.
+   When conflicts exist, use [conflict reconciliation](reconcile-conflicts.md)
    to collect the operator's decisions and prepare the local rule changes.
    Include removal of any legacy binding in the agreed transition. If the
    audit finds neither conflicts nor a legacy binding, report the result and
-   finish.
+   finish without edits. New local safeguards require a separate policy order.
 
 <a id="root-configuration-and-verification"></a>
 ## Apply and verify
@@ -41,12 +49,17 @@ installation before comparing its rules.
 If an earlier Update reaches this section through its verification link,
 use the [migration handoff](../engineering-compass-update/migrations/reconcile-project-policy.md#handoff-from-earlier-update).
 Project writes require an explicit Setup request and approval of the exact
-local changes under the current audit.
+local changes under the current audit. Include explicit permission for
+recovery on failed verification, even for legacy removal alone. Specify
+the exact regions, expected states and method for restoring only our own
+edits from the verified prior content. Without required recovery authority
+make no write.
 
 Apply the agreed changes together once every conflict has a decision and
 every mandatory check affected by the proposed changes can accept the result.
-Recheck the installed inputs and affected files immediately before writing.
-If either changed, re-audit the affected decisions before applying them.
+Recheck current authority, installed inputs and affected files immediately
+before each write.
+On unexpected changes stop and re-audit affected decisions.
 
 Edit the existing project rule owners and the separately agreed legacy
 binding. Keep unrelated text, rules, and user edits. Project instructions
@@ -57,9 +70,11 @@ project instructions.
 Read back the effective policy and changed links. Confirm each decision is
 reflected in the resulting text. Verify affected mandatory checks and scope,
 including that removing a rule preserved neighboring requirements. If
-verification fails, undo this operation's edits where they can be reverted
-without overwriting concurrent changes. Report the changes, verification
-and any unresolved state.
+verification fails, recheck the exact recovery grant and current state of
+each region immediately before undo. Restore only separable authorized
+edits with a guard against concurrent changes. Verify the recovered state.
+On withdrawal or conflict preserve others' edits, skip any uncovered write
+and report residual changes, verification and the condition for recovery.
 
 ## Design systems policy checks
 

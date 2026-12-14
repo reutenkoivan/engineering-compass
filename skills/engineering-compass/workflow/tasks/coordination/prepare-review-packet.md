@@ -29,9 +29,11 @@ If independent review gates approval, record both as outstanding while
 that review is blocked, including at a handoff-only endpoint.
 Identify the review kind, candidate, basis and event needed to resume a
 pending independent assessment.
-For an outstanding branch identify the scope, exact packet, missing
-return and any accepted peer by reference. Include only material authorized
-for this recipient. A packet by itself establishes no review or decision.
+Keep the outstanding stream, exact packet, missing return and accepted
+peer references in the coordinator record. Give each executor only the
+authorized inputs for its phase, without private links or same-phase work,
+including on replacement. Synthesis reviewers need the complete accepted
+initial set, exact draft, dispositions and sources. A packet by itself establishes no review or decision.
 
 State implementation scope explicitly in the packet. For a request ending
 at review or handoff, say that implementation is outside the request's scope.

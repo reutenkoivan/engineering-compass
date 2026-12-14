@@ -34,8 +34,10 @@ under common conditions and record the participant's own observation.
 ## Decision request
 
 Use when the workflow supplies a scoped request for an operator choice or
-approval. Present the question and the exact subject, scope and revision or
-direction it covers. Show the affected scenario or contract, rationale,
+approval. Before each question show its exact subject, scope, exclusions,
+revision or direction, material gaps and consequences, including refusal.
+Keep independent options separately answerable and protect private replies.
+Omit empty decision sections when no reply is needed. Show the affected scenario or contract, rationale,
 viable alternatives, consequences and findings needed for this round.
 Make the complete current proposal and its supporting evidence reachable.
 State the dependent action or decision that awaits the reply.

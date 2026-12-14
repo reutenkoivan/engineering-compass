@@ -1,2 +1,5 @@
+interface:
+  display_name: "Setup"
+  short_description: "Review and reconcile repository rules"
 policy:
   allow_implicit_invocation: false

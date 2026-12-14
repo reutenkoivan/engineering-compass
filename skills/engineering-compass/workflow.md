@@ -11,7 +11,14 @@ assignment opens a nested route.
 For a coordinator, use the smallest applicable route. Count complete current
 text already available to this executor. Wait for each read to finish.
 
-- For a status or lookup alone, use the narrow source. Reconcile returns
+- Apply prohibitions immediately. Before promising a change, including in
+  an announcement, establish the requested endpoint and explicit authority.
+  For ambiguity or any determination or revision of authority, finish
+  [Work orders](workflow/coordinator/work-orders.md) after this file and
+  before a dependent reply, choice of action or request for consent.
+  Include feedback, new work orders, partial answers and withdrawals.
+  Skip this read for a simple lookup or status without a new action.
+- For an unambiguous status or lookup alone, use the narrow source. Reconcile returns
   and interrupted work with Resumption. A duplicate check can end there.
 - **Before producing a new result**, read [Execution](workflow/coordinator/execution.md),
   [Principles](principles.md) and the [Context Map](context-map.md) in full.
@@ -125,16 +132,16 @@ Reuse complete current text already available to the same executor.
   dispatching with deferred return, and for reconciling an event or recovering
   an invocation. A duplicate check alone needs only this procedure and the record.
 - [Isolated rounds](workflow/coordinator/isolated-rounds.md) for the parent
-  after prerequisites are identified, before starting or continuing a pair.
-  Select a pair for a **new recommendation on an open choice**, **review
+  after prerequisites are identified, before starting or continuing **The Sharpening Loop**.
+  Pass the order's stream requirement. Select the loop for a **new recommendation on an open choice**, **review
   against criteria** or **separate evidence assessment needed for a material
   readiness condition of an identified dependent action**. Apply to every
   result, including local and nested work. Use the exact guarantee, proof
   criterion and dependent condition. A contextual mention of a possible
   action, ordinary verification, a factual comparison, production of variants,
-  a participant's choice or a packet alone does not require a pair. Evidence
-  assessed within a paired review belongs to that review. Reuse sufficient
-  accepted assessments. Branches never recursively organize their own pair.
+  a draft, a participant's choice or a packet alone does not require the
+  loop. Evidence assessed within a review belongs to that review. Reuse
+  sufficient accepted assessments. Branches never organize another loop.
 
 ## Present the route
 

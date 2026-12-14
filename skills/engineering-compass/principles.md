@@ -27,6 +27,16 @@ implementation.
 - **Contextual choice:** choose using the stated conditions and verify the shared
   guarantees.
 
+## Authority and decisions
+
+- **Invariant:** require explicit current authority for each state change.
+- **Invariant:** let the operator decline each independent choice separately.
+- **Invariant:** disclose material unknowns before a dependent decision.
+
+**Default:** reduce avoidable questions by planning through verification
+and recovery before seeking a decision. Preserve all three guarantees and
+the complete requested outcome even when this requires more decisions.
+
 ## Supported paths
 
 **Invariant:** when designing, changing or assessing how a person or agent
