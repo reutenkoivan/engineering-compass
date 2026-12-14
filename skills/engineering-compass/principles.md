@@ -27,6 +27,28 @@ implementation.
 - **Contextual choice:** choose using the stated conditions and verify the shared
   guarantees.
 
+## Supported paths
+
+**Invariant:** when designing, changing or assessing how a person or agent
+achieves a goal, start from their role and actual or planned entry. Establish
+the outcome and preserve required correctness, access controls, safety,
+accessibility, informed choice and compatibility. Trace affected decisions
+through their owners to direct and indirect consumers. Stop at an evidenced
+unchanged boundary. State limits on visibility. Unknown consumers are not
+an empty set. Defer only decisions that depend on material unknowns.
+
+**Default:** make the supported path easier to find, predict and follow than
+recreating it. Find why someone might bypass it. Let the owner enforce the
+guarantee once. Remove repeated decisions and manual work without shifting
+them to another role or phase. Retain necessary controls and alternatives.
+Explain the cost and protected guarantee of a harder path.
+
+**Contextual choice:** fit the mechanism and explanation to the goal and
+authority. Preservation can suffice. For simplification claims compare like
+conditions separately against the baseline and any plausible workaround.
+Distinguish observed effort, predicted effects and evidence about people.
+Report barriers outside scope separately.
+
 ## Change boundary and completion
 
 Improve the touched responsibility and its causal effects proportionately.

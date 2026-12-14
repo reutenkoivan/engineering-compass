@@ -1,26 +1,41 @@
 # Engineering Compass
 
-Engineering Compass routes web development work to the engineering rules that
-apply, from defining product behavior to delivering and verifying changes.
-The request classifier organizes the needed result, scope and authority.
-[Workflow](skills/engineering-compass/workflow.md) chooses the path and sends
-the applicable rules and current inputs to the executor.
+Engineering Compass helps Codex plan, implement and verify engineering changes.
+Its coordinator builds a [dynamic workflow](skills/engineering-compass/workflow.md)
+from the requested outcome, the available evidence and what the user has
+authorized.
 
 ## How Compass works
 
-![Requests become structured inputs. Workflow selects a task or local action with the applicable rules, receives its result, and resumes waiting branches on matching events.](docs/engineering-compass-workflow.svg)
+The **coordinator** works backward from the user's goal, reuses valid results
+and finds the next missing prerequisite. A lookup can end at its source.
+A small authorized change can use a local action and its check. When a
+specialized result is needed, the coordinator assembles a task assignment.
 
-Ready branches can run an indexed task or an authorized local action.
-Each result returns to Workflow for reconciliation with the current scope,
-basis and evidence. A waiting branch resumes only on the event matching its
-prerequisite, subject and attempt. Other ready branches can continue.
+![The coordinator selects a task by outcome and rules by impact. Inside the executor, the task uses its contract, inputs and rules to do the work. The coordinator checks the result, advances ready branches and rechecks blocked ones when the missing input arrives.](docs/engineering-compass-workflow.svg)
 
-A task contract describes when to use the task, what it requires, how it runs,
-and what it produces. Find the contract for a particular result in the
-[task index](skills/engineering-compass/workflow.md#task-index).
+### What the executor receives
 
-Project instructions take precedence where they overlap with and conflict with
-Compass rules.
+| Part of the assignment | How the coordinator selects it | How the task uses it |
+| --- | --- | --- |
+| **Task contract** | Match the missing result in the [task index](skills/engineering-compass/workflow/tasks.md). | Follow the procedure and produce the specified output. |
+| **Inputs** | Gather current facts, prior results, decisions, scope and permissions for this step. | Work on the identified revision within the authorized limits. |
+| **Rules** | Use the [Context Map](skills/engineering-compass/context-map.md) to select rules by the action and its consequences. | Apply them as task configuration alongside [Principles](skills/engineering-compass/principles.md). Project instructions take precedence in a conflict. |
+
+The coordinator specifies where to stop and selects a local or delegated
+[executor](skills/engineering-compass/workflow/coordinator/execution.md#select-an-executor).
+The executor runs the task. **The task performs the analysis or change**
+and returns its result, evidence and gaps. The same task can use different
+rules in different contexts.
+
+### How the workflow adapts
+
+The coordinator [checks each return](skills/engineering-compass/workflow/coordinator/execution.md#accept-results-and-resume)
+against the assignment and decides which steps can use it. Tasks never call
+one another. A missing prerequisite pauses only the affected branch.
+Independent work continues. A [matching event](skills/engineering-compass/workflow/coordinator/resumption.md#reconcile-an-event)
+triggers a fresh check of the inputs and permissions. The coordinator reports
+the supported outcome and any remaining limits.
 
 ## Install the Codex plugin
 
@@ -50,10 +65,24 @@ the agreed project edits after review. Project rules stand on their own.
 
 ## Update the global installation
 
+**Upgrading to 0.8.0 from an earlier release.** Before invoking the installed
+Update, use the [release map](skills/engineering-compass-update/release-map.md)
+in the verified incoming package. Preserve the previous version, snapshot
+and open work. The four migrations belong to one upgrade.
+
+1. Preserve [unfinished recommendations and reviews](skills/engineering-compass-update/migrations/reconcile-isolated-workflow-reviews.md#before-the-first-refresh-across-080).
+2. Retain the evidence and affected actions for [dependent assessments](skills/engineering-compass-update/migrations/reconcile-dependent-evidence-assessments.md).
+3. Follow the [coordinator migration](skills/engineering-compass-update/migrations/reconcile-workflow-coordinator.md#before-the-first-refresh-across-080) for open work and pending events.
+4. Preserve affected roles, consumers and decisions under the [supported paths migration](skills/engineering-compass-update/migrations/reconcile-supported-paths.md).
+
 Invoke `$engineering-compass:engineering-compass-update`. A standalone
 installation exposes `$engineering-compass-update`. Update follows the
 [global refresh procedure](skills/engineering-compass-update/bundle-refresh.md)
 to synchronize with one `release` snapshot and verify the installed package.
+
+After the upgrade to 0.8.0, give the newly installed Update both actual
+versions and snapshot references in a fresh session. Request the post-refresh
+handoff to check the transition without refreshing again.
 
 If an existing project still has a Compass binding in its instructions,
 run Setup explicitly in that project to follow the

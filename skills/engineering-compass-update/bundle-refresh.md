@@ -48,8 +48,8 @@ uses the same fast-forward and verification.
 
 Verify that the active package's `plugin.json` and complete `skills/` tree
 match the selected snapshot, including file paths and contents. Include the
-Workflow index and any operator interface, classifier, task and profile files
-present in the snapshot. Report the verified version, installed path, and
+Workflow entry and index, coordinator procedures, nested task contracts,
+operator components and any compatibility files in that snapshot. Report the verified version, installed path, and
 snapshot commit on success. A fresh
 Codex chat discovers the updated package.
 
