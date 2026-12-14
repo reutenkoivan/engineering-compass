@@ -18,3 +18,4 @@ historical rule sources and prerequisite evidence.
 | `0.5.0` | `0.4.0` | — |
 | `0.6.0` | `0.5.0` | [verify-structure-transition.md](migrations/verify-structure-transition.md) |
 | `0.7.0` | `0.6.0` | [reconcile-v0-7-0-practices.md](migrations/reconcile-v0-7-0-practices.md) |
+| `0.8.0` | `0.7.0` | [reconcile-isolated-workflow-reviews.md](migrations/reconcile-isolated-workflow-reviews.md), [reconcile-dependent-evidence-assessments.md](migrations/reconcile-dependent-evidence-assessments.md), [reconcile-workflow-coordinator.md](migrations/reconcile-workflow-coordinator.md), [reconcile-supported-paths.md](migrations/reconcile-supported-paths.md) |

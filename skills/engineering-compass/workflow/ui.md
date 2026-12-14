@@ -17,6 +17,19 @@ Name the affected subject or revision, what is waiting and which event or
 recovery allows it to resume. For an inaccessible source, show its exact
 path, cause and dependent work. Show relevant independent results and place
 `HEAD` at the prerequisite when the message addresses the waiting branch.
+For an isolated round, show the current pass and revision, each branch's
+status, and what would resume a missing branch. Preserve the privacy of
+unreturned work.
+For an evidence-dependent action, show assessment completion, the exact
+remaining readiness condition and any separate permission or attempt wait.
+
+## Interview
+
+Show the supplied understanding, the missing fact and why it matters.
+Present a concise question in the operator's vocabulary. For a question
+draft label it as a draft. On return show changed assumptions and remaining
+uncertainty. In a comparison keep labels neutral, show the supplied pair
+under common conditions and record the participant's own observation.
 
 ## Decision request
 
@@ -48,6 +61,8 @@ needed, and retain the supplied distinction among findings, proof gaps and
 optional improvements. Show decisive evidence and unresolved material
 differences. Identify outstanding independent review or approval when
 the packet records one.
+When a report has been checked in isolated rounds, show its completion and
+any outstanding findings, proof or decisions for the candidate.
 
 Use the [Review evidence summary](ui/review-evidence.md) for material candidate evidence. Use the [Architecture delta](ui/architecture-delta.md) when a relationship, boundary or responsibility affects the review.
 

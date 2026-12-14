@@ -58,7 +58,10 @@ A single diff can provide this traceability.
 **Invariant:** verify the actual candidate with evidence capable of detecting
 the loss that the structural change could cause. Reuse existing checks when
 they cover the affected property and the evidence applies to the candidate.
-State remaining evidence gaps.
+Compare how affected consumers reach and use the result and where the
+next ordinary change would be made against the preservation target.
+Identify any new coordination or repeated decisions even with unchanged
+runtime behavior. State remaining evidence gaps.
 
 - When files move or a split adds files, verify affected native selection,
   consumers, and stale references. For a moved Test, also verify execution and

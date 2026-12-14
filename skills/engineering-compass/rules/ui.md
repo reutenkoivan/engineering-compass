@@ -4,6 +4,11 @@ Keep the meaning of the interface with its semantic owner. Composition
 coordinates the view and its state. Platform mechanisms, styling, and
 customization serve its interaction contract.
 
+**Default:** make the relevant status or permitted action discoverable from
+the user's entry in each affected state and transition. Give status priority
+when action would mislead. Preserve context, informed consent, refusal and
+accessible alternatives. Check discoverability without supplying the route.
+
 ## Customization review
 
 **Invariant:** adding, changing, removing, or reviewing UI requires reviewing existing and new customization
@@ -25,7 +30,8 @@ Read every applicable owner in full.
   evaluates or changes a shared visual decision. It routes to the catalog
   for candidate pattern classification.
 - Read [UI state transition maps](ui/state-transition-maps.md) when creating,
-  changing, or reviewing a map, or when the active visual stage requires one.
+  changing, or reviewing a map, when the active visual stage requires one,
+  or for a single UI transition, timing, pending action or recovery decision.
 - Read [UI composition](ui/composition.md) when changing or evaluating Page or
   widget responsibility, controlled rendering, view state, or view interfaces,
   including when deriving them from a design-system pattern.

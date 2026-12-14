@@ -46,13 +46,28 @@ the request open. Record the completion status in the current reply.
 
 ## Review and approval validity
 
-**Invariant:** required independent reviewers are separate from the author
-of the review subject. The review basis includes the complete current
-candidate, known uncertainties, applicable requirements and access to
-canonical facts. Pre-implementation review distinguishes planned evidence
-from actual evidence. If a separate reviewer is unavailable, a transferable
-packet keeps the review outstanding while independent authorized work may
-continue. A packet or the author's review leaves the independence gate open.
+**Invariant:** an applicable independent review requires two eligible
+reviewers in separate contexts for the same candidate and basis. Reviewers
+are distinct from each other and from its authors, including co-authors of
+the exact subject. Each receives the complete current candidate, known
+uncertainties, applicable requirements and access to canonical facts.
+Pre-implementation review distinguishes planned evidence from actual
+evidence. Review findings and proof limits carry through a checked synthesis.
+When a required branch is unavailable, its transferable packet keeps the
+review outstanding while independent authorized work may continue. An
+author's analysis can supply evidence for those reviewers.
+
+Use a completed result from an earlier review policy when its recorded
+rules, scope, subject and basis still apply, unless an approved transition
+explicitly reopened it. A new or reopened review uses the current applicable
+requirements for its own subject. For a dependent review, assess the
+validity of each prerequisite on its recorded basis.
+
+A completed review can report material findings about a candidate. A
+dependent approval or completion that requires those findings to be
+resolved awaits their disposition. Internal checks of a recommendation
+support the recommendation itself. A formal Product review and explicit
+operator approval are separate results at their applicable stages.
 
 **Default:** distinguish requirement violations, missing evidence/questions,
 and optional improvements. A preference does not change a rule's level.
