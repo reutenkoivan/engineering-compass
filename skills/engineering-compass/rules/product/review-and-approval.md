@@ -46,8 +46,10 @@ the request open. Record the completion status in the current reply.
 
 ## Review and approval validity
 
-**Invariant:** an applicable independent review requires two eligible
-reviewers in separate contexts for the same candidate and basis. Reviewers
+**Invariant:** an applicable independent review requires at least two eligible
+reviewers in separate contexts for the same candidate and basis. Require
+the full specified complement for each assessment, including verification
+of the synthesis, even when more than two are required. Reviewers
 are distinct from each other and from its authors, including co-authors of
 the exact subject. Each receives the complete current candidate, known
 uncertainties, applicable requirements and access to canonical facts.

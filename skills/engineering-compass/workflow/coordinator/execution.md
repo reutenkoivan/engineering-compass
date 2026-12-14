@@ -8,20 +8,28 @@ lookup needs no dispatch machinery. For selected work apply
 ## Record the basis
 
 - Link source, original message and part to the order, purpose, requested
-  boundary, authority, approvals and restrictions. Separate permission to
+  boundary and exact decision. Bind each permission to its evidence,
+  actor, subject, action, environment, revision, exclusions, validity
+  period or conditions and any withdrawal. Separate permission to
   read, delegate, disclose inputs, execute and write from actual readiness
   and operator consent.
 - For each dependent need retain the consumer, subject, claim, criterion,
   scope, controlling policy, package and local rule revisions, supporting
   facts and exact source versions. Distinguish proposals and observations.
 - Link parent and child invocation, assignment, executor, phase, attempt,
-  input revision and packet. For a pair include round and branch. Separate
+  input revision and packet. For the loop retain N, round, phase, expected
+  stream identities, attempts, waits and accepted report per stream. Separate
   the right to send, delivery attempts, channel acceptance, receipt, work
   started, return, acceptance and each use. Keep open conditions and
   continuation owners. Preserve authorized source references for recovery.
 - Track a requested operation, target and all attempts across replacements,
   including the actual condition at write, owner's observation and any
   uncertainty. A fresh invocation never resets a previous effect.
+
+- Supply the graph with the stage, contract, verbatim link label from the
+  executor's Task index revision, invocation state, supported result or
+  open prerequisite. Pass label and revision on direct assignments.
+  Distinguish unconfirmed delivery, start and current execution.
 
 ## Select an executor
 
@@ -68,8 +76,10 @@ attempts on that operation. Reevaluate affected decisions if inputs change.
 Use one exclusive coordinator or a verified environment mechanism. Never
 let independent resumptions both issue the same action.
 
+Revalidate the record and effective bounds before each assignment and
+at the actual action boundary, including local commands and retries.
 Record assignment before dispatch. For deferred work or any new wait apply
-[Resumption](resumption.md) before handoff. For a selected pair apply
+[Resumption](resumption.md) before handoff. For a selected loop apply
 [Isolated rounds](isolated-rounds.md) before dispatch.
 
 - **Sending.** One sender per delivery attempt. Recheck the right to delegate

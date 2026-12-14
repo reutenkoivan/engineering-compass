@@ -2,7 +2,8 @@
 
 Initial creation and setup can correct their own defects before completion.
 Afterward, make changes to skill files in a dedicated maintenance task. A task
-already scoped to the change qualifies. In an ordinary task, record the defect,
+explicitly authorizing that change qualifies. Topical relevance to
+maintenance alone grants no edit authority. In an ordinary task, record the defect,
 its impact, and the needed fix, then continue independent work.
 
 ## Planning
