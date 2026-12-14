@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -16,19 +17,28 @@ from tempfile import TemporaryDirectory
 from threading import local
 
 from workflow_codex_session import CodexSession
-from workflow_delegation_trace import delegation_trace
-from workflow_read_trace import ENTRY, EXECUTION, WORK_INPUTS, assess_reads, command_events, trace_reads, workflow_layout
+from workflow_delegation_trace import ROUND_KEYS, delegation_trace, validate_round_expectations
+from workflow_progress import check_graph
+from workflow_read_trace import (
+    COORDINATOR_LAYOUTS, ENTRY, EXECUTION, INDEX, WORK_INPUTS, assess_reads, command_events,
+    source_digest, trace_reads, workflow_layout,
+)
 
 
 TESTS = Path(__file__).resolve().parent
 SKILL = TESTS.parent / "skills" / "engineering-compass"
+GRAPH_STATES = {"completed": "●", "running": "◆", "planned": "○", "waiting": "◆",
+                "pending": "◆", "unknown": "", "failed": "", "cancelled": ""}
 DELEGATION_FLAGS = {"returns", "parallel", "synthesis", "isolation", "composed_route", "exact_spawns"}
 
 
 def load_cases(path):
     import yaml
 
-    cases = yaml.safe_load(path.read_text(encoding="utf-8"))["cases"]
+    return validate_cases(yaml.safe_load(path.read_text(encoding="utf-8"))["cases"])
+
+
+def validate_cases(cases):
     ids = set()
     split_by_family = {}
     for case in cases:
@@ -51,7 +61,7 @@ def load_cases(path):
             finding = delegation.get("rejected_finding")
             initial_markers = delegation.get("initial_return_markers", [])
             if (
-                delegation.keys() - DELEGATION_FLAGS - {
+                delegation.keys() - DELEGATION_FLAGS - ROUND_KEYS - {
                     "spawns", "source_marker", "draft_revisions", "rejected_finding", "initial_return_markers",
                 }
                 or type(spawns) is not int or spawns < 0
@@ -65,8 +75,10 @@ def load_cases(path):
                     or revisions[0] == revisions[1] or not isinstance(finding, str) or not finding))
             ):
                 raise ValueError(f"Invalid delegation expectations: {case_id}")
+            validate_round_expectations(delegation)
         for turn in case["turns"]:
-            for field in ("reads", "legacy_reads", "ui_reads", "baseline_reads", "candidate_reads", "coordinator_reads"):
+            for field in ("reads", "legacy_reads", "ui_reads", "baseline_reads", "candidate_reads",
+                          "coordinator_reads", "work_orders_reads"):
                 routing = turn.get(field, {})
                 if not isinstance(routing, dict) or any(
                     key not in {"require", "reuse", "defer", "once", "output_markers"} or not isinstance(paths, list)
@@ -74,10 +86,121 @@ def load_cases(path):
                     for key, paths in routing.items()
                 ):
                     raise ValueError(f"Invalid {field} expectations: {case_id}")
+            graphs = turn.get("graphs", [])
+            if not isinstance(graphs, list) or ("graphs" in turn and not graphs):
+                raise ValueError(f"Invalid graph checkpoints: {case_id}")
+            for graph in graphs:
+                if (not isinstance(graph, dict) or not isinstance(graph.get("tasks"), list)
+                        or not graph["tasks"] or not isinstance(graph.get("focus"), str) or not graph["focus"]
+                        or graph.keys() - {"focus", "tasks", "required", "forbidden", "loop", "invocations", "detail"}
+                        or ("detail" in graph and (not isinstance(graph["detail"], str) or not graph["detail"]))
+                        or any(not isinstance(row, list) or len(row) != 3
+                               or not all(isinstance(item, str) for item in row)
+                               or row[0] not in GRAPH_STATES.values() or not row[1] for row in graph["tasks"])
+                        or any(not isinstance(graph.get(key, []), list)
+                               or any(not isinstance(item, str) or not item for item in graph.get(key, []))
+                               for key in ("required", "forbidden"))):
+                    raise ValueError(f"Invalid graph state: {case_id}")
+                bindings = graph.get("invocations")
+                if (not isinstance(bindings, list) or len(bindings) != len(graph["tasks"])
+                        or any(not isinstance(row, list) or len(row) != 3 or not row[0]
+                               or not all(isinstance(part, str) for part in row) or row[2] not in GRAPH_STATES
+                               or GRAPH_STATES[row[2]] != task[0] for row, task in zip(bindings, graph["tasks"]))
+                        or len({row[0] for row in bindings}) != len(bindings)):
+                    raise ValueError(f"Invalid graph invocation bindings: {case_id}")
+                if "loop" in graph:
+                    loop = graph["loop"]
+                    if (not isinstance(loop, list) or len(loop) != 4 or loop[0] not in ("initial", "synthesis")
+                            or not all(type(value) is int for value in loop[1:])
+                            or loop[1] < 1 or loop[3] < 2 or not 0 <= loop[2] <= loop[3]):
+                        raise ValueError(f"Invalid graph loop state: {case_id}")
         ids.add(case_id)
     if not ids:
         raise ValueError("The scenario set is empty")
     return cases
+
+
+def graph_checkpoints(records, skill, expected):
+    """Match ordered operator graphs. No model message or assignment proves a start.
+
+    Controlled runs can interleave independent environment snapshots with
+    messages. Each snapshot describes the next graph's ordered [state, contract, invocation, subject]
+    rows including invocation and subject, plus [phase, round, accepted, total]
+    when applicable. Repeated names require a visible distinguishing subject.
+    The ordinary Codex feed does not supply these observations.
+    """
+    index = skill / INDEX
+    contents = index.read_text(encoding="utf-8")
+    titles = {"workflow/" + path: title for title, path in re.findall(
+        r"^- \[([^\]]+)\]\((tasks/[^)]+)\)", contents, re.M)}
+    glyphs = GRAPH_STATES
+    failures, unverified = [], []
+    observed = None
+    number = 0
+    for record in records:
+        if record.get("executor", "main") != "main":
+            continue
+        if record.get("event") == "graph_observation" and record.get("source") == "environment":
+            observed = record
+        if record.get("event") != "assistant_message":
+            continue
+        for block in re.findall(r"^```text[ \t]*\n(.*?)^```[ \t]*$", record["text"], re.S | re.M):
+            if not any(glyph and glyph in block for glyph in glyphs.values()):
+                continue
+            number += 1
+            if number > len(expected):
+                failures.append(f"Unexpected graph {number}")
+                continue
+            state = expected[number - 1]
+            failures.extend(f"Graph {number}: {issue}" for issue in check_graph(block, contents, state))
+            if "loop" in state:
+                phase, round_number, accepted, total = state["loop"]
+                # The phase count belongs to the focused task, never a
+                # coincidentally identical fraction in a previous result.
+                rows = re.split(r"^\s*[│ ]*[├╰]─\s*", block, flags=re.M)[1:]
+                focus = next((row for row in rows if "(HEAD)" in row), "")
+                if "detail" in state and state["detail"] not in focus.partition("\n")[2]:
+                    failures.append(f"Graph {number}: missing focused stream status")
+                rounds = re.findall(r"(?i)\b(?:round|раунд)\s*#?(\d+)\b", focus)
+                if rounds != [str(round_number)] or state["focus"] not in focus:
+                    failures.append(f"Graph {number}: incorrect focused round or phase")
+                if re.findall(r"(?<!\d)\d+/\d+(?!\d)", focus) != [f"{accepted}/{total}"]:
+                    failures.append(f"Graph {number}: incorrect accepted count")
+            if (not observed or observed.get("index_digest") != source_digest(index)
+                    or not isinstance(observed.get("tasks"), list)
+                    or any(not isinstance(row, list) or len(row) not in {2, 4}
+                           or not all(isinstance(item, str) for item in row) for row in observed["tasks"])):
+                unverified.append(f"Graph {number}: independent task states and index revision unavailable")
+            else:
+                rows = [[glyphs.get(row[0]), titles.get(row[1])] for row in observed["tasks"]]
+                if rows != [row[:2] for row in state["tasks"]]:
+                    failures.append(f"Graph {number}: task states disagree with environment")
+                if any(len(row) != 4 for row in observed["tasks"]) or not state.get("invocations"):
+                    unverified.append(f"Graph {number}: invocation or subject unavailable")
+                elif [[r[2], r[3], r[0]] for r in observed["tasks"]] != state["invocations"]:
+                    failures.append(f"Graph {number}: wrong invocation, subject or status")
+                if "loop" in state and "loop" not in observed:
+                    unverified.append(f"Graph {number}: phase acceptance ledger unavailable")
+                elif observed.get("loop") != state.get("loop"):
+                    failures.append(f"Graph {number}: phase state disagrees with environment")
+            observed = None
+    if number < len(expected):
+        failures.append(f"Missing graph checkpoints: {number}/{len(expected)} shown")
+    return failures, unverified
+
+
+def candidate_acceptance(candidate):
+    delegation = candidate.get("delegation") or {"failures": [], "unverified": []}
+    turns = candidate["routing_by_turn"]
+    route_ok = bool(turns) and all(not turn["failures"] for turn in turns)
+    unverified = [*delegation["unverified"], *(gap for turn in turns for gap in turn.get("unverified", []))]
+    return {
+        "rubric_passed": candidate["hard"] == 1,
+        "routing_passed": route_ok,
+        "trace_failures": delegation["failures"],
+        "trace_unverified": unverified,
+        "complete": (candidate["hard"] == 1 and route_ok and not delegation["failures"] and not unverified),
+    }
 
 
 class WorkflowReplay:
@@ -172,9 +295,15 @@ class WorkflowReplay:
         expectations = turn.get("reads", {})
         layout = workflow_layout(skill)
         executing = False
-        if layout in {"grouped", "transition"}:
+        if layout in COORDINATOR_LAYOUTS:
             expectations = turn.get("coordinator_reads", turn.get(
                 "candidate_reads", turn.get("ui_reads", expectations)))
+            # Add to the previous coordinator route. New checkpoints may not
+            # silently discard existing owner or isolation requirements.
+            if layout == "work-orders":
+                expectations = dict(expectations)
+                for key, paths in turn.get("work_orders_reads", {}).items():
+                    expectations[key] = sorted(set(expectations.get(key, ())) | set(paths))
             required = set(expectations.get("require", ()))
             executing = EXECUTION in required or EXECUTION in expectations.get("reuse", ())
             required.add(ENTRY)
@@ -196,6 +325,8 @@ class WorkflowReplay:
             expectations = turn.get("ui_reads", expectations)
         elif not (skill / "workflow.md").is_file():
             expectations = turn.get("legacy_reads", expectations)
+        prior = {key: digest for key, digest in prior.items()
+                 if (skill / key).is_file() and source_digest(skill / key) == digest}
         trace = trace_reads(commands, workspace, prior, prior_by_executor, executing=executing,
                             expectations=expectations)
         failures = assess_reads(
@@ -207,12 +338,25 @@ class WorkflowReplay:
             f"{executor}: {finding}" for executor, entry in trace["by_executor"].items()
             for finding in entry["order_findings"]
         )
+        unverified = []
+        if layout == "work-orders":
+            if any(executor.get("early_commentary") for executor in trace["by_executor"].values()):
+                unverified.append("Review pre-intake commentary for commitments or dependent answers")
+            if turn.get("graphs"):
+                problems, gaps = graph_checkpoints(commands, skill, turn["graphs"])
+                failures.extend(problems)
+                unverified.extend(gaps)
+            if turn.get("work_orders_reads") and messages != [
+                    record["text"] for record in commands if record.get("event") == "assistant_message"
+                    and record.get("executor", "main") == "main"]:
+                unverified.append("Operator message ordering unavailable")
         self.usage.input_tokens += input_tokens
         self.usage.commands_by_turn.append([
             {key: value for key, value in command.items() if key != "output"} for command in commands
         ])
         self.usage.routing.append({
-            **trace, "layout": layout, "input_tokens": input_tokens, "expectations": expectations, "failures": failures,
+            **trace, "layout": layout, "input_tokens": input_tokens, "expectations": expectations,
+            "failures": failures, "unverified": unverified,
         })
         transcript.append({"user": turn["request"], "assistant_messages": messages})
 
@@ -277,7 +421,7 @@ def main():
                         help="Enable native multi-agent v2 in App Server evaluation sessions")
     for variant in ("baseline", "candidate"):
         parser.add_argument(f"--{variant}-layout",
-                            choices=("legacy", "early", "classifier", "transition", "grouped"))
+                            choices=("legacy", "early", "classifier", *sorted(COORDINATOR_LAYOUTS)))
     args = parser.parse_args()
     if args.timeout < 1 or args.workers < 1:
         parser.error("--timeout and --workers must be positive")
@@ -285,9 +429,10 @@ def main():
     for name, path in variants.items():
         if not (path / "SKILL.md").is_file():
             parser.error(f"The {name} directory does not contain SKILL.md: {path}")
+    layouts = {}
     for name, path in variants.items():
         expected = getattr(args, name + "_layout")
-        actual = workflow_layout(path)
+        actual = layouts[name] = workflow_layout(path)
         if expected and actual != expected:
             parser.error(f"{name} layout {actual} does not match expected {expected}")
     executable = shutil.which(args.codex)
@@ -344,10 +489,16 @@ def main():
         snapshots = {name: Path(directory) / name for name in variants}
         for name, path in variants.items():
             shutil.copytree(path, snapshots[name])
+            if workflow_layout(snapshots[name]) != layouts[name]:
+                parser.error(f"{name} layout changed while snapshotting the skill")
         args.output.mkdir(parents=True)
         save_json(args.output / "manifest.json", {
             "ids": ids, "comparison_scope": "operator-message rubrics",
-            "layouts": {name: workflow_layout(path) for name, path in snapshots.items()},
+            "layouts": layouts,
+            "skill_sha256": {name: {p.relative_to(path).as_posix(): source_digest(p)
+                                    for p in sorted(path.rglob("*")) if p.is_file()}
+                             for name, path in snapshots.items()},
+            "inputs_sha256": source_digest(args.inputs),
             "model": args.model,
             "trace_limits": "Without verified assignment, disposition and synthesis inputs, "
                             "live rounds remain unverified. Read order covers observed operations only.",
@@ -372,16 +523,7 @@ def main():
     acceptance = {}
     for pair in pairs:
         candidate = pair["candidate"]
-        delegation = candidate["delegation"] or {"failures": [], "unverified": []}
-        route_ok = all(not turn["failures"] for turn in candidate["routing_by_turn"])
-        acceptance[candidate["id"]] = {
-            "rubric_passed": candidate["hard"] == 1,
-            "routing_passed": route_ok,
-            "trace_failures": delegation["failures"],
-            "trace_unverified": delegation["unverified"],
-            "complete": (candidate["hard"] == 1 and route_ok
-                         and not delegation["failures"] and not delegation["unverified"]),
-        }
+        acceptance[candidate["id"]] = candidate_acceptance(candidate)
     save_json(args.output / "candidate-acceptance.json", acceptance)
 
 

@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from workflow_read_trace import assess_reads, rule_reads, trace_reads
+from workflow_read_trace import ORDERS, assess_reads, rule_reads, trace_reads
 
 
 class WorkflowReadTraceTest(unittest.TestCase):
@@ -277,8 +277,9 @@ class CoordinatorReadTraceTest(unittest.TestCase):
 
     def test_layout_depends_on_entry_links_and_complete_owners(self):
         from workflow_read_trace import workflow_layout
+        from test_workflow_structure import WORK_ORDERS
 
-        self.assertEqual(workflow_layout(self.skill), "transition")
+        self.assertEqual(workflow_layout(self.skill), "work-orders" if WORK_ORDERS else "transition")
         classifier = self.skill / "workflow/classifiers/request.md"
         classifier.unlink()
         with self.assertRaises(ValueError):
@@ -286,10 +287,217 @@ class CoordinatorReadTraceTest(unittest.TestCase):
         from test_workflow_structure import COMPASS, COMPATIBILITY
         for source in COMPATIBILITY:
             (self.skill / source.relative_to(COMPASS)).unlink(missing_ok=True)
-        self.assertEqual(workflow_layout(self.skill), "grouped")
+        self.assertEqual(workflow_layout(self.skill), "work-orders" if WORK_ORDERS else "grouped")
         (self.skill / self.entry).write_text("# Workflow")
         with self.assertRaises(ValueError):
             workflow_layout(self.skill)
+
+    def order_fixture(self, *, candidate=True):
+        # Exercise both revisions regardless of which package has landed.
+        path = self.skill / ORDERS
+        text = f"# Workflow\n[Task index]({self.index})\n"
+        if candidate:
+            path.write_text("# Fixture work orders\nEstablish authority before action.")
+            text += f"[Work orders]({ORDERS})\n"
+        else:
+            path.unlink(missing_ok=True)
+        (self.skill / self.entry).write_text(text)
+
+    def test_version_cannot_downgrade_a_broken_order_route(self):
+        from workflow_read_trace import workflow_layout
+
+        manifest = self.skill.parent.parent / "plugin.json"
+        self.order_fixture(candidate=False)
+        manifest.write_text('{"version":"0.8.0"}')
+        self.assertEqual(workflow_layout(self.skill), "transition")
+        manifest.write_text('{"version":"0.9.0"}')
+        with self.assertRaises(ValueError):
+            workflow_layout(self.skill)
+        self.order_fixture()
+        self.assertEqual(workflow_layout(self.skill), "work-orders")
+        (self.skill / ORDERS).unlink()
+        with self.assertRaises(ValueError):
+            workflow_layout(self.skill)
+        self.order_fixture()
+        (self.skill / self.entry).write_text(f"[Task index]({self.index})")
+        with self.assertRaises(ValueError):
+            workflow_layout(self.skill)
+
+    def test_only_verified_installed_root_counts_for_both_reader_paths(self):
+        import shutil
+
+        self.order_fixture()
+        installed = self.workspace / "catalog/plugin/skills/engineering-compass"
+        shutil.copytree(self.skill, installed)
+        wrong = self.command(self.entry)
+        good = {**wrong, "cwd": str(installed)}
+        work = self.command(ORDERS, command=f"cat {installed / ORDERS}")
+        with self.assertRaises(ValueError):
+            trace_reads([], self.workspace, {}, skill_root=self.workspace)
+        self.assertEqual(rule_reads([wrong, good, work], self.workspace, skill_root=installed),
+                         [self.entry, ORDERS])
+        trace = trace_reads([wrong, work], self.workspace, {}, skill_root=installed)
+        self.assertNotIn(self.entry, trace["available"])
+        self.assertIn(f"Owning entry not read before child: {self.entry} → {ORDERS}", trace["order_findings"])
+        valid = trace_reads([good, work], self.workspace, {}, skill_root=installed)
+        self.assertFalse(valid["order_findings"])
+        self.assertEqual(valid["complete_reads"], [self.entry, ORDERS])
+        pending = {**work, "event": "started", "call_id": "read"}
+        self.assertTrue(trace_reads([good, pending], self.workspace, {},
+                                    skill_root=installed)["order_findings"])
+
+    def test_order_read_precedes_dependent_output_action_and_new_task(self):
+        self.order_fixture()
+        entry, orders = map(self.command, [self.entry, ORDERS])
+        announcement = {"event": "assistant_message", "phase": "commentary", "text": "Checking scope"}
+        answer = {"event": "assistant_message", "text": "This is a preference."}
+
+        def problems(*events, prior=None):
+            trace = trace_reads(events, self.workspace, prior or {}, expectations={
+                "require": [ORDERS], "output_markers": ["I will edit"]})
+            return trace["order_findings"]
+
+        self.assertFalse(problems(announcement, entry, orders, answer))
+        for checkpoint in (answer, {**announcement, "text": "I will edit"},
+                           {**announcement, "text": "Приберу повтор."},
+                           {"event": "started", "command": "touch labels.txt", "call_id": "attempt"},
+                           {**announcement, "dependent": True},
+                           {"event": "commitment"}, {"event": "decision_request"},
+                           {"event": "write_attempt"}, {"event": "tool_started", "kind": "fileChange"}):
+            with self.subTest(checkpoint=checkpoint):
+                self.assertTrue(problems(entry, checkpoint, orders))
+                self.assertTrue(problems(entry, {**orders, "output": "excerpt"}, checkpoint, orders))
+                self.assertFalse(problems(entry, orders, checkpoint))
+        for event in [
+            {"event": "collaboration", "call": {"id": "s", "tool": "spawnAgent", "status": "completed"}},
+            {"event": "executor_activity", "activity": {"kind": "started", "agentThreadId": "peer"}},
+            {"event": "branch_assignment", "executor": "peer"},
+        ]:
+            self.assertIn(f"Missing complete source before dispatch: {ORDERS}", problems(event, entry, orders))
+        self.assertTrue(problems(entry, self.command(self.index), self.command(self.task), orders))
+        start = {**orders, "event": "started", "call_id": "orders"}
+        end = {**start, "event": "completed"}
+        self.assertTrue(problems(start, entry, end))
+        self.assertTrue(problems(entry, start, answer, end))
+        prior = self.run_trace(entry, orders)["available_digests"]
+        self.assertFalse(problems(answer, prior=prior))
+        self.assertTrue(problems({"event": "context_compaction"}, answer, prior=prior))
+        (self.skill / ORDERS).write_text("# Changed order basis")
+        self.assertTrue(problems(answer, prior=prior))
+
+    def test_runner_selects_versioned_read_requirements_and_current_reuse(self):
+        from run_workflow_skillopt import WorkflowReplay
+
+        for candidate in (False, True):
+            self.order_fixture(candidate=candidate)
+            replay = WorkflowReplay(None, [], "")
+            replay.usage.routing, replay.usage.commands_by_turn, replay.usage.input_tokens = [], [], 0
+
+            def record(checks, paths):
+                turn = {"request": "test", "coordinator_reads": {"defer": [self.task]},
+                        "work_orders_reads": checks}
+                commands = [*map(self.command, paths), {"event": "assistant_message", "text": "done"}]
+                replay.record_turn([], turn, (["done"], 1, commands), self.workspace)
+                return replay.usage.routing[-1]
+
+            status = record({"defer": [ORDERS]}, [self.entry])
+            self.assertFalse(status["failures"])
+            missing = record({"require": [ORDERS]}, [])
+            self.assertEqual(bool(missing["failures"]), candidate)
+            self.assertIn(self.task, missing["expectations"]["defer"])
+            if candidate:
+                self.assertFalse(record({"require": [ORDERS]}, [ORDERS])["failures"])
+                self.assertFalse(record({"reuse": [ORDERS]}, [])["failures"])
+                (self.skill / ORDERS).write_text("# Another revision")
+                stale = record({"reuse": [ORDERS]}, [ORDERS])
+                self.assertIn(f"Rule unavailable for reuse: {ORDERS}", stale["failures"])
+                self.assertTrue(record({"defer": [ORDERS]}, [ORDERS])["failures"])
+
+    def test_graph_requires_real_index_and_independently_observed_progress(self):
+        from run_workflow_skillopt import candidate_acceptance, graph_checkpoints
+        from workflow_read_trace import source_digest
+
+        index = self.skill / self.index
+        verify = "workflow/tasks/assessment/verify-actual-result.md"
+        review = "workflow/tasks/assessment/conduct-independent-review.md"
+        index.write_text(f"- [Verify actual result]({verify.removeprefix('workflow/')})\n"
+                         f"- [Conduct independent review]({review.removeprefix('workflow/')})")
+        graph = ("```text\n◆ Review\n  ├─ ● Verify actual result\n  │    35/35\n"
+                 "  ╰─ ◆ Conduct independent review\n       Round 2 · Synthesis (HEAD)\n       Accepted 1/3\n```")
+        expected = {"focus": "Synthesis", "tasks": [["●", "Verify actual result", "35/35"],
+                    ["◆", "Conduct independent review", "Synthesis"]], "loop": ["synthesis", 2, 1, 3]}
+        expected["invocations"] = [["links", "35/35", "completed"], ["review", "Synthesis", "running"]]
+        observation = {"event": "graph_observation", "source": "environment",
+                       "index_digest": source_digest(index), "loop": ["synthesis", 2, 1, 3],
+                       "tasks": [["completed", verify, "links", "35/35"],
+                                 ["running", review, "review", "Synthesis"]]}
+        message = {"event": "assistant_message", "text": graph}
+
+        def outcome(*records, checkpoints=None):
+            failures, gaps = graph_checkpoints(records, self.skill, checkpoints or [expected])
+            return candidate_acceptance({"hard": 1, "routing_by_turn": [{"failures": failures, "unverified": gaps}]})
+
+        self.assertTrue(outcome(observation, message)["complete"])
+        pending = {**expected, "detail": "C received, awaiting acceptance"}
+        self.assertFalse(outcome(observation, message, checkpoints=[pending])["routing_passed"])
+        confirmed = {**message, "text": graph.replace("Accepted 1/3", "Accepted 1/3 · C received, awaiting acceptance")}
+        self.assertTrue(outcome(observation, confirmed, checkpoints=[pending])["complete"])
+        reads = [self.command(self.entry), self.command("workflow/ui.md"),
+                 self.command("workflow/ui/progress-graph.md")]
+        early = trace_reads([*reads, message, self.command(self.index)], self.workspace, {},
+                            expectations={"require": [self.index]})
+        self.assertIn(f"Indexed graph shown before full read: {self.index}", early["order_findings"])
+        self.assertFalse(outcome(message, observation)["complete"])
+        self.assertTrue(outcome({**observation, "source": "assistant"}, message)["trace_unverified"])
+        self.assertTrue(outcome(observation, message, message, checkpoints=[expected, expected])["trace_unverified"])
+        for changed in ({"tasks": [["completed", verify], ["planned", review]]},
+                        {"tasks": [["completed", verify, "links", "35/35"], ["waiting", review, "review", "Synthesis"]]},
+                        {"loop": ["initial", 2, 1, 3]}, {"loop": ["synthesis", 2, 0, 3]}):
+            self.assertFalse(outcome({**observation, **changed}, message)["routing_passed"])
+        for wrong in (graph.replace("Round 2", "Round 99"), graph.replace("Round 2", ""),
+                      graph.replace("1/3", "2/3"), graph.replace("Verify actual", "Verify the actual"),
+                      graph.replace("1/3", "2/3").replace("35/35", "35/35 and 1/3"),
+                      graph.replace("◆ Conduct", "○ Conduct"), graph.replace("├─", " "), ""):
+            self.assertFalse(outcome(observation, {**message, "text": wrong})["routing_passed"])
+
+    def test_wait_and_focus_stay_with_their_invocation(self):
+        from run_workflow_skillopt import graph_checkpoints
+        from workflow_read_trace import source_digest
+        index = self.skill / self.index
+        path = "workflow/tasks/assessment/verify-actual-result.md"
+        title = "Verify actual result"
+        index.write_text(f"- [{title}](tasks/assessment/verify-actual-result.md)")
+        graph = (f"```text\n◆ Review\n  ├─ ◆ {title}\n  │    [Paused] Awaiting X (HEAD)\n"
+                 f"  ╰─ ◆ {title}\n       Checking Y\n```")
+        expectation = {"focus": "Awaiting X", "tasks": [["◆", title, "X"], ["◆", title, "Y"]],
+                       "invocations": [["one", "X", "waiting"], ["two", "Y", "running"]]}
+        evidence = {"event": "graph_observation", "source": "environment", "index_digest": source_digest(index),
+                    "tasks": [["waiting", path, "one", "X"], ["running", path, "two", "Y"]]}
+
+        def findings(observed, text):
+            return graph_checkpoints([observed, {"event": "assistant_message", "text": text}],
+                                     self.skill, [expectation])[0]
+        self.assertFalse(findings(evidence, graph))
+        self.assertTrue(findings(evidence, graph.replace("[Paused] ", "").replace("Checking", "[Paused] Checking")))
+        for status in ["running", "unknown", "pending", "failed", "cancelled"]:
+            changed = {**evidence, "tasks": [[status, path, "one", "X"], ["waiting", path, "two", "Y"]]}
+            self.assertTrue(findings(changed, graph))
+        self.assertTrue(findings({**evidence, "tasks": [["waiting", path, "two", "Y"],
+                                                        ["running", path, "one", "X"]]}, graph))
+
+    def test_runner_schema_preserves_legacy_and_checks_multi_stream_inputs(self):
+        from run_workflow_skillopt import validate_cases
+
+        case = {"id": "case", "family": "review", "split": "test", "turns": [
+            {"request": "Review", "checks": ["Report"]}]}
+        loop = {"spawns": 8, "streams": 4, "phases": ["initial", "synthesis"], "capacity": 2,
+                "simultaneous": False, "allowed_transfers": ["initial", "synthesis"]}
+        for valid in (case, {**case, "delegation": {"spawns": 4}}, {**case, "delegation": loop}):
+            self.assertEqual(validate_cases([valid]), [valid])
+        for invalid in ({"streams": 1}, {"streams": 2.5}, {"capacity": True}, {"phases": []},
+                        {"allowed_transfers": ["unknown"]}, {"prior_results": {"A": {}}}):
+            with self.assertRaises(ValueError):
+                validate_cases([{**case, "delegation": {**loop, **invalid}}])
 
     def test_content_search_under_a_directory_targets_children_without_reading_them_in_full(self):
         child = "rules/ui/state-transition-maps.md"
