@@ -1,2 +1,5 @@
+interface:
+  display_name: "Update"
+  short_description: "Sync and verify the global installation"
 policy:
   allow_implicit_invocation: false

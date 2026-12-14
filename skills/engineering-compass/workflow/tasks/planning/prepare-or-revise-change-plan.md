@@ -15,7 +15,11 @@ decisions.
 ## Produces
 
 A standalone proof plan with unresolved prerequisites, or a proposed change with its effect on owners, consumers and contracts,
-transition, planned verification and remaining decisions.
+transition, planned verification and remaining decisions. For each change
+show required companions, exclusions, failure and recovery conditions,
+and when the transition is complete. Map every consequence to its reason,
+dependency and covering decision. Identify separately useful outcomes
+in either direction and expose material gaps before the affected choice.
 
 Include source and rule revisions actually used, limits and outstanding inputs.
 

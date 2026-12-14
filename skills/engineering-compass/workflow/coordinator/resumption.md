@@ -2,7 +2,7 @@
 
 Use the existing invocation record. Reconciliation alone needs this procedure
 and the matching record. For new work or acceptance apply
-[Execution](execution.md). For a live pair also apply
+[Execution](execution.md). For a live loop also apply
 [Isolated rounds](isolated-rounds.md) before managing its phase.
 
 ## Register a wait
@@ -11,6 +11,12 @@ Register at the first blocked prerequisite, before sending a question,
 packet, deferred assignment or waiting status. Record the exact subject and
 revision, source, expected event, parent and child, owner of continuation,
 needed result, current rights, pending attempt if any and recovery condition.
+Match each reply once to the exact question, decision, revision and
+order part under [Work orders](work-orders.md). Keep refusals closed,
+omissions open and ambiguous answers unresolved. Reconcile withdrawals
+and late responses before reusing current parts. Recheck every consumer
+of a changed shared prerequisite. Preserve each phase's required stream
+set, accepted reports and unmet waits across sessions.
 A decision records the exact question. Only an explicit matching reply
 establishes approval. A requested packet alone ends at its delivery. For a
 missing reviewer keep the outstanding review and dependent approval visible.
@@ -49,7 +55,7 @@ attempt history and unknown effects. A delay alone never proves permanent loss.
 ## Reconcile an event
 
 Match invocation, subject, revision, executor, input versions, attempt,
-source and actual event or part. For a pair also match coordinating call,
+source and actual event or part. For a loop also match coordinating call, N,
 round, phase, branch and exact packet. Preserve the full authorized material
 before interpretation. Reconcile approvals, changed scope and permission
 before acting. If asked only to match or collect, store and report status

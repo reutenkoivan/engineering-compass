@@ -16,7 +16,7 @@ For execution, finish the [entry checks](../workflow.md#entry-checks),
 including [Execution](coordinator/execution.md), before opening the
 contract. Check known prerequisites, including
 [Product validity](../rules/product/review-and-approval.md) when applicable.
-For independent findings, a required isolated pair or formal review establish
+For independent findings, The Sharpening Loop or formal review establish
 [executor eligibility](coordinator/execution.md#select-an-executor) first.
 For a formal UI stage establish the matching research, decision and
 evidence prerequisites. For an effect distinguish observation of a prior
@@ -28,10 +28,10 @@ complete contract without this index.
 ## Facts, needs and decisions
 
 - [Establish working basis](tasks/discovery/establish-working-basis.md) — Existing sources, decisions, readiness or inventory gaps.
-- [Interview operator](tasks/discovery/interview-operator.md) — Shared understanding or missing intent. Use known answers first. A question-only request stops before asking.
+- [Interview operator](tasks/discovery/interview-operator.md) — Shared understanding or missing intent. Use known answers first. Clarification alone grants no right to act. A question-only request stops before asking.
 - [Jobs to Be Done](tasks/discovery/jobs-to-be-done.md) — What someone needs in context and the contribution expected of the subject.
 - [Establish business basis](tasks/discovery/establish-business-basis.md) — Product guarantees, boundaries and acceptance criteria.
-- [Investigate and compare options](tasks/discovery/investigate-and-compare-options.md) — Research fact, source selection, analysis, comparison or recommendation. For a conformance claim use actual observations against the specified guarantee. An open recommendation requires a pair.
+- [Investigate and compare options](tasks/discovery/investigate-and-compare-options.md) — Research fact, source selection, analysis, comparison or recommendation. For a conformance claim use actual observations against the specified guarantee. For an open recommendation apply the loop selected by Workflow.
 
 ## Behavior models
 

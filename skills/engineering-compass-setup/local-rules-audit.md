@@ -27,7 +27,10 @@ incomplete while any required source is inaccessible or incompletely read.
 
 Read the installed [Workflow](../engineering-compass/workflow.md), including
 the task index, all indexed contracts, operator components and each
-coordinator procedure. Use these instructions to
+of the four coordinator procedures, including
+[Work orders](../engineering-compass/workflow/coordinator/work-orders.md).
+Check authority before the first promise, stream limits, data transfer,
+recovery and task labels against effective restrictions at every level. Use these instructions to
 identify how the installed rules are applied and which findings need a comparison.
 Follow the execution guide to its conditional procedures so the audit
 compares the requirements they introduce for applicable outcomes.
