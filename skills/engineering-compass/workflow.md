@@ -1,136 +1,147 @@
 # Workflow
 
-Read [Request classification](workflow/classifiers/request.md) in full in its
-own tool call before opening UI, task or expert-profile instructions. Use the
-structured request or event to compose the route below. For a returned event,
-select [return events](workflow/events/re-entry.md) and reconcile the current
-attempt before composing dependent actions. Reuse the complete
-current classifier text on subsequent decisions.
+Coordinate outcomes, authority and delivery. The executor owns each subject
+decision and artifact. Route by the result still needed. Apply the same cycle
+to a first request, a change, a return and a resumption. An executor assigned
+one phase works within that assignment. Only an explicit coordination
+assignment opens a nested route.
 
-## Compose the route
+## Entry checks
 
-Use the requested endpoint, authorization and effective project instructions.
-For a settled fact or status, read the narrow canonical source and return the
-fact and any pending condition. For a question about a rule or task, follow the
-applicable owner in the [Context Map](context-map.md) or task index and read
-its complete governing rule or contract. Read [Principles](principles.md)
-before applying engineering policy or rule levels. When the lookup is the
-requested endpoint, present the answer and stop.
+For a coordinator, use the smallest applicable route. Count complete current
+text already available to this executor. Wait for each read to finish.
 
-A request to assess whether an observation establishes a guarantee uses Verify
-actual result even when the material is available and a concise conclusion
-suffices.
-For evidence sufficiency or completeness, select Testing and its applicable
-proof or evidence-lifecycle owners even for assessment only. For an affected
-supported contract, also select Product and its contract owner.
+- For a status or lookup alone, use the narrow source. Reconcile returns
+  and interrupted work with Resumption. A duplicate check can end there.
+- **Before producing a new result**, read [Execution](workflow/coordinator/execution.md),
+  [Principles](principles.md) and the [Context Map](context-map.md) in full.
+  This includes advice, analysis of supplied facts and drafting a question,
+  even with no edits or delegation. For a specialized result include the
+  task index in this batch. Finish before opening the selected contract.
+- Before searching or reading rules, finish the Context Map, then the
+  applicable top-level rule, then its selected children in a later call.
+  This order also applies to lookups, partial reads and recursive searches.
 
-Work backward from the missing results and applicable readiness conditions.
-Match the most specific result and basis in the task index, independently of
-domain. Read the selected task in full before acting and resolve its complete
-`Requires`. Keep future tasks at the level of their names and known conditions.
-Open a contract for current work or a lookup about that contract. While waiting
-for a prerequisite, keep dependent task contracts closed and apply the current
-handoff or waiting procedure.
-At each first or repeated selection, match the needed result, subject, consumer,
-claim, revision, effective or approved target basis, rules, authority and
-endpoint. Stage conditions determine readiness and what the result supports.
-A current complete contract can be reused by an executor who has it. Test
-the applicability of an earlier result separately.
-An available generic task preserves the prerequisites of a requested specific
-result. Reuse current results with matching scope, basis, revision, proof and
-authority. Leave unsupported results open.
+## Choose the next action
 
-| Needed result or condition | Route |
-| --- | --- |
-| Working facts, decision comparison or Product intent | Establish working basis, Investigate and compare options or Establish business basis for its corresponding result. Stop when the requested result is established. |
-| Change or preservation plan | Prepare or revise change plan. Use Prepare architecture plan for both first and materially revised complete Product designs. Until the independently reviewed and approved business basis is current, work on an authorized prerequisite or record the wait. |
-| Review or coverage assessment | Use Conduct independent review for scoped findings on a proposal or an existing change, including when no implementation basis is approved. Use Assess guarantee coverage for the approved bases and Review change for an actual implementation against its approved basis. Apply Product validity rules. |
-| Packet or missing eligible reviewer | Explicit packet requests stop at Prepare review packet. When the task, request or policy requires independence, establish availability of an eligible independent reviewer before opening the review or coverage contract. If none is available, prepare a packet and register the outstanding review. A review permitted to use the author may proceed with that executor. |
-| Decision or approval | Request operator decision for a current subject, scope and revision with the applicable prerequisites met. Record approval as a separate matching event. |
-| Assessment of actual result | Verify actual result. Evaluate applicable current material, including observed gaps. Acquire fresh evidence within current authority and with suitable environment access. A complete assessment can find a gap; a dependent change review, approval or effect still needs its required evidence. |
-| Narrow authorized change | Use a local action when expected result and verification are defined and the request and applicable rules allow completion with that change and proof. |
-| Approved implementation | Implement approved change, then Verify actual result for needed evidence not already current and sufficient. Run Review change when the endpoint or Product requires it, applying the independence condition above. Follow affected results back to their prerequisite when evidence changes the basis. |
-| Conditional effect | Publish or transition under a condition for the precise subject, target, authority and satisfied prerequisites. A request to report an established condition returns status. A request to assess its proof uses Verify actual result. If a previous attempt has an unknown outcome, reconcile it before considering a retry. |
+1. **Identify the request.** Separate facts, questions, answers, approvals,
+   changes, cancellations and instructions in the whole message. Match source,
+   original message, revision and part to existing orders before opening work.
+   A redelivery resumes that part at its confirmed state. Never replay a closed
+   action or restore an older permission. Explicitly separate orders remain
+   distinct even with identical text. If identity is uncertain, reconcile the
+   source or clarify before any dependent effect. Apply restrictions and
+   changed inputs before advancing any branch.
+2. **Reconcile.** For an event, interruption or continuation of open work,
+   read [Resumption](workflow/coordinator/resumption.md) in full. Compare all
+   known applicable claims, including reports in this message. A settled fact
+   or status can now return from its narrow source. Report conflicting evidence
+   as such. Reconciliation alone never authorizes continuation. A rule lookup
+   uses the [Context Map](context-map.md) and actual owner. End a lookup at
+   its answer.
+3. **Find outstanding needs.** Keep each goal, endpoint, subject, consumer,
+   criterion, scope, revision, source and authority distinct. Work backward
+   from the requested outcome to the nearest missing prerequisite. Use a
+   matching accepted result, resume a live invocation or select new work.
+   Share compatible prerequisites and register each consumer separately.
+   Drop cancelled links. Reopen only affected conditions after a change.
+   Obtain an impact assessment when reach is unclear. Material changes reopen
+   the earliest affected decision and its dependents.
+4. **Advance ready work.** Respect dependencies, explicit priorities and
+   resources. Advance compatible independent branches, oldest ready peer first.
+   Serialize potentially conflicting changes unless the owner confirms
+   compatibility. Recheck the shared basis between them. Resolve material
+   ambiguity about order before acting. Apply the procedures below before
+   starting a step, registering a wait or accepting a result.
+5. **Check progress.** Reconcile new inputs from step 1. For each goal retain
+   an accepted result, active attempt, concrete resumption condition or reason
+   for ending without action. Continue while an authorized step can help.
+   Report supported results and exact outstanding limitations.
 
-If the index has no applicable contract, use an authorized local action with
-a well-defined result and proportional verification. An initial inventory of
-an uncertain Behavior scope can establish its findings locally before
-verification of an identified Scenario and guarantee. When a
-choice remains open under applicable rules, establish its facts, purpose,
-responsibility and constraints. Choose within current authority and explain the
-material decision drivers and consequences. Clarify genuinely unresolved intent
-or conflicting requirements when the choice depends on them.
-
-For Product work, identify and preserve distinct applicable business planning,
-business review, architecture planning, architecture review, cross-cutting
-review, implementation and change review results. A plan-only request stops
-at the requested readiness, review or approval boundary. Combine atomic
-actions serving one stage without collapsing its required results.
-
-Use the [Design systems workflow](workflow/design-systems.md) when the result
-calls for coordinating initial or material shared design-system stages. For
-explicit Setup, its [full audit](../engineering-compass-setup/local-rules-audit.md)
-defines the comprehensive traversal.
-
-## Select rules and prepare execution
-
-For work beyond a standalone lookup, read the [Context Map](context-map.md)
-for the current action and its known consequences. Complete each applicable
-owner before selecting or opening its children, even when a task names the
-child. Read every applicable child in full in a later call. Batch independently
-selected missing sources when their full text fits. Reuse current, complete
-text available to the executor and recover incomplete reads. Reassess at the
-nearest governing owner when a consequence adds scope. For an architecture
-plan, select every applicable rule for commitments made now and identify
-deferred work with its owner and prerequisites.
-
-Read the [execution guide](workflow/execution.md) in full before preparing a
-selected action or wait. It governs dispatch, prerequisites and result
-acceptance. Reuse its current complete text. After classification, batch the
-guide with independently selected sources when their full text fits.
-
-Use the matching profile when specialization, isolation or independent parallel
-work is required.
-[Product and behavior](workflow/agents/product-behavior.md) covers product
-outcomes and Scenarios. [Architecture and code](workflow/agents/architecture-code.md)
-covers design and implementation. [Testing and evidence](workflow/agents/testing-evidence.md)
-covers proof.
-
-## Present the route
-
-Apply effective project format. Select the progress graph for a multi-step or
-branched route, transition, blocked requested action or explicit graph request.
-Select scenario comparison for alternatives whose verdict depends on changing
-the same input. Use the applicable waiting, decision, revision, handoff or
-result component. A narrow status, lookup or fixed-requirement comparison may
-use plain text.
-
-Read the [operator interface](workflow/ui.md) before first component use.
-Complete it before selecting and reading a component file. Supply the observed
-route and component inputs, then show any ready graph before continuing work.
-
-## Accept results and resume
-
-Apply [acceptance and resumption](workflow/execution.md#accept-results-and-resume)
-to routed actions, waits and returned results.
+Before adding a dependency, check whether it already depends on this need.
+Try independent evidence or a permitted alternative. For a loop, show the
+blocked chain and its possible exits. For recurring corrections require the
+owner to identify a changed basis, different viable method or new observation.
+A new revision number alone cannot establish progress. Stop repeating an
+exhausted path. Wait only for a possible event. When none remains, report the
+unmet condition and unperformed work. Keep unrelated work moving.
 
 ## Task index
 
-Use each link to read the complete task contract when its result is needed for
-the current action or is itself the subject of a question.
+Read the [Task index](workflow/tasks.md) in full to find a contract for
+execution or lookup. Match the specific output, claim, scope, consumer and
+basis, regardless of order or directory. Check known opening conditions
+before execution. Read the current contract completely, then resolve its
+requirements. Keep future contracts closed. A lookup can read the requested
+contract regardless of execution readiness. A defined, authorized local
+action with sufficient verification needs no search when no specialized
+result is involved. A generic route retains all applicable prerequisites.
 
-| Result | Task |
-| --- | --- |
-| Current working facts and open prerequisites | [Establish working basis](workflow/tasks/establish-working-basis.md) |
-| Comparison or a fact that distinguishes options | [Investigate and compare options](workflow/tasks/investigate-and-compare-options.md) |
-| Change or preservation plan | [Prepare or revise change plan](workflow/tasks/prepare-or-revise-change-plan.md) |
-| Independent findings when an eligible reviewer can take the current subject | [Conduct independent review](workflow/tasks/conduct-independent-review.md) |
-| Transferable review packet, including while a reviewer is unavailable | [Prepare review packet](workflow/tasks/prepare-review-packet.md) |
-| Request for an operator decision on a specific subject | [Request operator decision](workflow/tasks/request-operator-decision.md) |
-| Current evidence for a candidate or outcome | [Verify actual result](workflow/tasks/verify-actual-result.md) |
-| Confirmed conditional publication or transition | [Publish or transition under a condition](workflow/tasks/publish-or-transition-under-a-condition.md) |
-| Current business basis | [Establish business basis](workflow/tasks/establish-business-basis.md) |
-| Complete architecture plan | [Prepare architecture plan](workflow/tasks/prepare-architecture-plan.md) |
-| Independent assessment of guarantee coverage | [Assess guarantee coverage](workflow/tasks/assess-guarantee-coverage.md) |
-| Candidate against an approved basis | [Implement approved change](workflow/tasks/implement-approved-change.md) |
-| Reviewed changes, current evidence and limitations | [Review change](workflow/tasks/review-change.md) |
+Use the same selection for UI, code, research and documentation. An isolated
+edit can end at the checked correction. For a larger UI change determine
+what behavior, state coverage, timing, priorities, attention, visual decisions
+and evidence the requested outcome lacks. Reuse equivalent inputs. Add only
+the necessary work, including operator input for unresolved intent. Recheck
+affected dependencies after each iteration. For a final UI change obtain
+the impact on shared decisions. Offer a new system or variant on material
+impact. Record it only for an explicit matching approval and authorized write.
+A local decision, a preference and a shared approval have different scopes.
+A participant comparison requires actual participant observations.
+A factual comparison can use the supplied visual material alone. For missing alternatives obtain only the requested drafts
+first. Handle proposed edits, a repeated comparison and a decision as
+separate needs. For a missing fact use available sources before asking.
+Use an interview for understanding and a decision request for consent.
+For formal visual work respect applicable stage inputs and participant
+decisions. Before requesting visual approval confirm the UI evidence for
+that exact revision. Obtain only missing required checks first. Request
+only outstanding decisions. Require reconciliation of affected canonical
+guarantees and proof before dependent implementation.
+
+For consequential design alternatives with the same approved basis
+obtain independent proposals against common criteria before shared
+comparison. Preserve applicable Product stages and approval boundaries for business,
+architecture, cross-cutting coverage, implementation and change review.
+Resolve independent reviewer availability before opening a dependent review.
+A packet-only request ends there. For an unavailable required reviewer
+prepare the transferable packet, register the missing review and continue
+eligible work. An evidence assessment can establish a gap without enabling
+the dependent action. Reconcile unknown previous effects before any retry.
+
+## Select rules and prepare execution
+
+For work beyond lookup, read [Principles](principles.md) before applying
+engineering policy and the [Context Map](context-map.md) to select complete
+applicable owners. Read each owner before its children. Apply project
+precedence. Reassess newly discovered consequences at their nearest owner.
+Comprehensive traversal belongs to explicit Setup.
+
+Read the following procedures completely when their conditions apply.
+Reuse complete current text already available to the same executor.
+
+- [Execution](workflow/coordinator/execution.md) before preparing any local
+  or delegated action, including [executor selection](workflow/coordinator/execution.md#select-an-executor), registering a new wait or
+  [accepting a result](workflow/coordinator/execution.md#accept-results-and-resume).
+- [Resumption](workflow/coordinator/resumption.md) before creating a wait or
+  dispatching with deferred return, and for reconciling an event or recovering
+  an invocation. A duplicate check alone needs only this procedure and the record.
+- [Isolated rounds](workflow/coordinator/isolated-rounds.md) for the parent
+  after prerequisites are identified, before starting or continuing a pair.
+  Select a pair for a **new recommendation on an open choice**, **review
+  against criteria** or **separate evidence assessment needed for a material
+  readiness condition of an identified dependent action**. Apply to every
+  result, including local and nested work. Use the exact guarantee, proof
+  criterion and dependent condition. A contextual mention of a possible
+  action, ordinary verification, a factual comparison, production of variants,
+  a participant's choice or a packet alone does not require a pair. Evidence
+  assessed within a paired review belongs to that review. Reuse sufficient
+  accepted assessments. Branches never recursively organize their own pair.
+
+## Present the route
+
+Apply project format. Before first component use read the
+[operator interface](workflow/ui.md) in full, then the selected component.
+Use the progress graph for multi-step or branched work, transitions, blocked
+requested actions and graph requests. Show it once ready before continuing.
+Select scenario comparison when a verdict depends on varying the same input.
+Use the applicable interview, decision, waiting, revision, handoff or result
+component. A narrow status, lookup or fixed comparison may use plain text.

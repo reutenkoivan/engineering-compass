@@ -1,33 +1,9 @@
-# Prepare review packet
+# Compatibility only
 
-## Use when
+<a id="use-when"></a>
+<a id="requires"></a>
+<a id="produces"></a>
+<a id="procedure"></a>
 
-The current review subject needs a transferable handoff.
-
-## Requires
-
-The current proposal or candidate, its approved basis where applicable,
-review scope, the operator's requested endpoint, known uncertainties, and
-access to canonical sources and applicable rules. For a pending assessment,
-carry the requested review kind, exact subject and revision, and its current
-resumption condition.
-
-## Produces
-
-A transferable packet for the identified revision. If independent assessment requested or required for a dependent
-result cannot proceed, include its outstanding review record.
-
-## Procedure
-
-Provide the complete subject or a reachable reference to its revision.
-Include the facts, requirements, known gaps and decisive evidence that
-the reviewer needs. Distinguish planned from actual proof. Describe the
-outstanding independent review and dependent decisions where applicable.
-If independent review gates approval, record both as outstanding while
-that review is blocked, including at a handoff-only endpoint.
-Identify the review kind, candidate, basis and event needed to resume a
-pending independent assessment. An explicit packet-only request ends here.
-
-State implementation scope explicitly in the packet. For a request ending
-at review or handoff, say that implementation is outside the request's scope.
-If implementation is in scope downstream, state the gate it awaits.
+For new work use the [current instructions](coordination/prepare-review-packet.md).
+Restore open work from its original package revision.

@@ -16,5 +16,6 @@ with Compass, follow the project rule silently within the overlap. Apply
 the remaining applicable Compass rules from the installed package.
 
 Read [Workflow](workflow.md) for routing. Finish that read before following
-its links. Workflow uses the structured request to select instructions and presentation
-for the current action.
+its links or searching the package. Apply its entry checks before any
+new work, even a short written answer. Wait for each required owner to
+finish before reading or searching its children.

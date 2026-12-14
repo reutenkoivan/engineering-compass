@@ -13,6 +13,23 @@ have zero current consumers; exposure still needs justification.
 uses. Independent supported capabilities may have their own entries; no package
 root, entry depth or all-leaf re-export quota follows.
 
+**Invariant:** for each affected channel, trace the role's goal from its
+available entry and permissions. Determine how the consumer can recognize
+the outcome or uncertainty and find the next permitted action, if any,
+without private knowledge or coaching. Include alternatives, limits and
+recovery. Use verified command syntax for operational guidance. Label
+proposed syntax explicitly or omit it when unspecified.
+A command can expose the supported status lookup with the original
+attempt identifier. When reconciliation is unavailable or unauthorized,
+report the recovery gap and its consequence for readiness, even in drafts.
+Describing uncertainty correctly can complete an analysis. It leaves the
+capability that depends on confirmation unverified. Keep independent
+capabilities available.
+
+While an effect is pending or unknown, each operation owner must enforce
+its preconditions through every entry, including protection against unsafe
+repetition and premature dependent actions. Verify authority before acting.
+
 **Invariant:** before dependent implementation, present the exact affected
 access/interface, capability scope, inputs/results, invariants, order, failures
 and lifecycle where relevant. Show current and target forms, direction,

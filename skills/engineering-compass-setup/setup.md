@@ -13,9 +13,16 @@ installation before comparing its rules.
 
 1. Determine the affected local scope from its effective instructions, including
    nested owners even when the root has no Compass binding. Use the
-   [release map](../engineering-compass-update/release-map.md) and the
-   [0.7.0 migration](../engineering-compass-update/migrations/reconcile-v0-7-0-practices.md)
-   when comparing an affected previous package, binding or policy.
+   [release map](../engineering-compass-update/release-map.md) to identify
+   the records for an affected previous package, binding or policy. Follow
+   the [0.7.0 practices migration](../engineering-compass-update/migrations/reconcile-v0-7-0-practices.md)
+   for its affected practices and the
+   [0.8.0 workflow review migration](../engineering-compass-update/migrations/reconcile-isolated-workflow-reviews.md#project-policy)
+   for affected recommendation and review routes. Follow the
+   [dependent evidence migration](../engineering-compass-update/migrations/reconcile-dependent-evidence-assessments.md)
+   when local policy uses a separate evidence assessment as an action prerequisite.
+   Check the [coordinator migration](../engineering-compass-update/migrations/reconcile-workflow-coordinator.md#project-policy)
+   for affected local routes, policy, bindings and unfinished work.
 2. If the project still binds itself to Compass, follow the
    [project policy migration](../engineering-compass-update/migrations/reconcile-project-policy.md)
    to identify the previous rule source and the exact binding to retire.

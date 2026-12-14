@@ -18,6 +18,14 @@ and different names do not prove independence. **Contextual choice:** a concrete
 planned responsibility may have zero consumers; distinguish planned/actual use and
 provide contract evidence. No numeric reuse threshold applies.
 
+**Default:** trace a typical next use or change from the developer's entry
+to the decision owner. Compare discovery, manual coordination, repeated
+knowledge and likely mistakes across callers. Reuse a compatible route.
+If callers would copy policy, identify the obstacle and consider safer
+defaults, a clearer entry or a narrow extension at its owner. Keep distinct
+obligations local. Justify a new mechanism by a concrete difference in
+guarantees or lifecycle. Speculative demand alone cannot justify it.
+
 **Default:** keep a cohesive responsibility in one file; extract independent private
 responsibilities with their own invariants/lifecycle under the nearest semantic
 owner. Size and consumer count do not decide placement. **Invariant:** directory
@@ -76,3 +84,12 @@ which access and guarantees the boundary supports for those consumers. Plan
 or execute sufficient evidence for the affected guarantees and identify the
 transition for consumers of a changed contract. Scale the assessment to the
 consequences and uncertainty.
+
+## Relationship evidence
+
+When explaining relationships, planning changes or assessing impact,
+identify both endpoints, direction, purpose, scope, source revision and
+method for each material relationship. Separate proposed links and
+hypotheses from history, static imports or reachable calls, and actual
+observations in a named environment and state. A declaration alone does
+not establish runtime use. Identify unresolved dynamic paths and gaps.

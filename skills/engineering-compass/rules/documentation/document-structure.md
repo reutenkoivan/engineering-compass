@@ -22,6 +22,19 @@ links when the resulting route retains sufficient explanation and navigation.
 a mandatory format needs concrete reader/navigation benefit. A checker enforcing
 a template does not itself establish that benefit.
 
+**Invariant:** trace the reader's question through the entry and links
+available in their revision to the answer or verifiable result. For
+instructions give required versions, permissions, prerequisites and material
+risks before the dependent step. Show the expected outcome, verification and
+applicable recovery. Distinguish verified behavior, intent and gaps. When
+a system barrier forces a workaround, describe its cause and limits and
+propose a correction for its owner separately from reader instructions.
+Never recommend unsupported actions, even as a fallback.
+
+**Default:** where helpful give a minimal example through an entry supported
+for that audience. Check it in an authorized reader environment or state
+what remains unverified.
+
 ### Changing a published specification
 
 For a material change to a delivered, versioned contract, use a concise
