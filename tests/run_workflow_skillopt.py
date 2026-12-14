@@ -16,11 +16,13 @@ from tempfile import TemporaryDirectory
 from threading import local
 
 from workflow_codex_session import CodexSession
-from workflow_read_trace import assess_reads, trace_reads
+from workflow_delegation_trace import delegation_trace
+from workflow_read_trace import ENTRY, EXECUTION, WORK_INPUTS, assess_reads, command_events, trace_reads, workflow_layout
 
 
 TESTS = Path(__file__).resolve().parent
 SKILL = TESTS.parent / "skills" / "engineering-compass"
+DELEGATION_FLAGS = {"returns", "parallel", "synthesis", "isolation", "composed_route", "exact_spawns"}
 
 
 def load_cases(path):
@@ -39,12 +41,36 @@ def load_cases(path):
             raise ValueError(f"Case family appears in multiple splits: {family!r}")
         if not case["turns"] or any(not turn["request"] or not turn["checks"] for turn in case["turns"]):
             raise ValueError(f"Every turn needs a request and checks: {case_id}")
+        if "delegation" in case:
+            delegation = case["delegation"]
+            if not isinstance(delegation, dict):
+                raise ValueError(f"Invalid delegation expectations: {case_id}")
+            spawns = delegation.get("spawns")
+            marker = delegation.get("source_marker", "none")
+            revisions = delegation.get("draft_revisions")
+            finding = delegation.get("rejected_finding")
+            initial_markers = delegation.get("initial_return_markers", [])
+            if (
+                delegation.keys() - DELEGATION_FLAGS - {
+                    "spawns", "source_marker", "draft_revisions", "rejected_finding", "initial_return_markers",
+                }
+                or type(spawns) is not int or spawns < 0
+                or any(type(delegation[key]) is not bool for key in DELEGATION_FLAGS & delegation.keys())
+                or not isinstance(marker, str) or not marker
+                or not isinstance(initial_markers, list)
+                or any(not isinstance(item, str) or not item for item in initial_markers)
+                or (initial_markers and spawns < 2)
+                or (revisions is not None and (spawns < 4 or not isinstance(revisions, list)
+                    or len(revisions) != 2 or not all(isinstance(name, str) and name for name in revisions)
+                    or revisions[0] == revisions[1] or not isinstance(finding, str) or not finding))
+            ):
+                raise ValueError(f"Invalid delegation expectations: {case_id}")
         for turn in case["turns"]:
-            for field in ("reads", "legacy_reads", "ui_reads", "candidate_reads"):
+            for field in ("reads", "legacy_reads", "ui_reads", "baseline_reads", "candidate_reads", "coordinator_reads"):
                 routing = turn.get(field, {})
                 if not isinstance(routing, dict) or any(
-                    key not in {"require", "reuse", "defer", "once"} or not isinstance(paths, list)
-                    or any(not isinstance(path, str) or not path for path in paths)
+                    key not in {"require", "reuse", "defer", "once", "output_markers"} or not isinstance(paths, list)
+                    or any(not isinstance(path, str) or not path.strip() for path in paths)
                     for key, paths in routing.items()
                 ):
                     raise ValueError(f"Invalid {field} expectations: {case_id}")
@@ -80,23 +106,11 @@ class WorkflowReplay:
             if result.returncode or not final.is_file():
                 raise RuntimeError(f"Codex produced no result (exit {result.returncode})")
             events = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
-            messages = [
-                event["item"]["text"] for event in events
-                if event["type"] == "item.completed" and event["item"]["type"] == "agent_message"
-            ]
+            commands = list(command_events(events))
+            messages = [item["text"] for item in commands if item["event"] == "assistant_message"]
             input_tokens = sum(
                 event["usage"]["input_tokens"] for event in events if event["type"] == "turn.completed"
             )
-            commands = []
-            for event in events:
-                if event["type"] != "item.completed":
-                    continue
-                item = event["item"]
-                if item["type"] == "command_execution":
-                    commands.append({"command": item["command"], "exit_code": item.get("exit_code"),
-                                     "output": item.get("aggregated_output")})
-                elif item["type"] == "agent_message":
-                    commands.append({"event": "assistant_message", "text": item["text"]})
             response = final.read_text(encoding="utf-8").strip()
             if not response:
                 raise RuntimeError("Codex produced an empty response")
@@ -109,6 +123,8 @@ class WorkflowReplay:
         self.usage.commands_by_turn = []
         self.usage.routing = []
         self.usage.session_id = None
+        self.usage.app_server = None
+        self.usage.delegation = None
         with TemporaryDirectory(prefix="compass-workflow-target-") as directory:
             root = Path(directory)
             workspace = root / "project"
@@ -123,16 +139,28 @@ class WorkflowReplay:
                 f"Project facts:\n{task.context_excerpt}\n\nCurrent user request:\n"
             )
             turns = case["turns"]
-            if len(turns) == 1 and not case.get("explicit_skill"):
+            if len(turns) == 1 and not case.get("explicit_skill") and not case.get("delegation"):
                 self.record_turn(transcript, turns[0], self.codex(context + turns[0]["request"], workspace), workspace)
             else:
-                with CodexSession(self.args.codex, workspace, root, self.args.model, self.args.timeout) as session:
+                with CodexSession(self.args.codex, workspace, root, self.args.model, self.args.timeout,
+                                  multi_agent_v2=getattr(self.args, "multi_agent_v2", False)) as session:
                     self.usage.session_id = session.thread_id
+                    self.usage.app_server = {
+                        "model": session.actual_model,
+                        "sandbox": session.actual_sandbox,
+                        "multi_agent_mode": session.actual_multi_agent_mode,
+                    }
                     for index, turn in enumerate(turns):
                         prompt = f"{self.sentinel}\n\n{context}{turn['request']}" if index == 0 else turn["request"]
                         invocation = (workspace / ".agents/skills/engineering-compass/SKILL.md"
                                       if case.get("explicit_skill") and index == 0 else None)
                         self.record_turn(transcript, turn, session.turn(prompt, skill=invocation), workspace)
+        if case.get("delegation"):
+            records = (record for turn in self.usage.commands_by_turn for record in turn)
+            self.usage.delegation = {
+                "expectations": case["delegation"],
+                **delegation_trace(records, self.usage.session_id, case["delegation"]),
+            }
         return json.dumps(transcript, ensure_ascii=False)
 
     def record_turn(self, transcript, turn, result, workspace):
@@ -140,10 +168,23 @@ class WorkflowReplay:
         previous = self.usage.routing[-1]["by_executor"] if self.usage.routing else {}
         prior_by_executor = {executor: entry["available_digests"] for executor, entry in previous.items()}
         prior = prior_by_executor.pop("main", {})
-        trace = trace_reads(commands, workspace, prior, prior_by_executor)
         skill = workspace / ".agents/skills/engineering-compass"
         expectations = turn.get("reads", {})
-        if (skill / "workflow/ui/progress-graph.md").is_file():
+        layout = workflow_layout(skill)
+        executing = False
+        if layout in {"grouped", "transition"}:
+            expectations = turn.get("coordinator_reads", turn.get(
+                "candidate_reads", turn.get("ui_reads", expectations)))
+            required = set(expectations.get("require", ()))
+            executing = EXECUTION in required or EXECUTION in expectations.get("reuse", ())
+            required.add(ENTRY)
+            if executing:
+                required.update(WORK_INPUTS)
+            expectations = {**expectations, "require": sorted(required)}
+        elif (getattr(self.usage, "variant", None) == "baseline" and "baseline_reads" in turn
+              and not (skill / "workflow/isolated-rounds.md").is_file()):
+            expectations = turn["baseline_reads"]
+        elif (skill / "workflow/ui/progress-graph.md").is_file():
             expectations = turn.get("candidate_reads", turn.get("ui_reads", expectations))
             expectations = {
                 key: [new for path in paths for new in (
@@ -155,6 +196,8 @@ class WorkflowReplay:
             expectations = turn.get("ui_reads", expectations)
         elif not (skill / "workflow.md").is_file():
             expectations = turn.get("legacy_reads", expectations)
+        trace = trace_reads(commands, workspace, prior, prior_by_executor, executing=executing,
+                            expectations=expectations)
         failures = assess_reads(
             expectations, trace["references"], set(prior) & set(trace["available"]),
             trace["available"] if trace["context_compacted"] else trace["complete_reads"],
@@ -162,14 +205,14 @@ class WorkflowReplay:
         )
         failures.extend(
             f"{executor}: {finding}" for executor, entry in trace["by_executor"].items()
-            for finding in entry["order_findings"] if expectations or executor != "main"
+            for finding in entry["order_findings"]
         )
         self.usage.input_tokens += input_tokens
         self.usage.commands_by_turn.append([
             {key: value for key, value in command.items() if key != "output"} for command in commands
         ])
         self.usage.routing.append({
-            **trace, "input_tokens": input_tokens, "expectations": expectations, "failures": failures,
+            **trace, "layout": layout, "input_tokens": input_tokens, "expectations": expectations, "failures": failures,
         })
         transcript.append({"user": turn["request"], "assistant_messages": messages})
 
@@ -177,11 +220,20 @@ class WorkflowReplay:
         return self.usage.input_tokens
 
     def trace(self):
+        child_tokens = {}
+        for turn in self.usage.commands_by_turn:
+            for record in turn:
+                if record.get("event") == "token_usage":
+                    executor = record["executor"]
+                    child_tokens[executor] = max(child_tokens.get(executor, 0), record["input_tokens_total"])
         return {
             "session_id": self.usage.session_id,
             "runner": "ephemeral app-server thread" if self.usage.session_id else "ephemeral codex exec",
             "commands_by_turn": self.usage.commands_by_turn,
             "routing_by_turn": self.usage.routing,
+            "app_server": getattr(self.usage, "app_server", None),
+            "delegation": getattr(self.usage, "delegation", None),
+            "observed_child_input_tokens": child_tokens,
         }
 
     def judge(self, task, response):
@@ -221,6 +273,11 @@ def main():
     parser.add_argument("--model", required=True, help="Codex model used for both variants and grading")
     parser.add_argument("--timeout", type=int, default=180, help="Seconds per Codex call")
     parser.add_argument("--workers", type=int, default=2, help="Concurrent pairs")
+    parser.add_argument("--multi-agent-v2", action="store_true",
+                        help="Enable native multi-agent v2 in App Server evaluation sessions")
+    for variant in ("baseline", "candidate"):
+        parser.add_argument(f"--{variant}-layout",
+                            choices=("legacy", "early", "classifier", "transition", "grouped"))
     args = parser.parse_args()
     if args.timeout < 1 or args.workers < 1:
         parser.error("--timeout and --workers must be positive")
@@ -228,6 +285,11 @@ def main():
     for name, path in variants.items():
         if not (path / "SKILL.md").is_file():
             parser.error(f"The {name} directory does not contain SKILL.md: {path}")
+    for name, path in variants.items():
+        expected = getattr(args, name + "_layout")
+        actual = workflow_layout(path)
+        if expected and actual != expected:
+            parser.error(f"{name} layout {actual} does not match expected {expected}")
     executable = shutil.which(args.codex)
     if not executable:
         parser.error(f"Codex executable not found: {args.codex}")
@@ -262,15 +324,19 @@ def main():
         order = list(variants) if index % 2 == 0 else list(reversed(variants))
         pair = {}
         for name in order:
+            replay.usage.variant = name
             result = replay_one(replay, task, str(snapshots[name]), "")
             pair[name] = {**asdict(result), **replay.trace()}
         save_json(args.output / f"pair-{index:03}.json", pair)
         baseline_score, candidate_score = (pair[name]["hard"] for name in variants)
         routing = [pair[name]["routing_by_turn"] for name in variants]
-        summary = f"{task.id}: result {baseline_score:g} → {candidate_score:g}"
-        if any(turn["expectations"] for turn in routing[-1]):
+        summary = f"{task.id}: rubric {baseline_score:g} → {candidate_score:g}"
+        if any(turn["expectations"] or turn["failures"] for turn in routing[-1]):
             scores = [int(all(not turn["failures"] for turn in turns)) for turns in routing]
             summary += f", routing {scores[0]} → {scores[1]}"
+        if delegation := pair["candidate"].get("delegation"):
+            summary += (f", delegation {len(delegation['failures'])} failed, "
+                        f"{len(delegation['unverified'])} unverified")
         print(summary, flush=True)
         return pair
 
@@ -279,7 +345,13 @@ def main():
         for name, path in variants.items():
             shutil.copytree(path, snapshots[name])
         args.output.mkdir(parents=True)
-        save_json(args.output / "manifest.json", {"ids": ids})
+        save_json(args.output / "manifest.json", {
+            "ids": ids, "comparison_scope": "operator-message rubrics",
+            "layouts": {name: workflow_layout(path) for name, path in snapshots.items()},
+            "model": args.model,
+            "trace_limits": "Without verified assignment, disposition and synthesis inputs, "
+                            "live rounds remain unverified. Read order covers observed operations only.",
+        })
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             pairs = list(pool.map(run_pair, enumerate(tasks)))
     outcomes = {}
@@ -290,11 +362,27 @@ def main():
         save_json(args.output / f"{name}-replays.json", records)
         routing = {
             record["id"]: all(not turn["failures"] for turn in record["routing_by_turn"])
-            for record in records if any(turn["expectations"] for turn in record["routing_by_turn"])
+            for record in records
         }
         save_json(args.output / f"{name}-routing.json", routing)
+        delegation = {record["id"]: record["delegation"] for record in records if record.get("delegation")}
+        save_json(args.output / f"{name}-delegation.json", delegation)
     report = compare(ids, outcomes["baseline"], outcomes["candidate"])
     save_json(args.output / "comparison.json", report.to_dict())
+    acceptance = {}
+    for pair in pairs:
+        candidate = pair["candidate"]
+        delegation = candidate["delegation"] or {"failures": [], "unverified": []}
+        route_ok = all(not turn["failures"] for turn in candidate["routing_by_turn"])
+        acceptance[candidate["id"]] = {
+            "rubric_passed": candidate["hard"] == 1,
+            "routing_passed": route_ok,
+            "trace_failures": delegation["failures"],
+            "trace_unverified": delegation["unverified"],
+            "complete": (candidate["hard"] == 1 and route_ok
+                         and not delegation["failures"] and not delegation["unverified"]),
+        }
+    save_json(args.output / "candidate-acceptance.json", acceptance)
 
 
 if __name__ == "__main__":

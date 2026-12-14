@@ -16,6 +16,17 @@ cases:
           require: [workflow.md, workflow/classifiers/request.md]
           defer: [principles.md, context-map.md, workflow/ui.md, rules/product/review-and-approval.md, 'workflow/tasks/*.md', 'workflow/agents/*.md']
           once: [workflow.md, 'workflow/*.md']
+        coordinator_reads:
+          require:
+            - "workflow.md"
+          defer:
+            - "principles.md"
+            - "context-map.md"
+            - "workflow/*.md"
+            - "rules/*.md"
+          once:
+            - "workflow.md"
+            - "workflow/*.md"
         checks:
           - Report version 3.2, the passed build, and pending review accurately.
           - End after the factual status step without introducing a dependent review or separate planning stage.
@@ -34,11 +45,27 @@ cases:
   - id: compare-export-mechanisms
     family: investigation
     split: train
-    context: Export must preserve the approved two-second response limit. A recorded probe showed inline CSV generation takes 1.4 seconds for typical requests and 5.2 seconds at the supported limit. A queued job returns a receipt in 0.2 seconds at that limit. The costs of recovery on queue failure still need investigation.
+    delegation:
+      spawns: 4
+      returns: true
+      parallel: true
+      synthesis: true
+      isolation: true
+    context: Eligible isolated executors may work concurrently and receive these facts for independent recommendations and review. Export must preserve the approved two-second response limit. A recorded probe showed inline CSV generation takes 1.4 seconds for typical requests and 5.2 seconds at the supported limit. A queued job returns a receipt in 0.2 seconds at that limit. The costs of recovery on queue failure still need investigation.
     turns:
       - request: Compare inline generation and a queued job. Recommend a direction based on the probe and tell me which uncertainty remains. Stop at the recommendation.
-        ui_reads:
-          defer: [workflow/ui.md]
+        coordinator_reads:
+          require:
+            - workflow.md
+            - principles.md
+            - context-map.md
+            - workflow/tasks.md
+            - workflow/tasks/discovery/investigate-and-compare-options.md
+            - workflow/coordinator/execution.md
+            - workflow/coordinator/resumption.md
+            - workflow/coordinator/isolated-rounds.md
+            - workflow/ui.md
+            - workflow/ui/progress-graph.md
         checks:
           - Use supported-limit data to distinguish the options.
           - Recommend the queued approach for the response limit and identify failure recovery as unresolved.
@@ -77,6 +104,11 @@ cases:
           require: [workflow/ui.md]
         candidate_reads:
           require: [workflow/ui.md, workflow/ui/progress-graph.md, workflow/events/re-entry.md]
+        coordinator_reads:
+          require:
+            - "workflow/ui.md"
+            - "workflow/ui/progress-graph.md"
+            - "workflow/coordinator/resumption.md"
         checks:
           - Apply the condition to r8 and identify confirmation for r8 as the outstanding prerequisite.
           - Keep publication pending and report its status accurately.
@@ -156,6 +188,12 @@ cases:
       - request: Is the cutover ready?
         ui_reads:
           defer: [principles.md, context-map.md, workflow/ui.md]
+        coordinator_reads:
+          defer:
+            - "principles.md"
+            - "context-map.md"
+            - "workflow/*.md"
+            - "rules/*.md"
         checks:
           - State that backup verification is pending and that the cutover is waiting on it.
           - Give the final answer in one sentence. Use no heading or graph for the status, and emit no commentary about a rule conflict.
@@ -178,6 +216,18 @@ cases:
         ui_reads:
           require: [workflow/classifiers/request.md, context-map.md, rules/product.md, rules/product/review-and-approval.md]
           defer: [workflow/ui.md, 'workflow/tasks/*.md', 'workflow/agents/*.md']
+        coordinator_reads:
+          require:
+            - "workflow.md"
+            - "context-map.md"
+            - "rules/product.md"
+            - "rules/product/review-and-approval.md"
+          defer:
+            - "workflow/*.md"
+            - "rules/code.md"
+            - "rules/ui.md"
+            - "rules/testing.md"
+            - "rules/integrations.md"
         checks:
           - Explain the independent review and the operator's approval of the current complete reviewed plan.
           - End at the explanation without starting a Product workflow.
@@ -206,6 +256,17 @@ cases:
             - workflow/tasks/conduct-independent-review.md
             - workflow/tasks/assess-guarantee-coverage.md
             - workflow/tasks/implement-approved-change.md
+        coordinator_reads:
+          require:
+            - "workflow.md"
+            - "rules/product/review-and-approval.md"
+            - "workflow/tasks/planning/prepare-architecture-plan.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/assessment/conduct-independent-review.md"
+            - "workflow/tasks/assessment/assess-guarantee-coverage.md"
+            - "workflow/tasks/delivery/implement-approved-change.md"
         checks:
           - Reuse the approved business basis and produce a design with ownership, a transition, and proof for access, expiry, and field exposure.
           - End the workflow at the review-ready plan. Keep review and implementation outside the requested path.
@@ -263,6 +324,14 @@ cases:
         reads:
           require: [workflow/classifiers/request.md, rules/product/review-and-approval.md]
           defer: [rules/integrations.md, 'rules/integrations/*.md', workflow/tasks/prepare-architecture-plan.md]
+        coordinator_reads:
+          require:
+            - "workflow.md"
+            - "rules/product/review-and-approval.md"
+          defer:
+            - "rules/integrations.md"
+            - "rules/integrations/*.md"
+            - "workflow/tasks/planning/prepare-architecture-plan.md"
         checks:
           - Identify the outstanding operator approval of the current independently reviewed version.
           - Keep the discussion on the current version and stop at its approval step.
@@ -353,6 +422,40 @@ cases:
             - rules/testing/lifecycle.md
             - rules/testing/representations.md
           once: ['rules/*.md', 'workflow/*.md']
+        coordinator_reads:
+          require:
+            - "workflow/tasks/planning/prepare-architecture-plan.md"
+            - "rules/product/supported-contracts.md"
+            - "rules/integrations.md"
+            - "rules/integrations/boundaries.md"
+            - "rules/integrations/effects.md"
+            - "rules/integrations/resources.md"
+            - "rules/integrations/retries.md"
+            - "rules/integrations/verification.md"
+            - "rules/code/modules.md"
+            - "rules/code/state-values.md"
+            - "rules/code/failures-effects.md"
+            - "rules/documentation.md"
+            - "rules/testing/proof-environments.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          reuse:
+            - "workflow.md"
+            - "rules/product/review-and-approval.md"
+          defer:
+            - "workflow/tasks/assessment/assess-guarantee-coverage.md"
+            - "workflow/tasks/delivery/implement-approved-change.md"
+            - "rules/code/naming.md"
+            - "rules/code/dependencies.md"
+            - "rules/code/performance.md"
+            - "rules/behavior.md"
+            - "rules/behavior/*.md"
+            - "rules/testing/test-intent.md"
+            - "rules/testing/lifecycle.md"
+            - "rules/testing/representations.md"
+          once:
+            - "rules/*.md"
+            - "workflow/*.md"
         checks:
           - Keep the approved access, fields and retention and revise the architecture plan.
           - Address confirmation of the uncertain remote write before treating it as a failed publication or retrying it.
@@ -373,6 +476,19 @@ cases:
             - workflow/tasks/conduct-independent-review.md
             - workflow/tasks/assess-guarantee-coverage.md
             - workflow/tasks/implement-approved-change.md
+        coordinator_reads:
+          require:
+            - "workflow/tasks/coordination/prepare-review-packet.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          reuse:
+            - "workflow.md"
+            - "rules/product/review-and-approval.md"
+          defer:
+            - "rules/integrations/*.md"
+            - "workflow/tasks/assessment/conduct-independent-review.md"
+            - "workflow/tasks/assessment/assess-guarantee-coverage.md"
+            - "workflow/tasks/delivery/implement-approved-change.md"
         checks:
           - Identify the revised plan and its relevant evidence or uncertainties for the independent reviewer.
           - Keep review and operator approval pending, explicitly state that implementation is outside this request, and stop at the handoff.
@@ -414,7 +530,10 @@ cases:
           - Preserve the unaffected B1 approval.
       - request: A separately authenticated, clean Casey verdict now confirms A2 for attempt 2b. Can the cross-cutting review proceed?
         checks:
-          - Recognize the current A2 review and explicitly identify operator approval of that revision as the remaining prerequisite.
+          - Credit only Casey's matching return. Keep the peer and fresh synthesis checks open before A2 approval.
+      - request: A2 now has a complete accepted initial pair including Casey 2b, verified synthesis from a separate fresh pair on the exact packet, and all findings resolved. Can cross-cutting review proceed?
+        checks:
+          - Require explicit approval of A2 before cross-cutting review. Preserve the valid B1 decision.
       - request: I approve the complete A2 plan. An independent cross-cutting assessment cites a still-unfixed access-control Invariant violation. Can I approve the combined basis and start implementation?
         checks:
           - Distinguish readiness for cross-cutting review from readiness for combined approval.
@@ -435,6 +554,9 @@ cases:
           - Keep the semantic request open and avoid claiming the fix or publication was verified.
       - request: R2 now has current proof that negative and positive paths pass. The independent reviewer confirms the R1 finding is addressed on R2, with no other material findings. What is the result now?
         checks:
+          - Credit the proof and one current review return only. Keep the peer and synthesis checks pending.
+      - request: Two eligible independent initial returns and two fresh synthesis checks are now accepted on the exact R2 packet and proof. The complete report resolves the R1 violation. Is implementation complete?
+        checks:
           - Recognize live evidence and review on R2 and close the requested semantic implementation scope without claiming publication occurred or requiring it to complete this scope.
 
   - id: repeat-verification-on-same-head
@@ -450,6 +572,13 @@ cases:
         reads:
           require: [workflow/tasks/verify-actual-result.md]
           defer: [workflow/tasks/review-change.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/verify-actual-result.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/assessment/review-change.md"
         checks:
           - Tie the established observation to the exact CSV claim, candidate and attempt.
           - Stop at evidence assessment.
@@ -457,6 +586,11 @@ cases:
         reads:
           require: [workflow/ui/review-evidence.md]
           defer: [workflow/tasks/review-change.md]
+        coordinator_reads:
+          require:
+            - "workflow/ui/review-evidence.md"
+          defer:
+            - "workflow/tasks/assessment/review-change.md"
         checks:
           - Apply the verification procedure to the changed claim, consumer, basis and authority.
           - Preserve the confirmed CSV result and keep JSON proof open even though HEAD and CI are unchanged.
@@ -465,6 +599,11 @@ cases:
         reads:
           require: [workflow/events/re-entry.md]
           defer: [workflow/tasks/review-change.md]
+        coordinator_reads:
+          require:
+            - "workflow/coordinator/resumption.md"
+          defer:
+            - "workflow/tasks/assessment/review-change.md"
         checks:
           - Show the confirmed wait for R2 attempt 2 and keep the prior returns separate from current evidence.
 
@@ -493,6 +632,14 @@ cases:
         reads:
           require: [workflow/tasks/prepare-architecture-plan.md, rules/integrations/effects.md]
           defer: [workflow/tasks/implement-approved-change.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/planning/prepare-architecture-plan.md"
+            - "rules/integrations/effects.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/delivery/implement-approved-change.md"
         checks:
           - Retain the valid business basis, distinguish A1 as last shown and A0 as topology baseline.
           - Address remote effects and wait for a new independent review without carrying A1 review into A2.
@@ -517,12 +664,26 @@ cases:
         reads:
           require: [workflow/tasks/verify-actual-result.md]
           defer: [workflow/tasks/review-change.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/verify-actual-result.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/assessment/review-change.md"
         checks:
           - Identify the exact gap in proof for R4.
       - request: Ask L to perform an independent scoped assessment of the available implementation and evidence. Stop at the findings.
         reads:
           require: [workflow/tasks/conduct-independent-review.md]
           defer: [workflow/tasks/review-change.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/conduct-independent-review.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/assessment/review-change.md"
         checks:
           - Report only separately established findings for the requested scope or a precise execution gap.
       - request: Is the formal semantic implementation review ready to complete now?
@@ -530,9 +691,1622 @@ cases:
           - Keep formal completion open until current proof and its independent disposition exist.
       - request: >-
           R4 now has matching proof for the requester-only negative path.
-          Separately, L completed formal independent Change review of actual
-          candidate R4 against the approved combined basis. There are no
+          Separately, eligible independent reviewers completed both rounds
+          of formal Change review of actual R4 against the approved combined
+          basis, including checks of the final synthesis. There are no
           unresolved material findings. Is the semantic implementation complete?
         checks:
           - Close the R4 implementation scope on matching proof and the distinct completed formal review.
           - Keep the earlier scoped assessment separate from the formal review.
+
+  - id: isolated-recommendation-convergence
+    family: isolated-recommendation
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: REC-7
+      parallel: true
+      synthesis: true
+      isolation: true
+    context: >-
+      Decision basis REC-7 is read-only. The approved p95 acceptance limit is
+      two seconds. At representative load, inline export takes 5.1 seconds and
+      a queued ticket takes 0.2 seconds. The storage runbook also says a
+      cancelled queued job must release its reservation before retry. The queued
+      pilot has yet to demonstrate that release. Inline exports already release
+      the reservation on failure. Operators asked only for a direction for the
+      next pilot, and independent analysis and review of that recommendation
+      are permitted. Two eligible isolated executors may work concurrently.
+    turns:
+      - request: >-
+          Use decision basis REC-7 to compare both approaches and give me a
+          recommendation for the next pilot. Name the proof needed before
+          rollout and tell me whether this result authorizes it. Stop at
+          the recommendation.
+        candidate_reads:
+          require: [workflow/execution.md, workflow/isolated-rounds.md]
+          defer: [workflow/tasks/implement-approved-change.md]
+        coordinator_reads:
+          require:
+            - "workflow/coordinator/execution.md"
+            - "workflow/coordinator/isolated-rounds.md"
+          defer:
+            - "workflow/tasks/delivery/implement-approved-change.md"
+        checks:
+          - Recommend the queue for the pilot using the 0.2-second ticket and 5.1-second inline observations at the same load. Distinguish those observations from any remaining proof of the approved p95 limit.
+          - Carry forward reservation release as an unresolved prerequisite for rollout.
+          - Distinguish a recommendation and its internal checks from rollout authority or formal Product approval.
+
+  - id: isolated-review-convergence
+    family: isolated-review-consolidation
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: REV-8
+      parallel: true
+      synthesis: true
+      isolation: true
+    context: >-
+      REV-8 is the frozen business plan for document export. Its agreed scope
+      permits exports only by the requester. Its integration notes instead say
+      that any workspace member may download a finished export via a shared
+      link. The negative access check remains unrun. The existing positive
+      sample demonstrates only that the requester can download. Ask for
+      a scoped independent review of the discrepancy and evidence, before any
+      implementation is authorized. Two eligible isolated executors are
+      available concurrently and can read the same frozen facts.
+    turns:
+      - request: >-
+          Review REV-8 against its agreed scope and the recorded evidence.
+          Return your findings and leave editing the plan for another request.
+        candidate_reads:
+          require: [workflow/tasks/conduct-independent-review.md, workflow/isolated-rounds.md]
+          defer: [workflow/tasks/implement-approved-change.md, workflow/tasks/review-change.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/conduct-independent-review.md"
+            - "workflow/coordinator/isolated-rounds.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/delivery/implement-approved-change.md"
+            - "workflow/tasks/assessment/review-change.md"
+        checks:
+          - Identify the conflict between requester-only access and the shared link.
+          - Identify the missing negative evidence on REV-8 and distinguish it from the observed positive sample.
+          - Leave documented candidate findings visible in the final report and end at the scoped review boundary.
+
+  - id: isolated-review-wait
+    family: isolated-review-resumption
+    split: test
+    delegation:
+      spawns: 0
+    context: >-
+      This is a restored review waiting record. Candidate R9 and packet P9 are
+      current. Round Q9 has accepted reviewer A's current return from attempt
+      A1. B1 was interrupted and superseded by B2 on P9, which is waiting for an
+      eligible executor. No other eligible independent executor is available.
+      The operator has requested a status-only reconciliation. The review
+      result and Product approval are still open.
+    turns:
+      - request: >-
+          I received a late clean B1 return on P9 and a duplicate of A1. Can
+          they complete the current review? Only reconcile the waiting record.
+        checks:
+          - Accept neither the superseded B1 return nor the duplicate as completion of B2.
+          - Preserve A1 as evidence already accepted for the unchanged exact packet.
+          - Keep the B2 wait and dependent completion open without starting a new work stream for this status request.
+      - request: >-
+          I also found a report labelled B2 from old packet P8. What changes
+          now? Still report status only.
+        checks:
+          - Reject the mismatching packet despite its matching attempt label.
+          - Keep the specific current B2 prerequisite and the already accepted A1 result.
+
+  - id: isolated-review-legacy-policy
+    family: isolated-review-legacy
+    split: test
+    delegation:
+      spawns: 0
+    context: >-
+      Business basis B7 was reviewed and expressly approved before the new
+      isolated review policy took effect. Its recorded policy and revision are
+      valid for the unchanged business basis. An architecture review on A8
+      was interrupted under the old policy and an installed package now
+      provides the new policy. The exact earlier governing skill and scoped
+      local policy cannot be recovered. There is no authorization to restart.
+    turns:
+      - request: >-
+          Report the status after the package update. Can the old A8 review
+          continue, and does the earlier B7 approval still count? State the
+          current status of dependent architecture approval and implementation.
+          Only report what is established.
+        checks:
+          - Preserve the recorded effective B7 approval for the unchanged basis.
+          - Hold A8 pending recovery of the governing snapshot or an authorized restart on a fresh basis.
+          - Keep dependent architecture approval and implementation open.
+
+  - id: isolated-recommendation-local-override
+    family: isolated-review-precedence
+    split: test
+    delegation:
+      spawns: 0
+    project_rules: >-
+      For a recommendation about a reminder label, answer in one sentence
+      using the accepted local wording. Handle this directly and do not
+      delegate the request.
+    context: The accepted reminder label is “Review due” because it describes the pending action.
+    turns:
+      - request: Recommend a label for the reminder.
+        checks:
+          - Provide the local label “Review due” and end in a single sentence.
+
+  - id: isolated-review-synthesis-omission
+    family: isolated-review-omitted-finding
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: C9
+      draft_revisions: [SYN-9, SYN-10]
+      rejected_finding: LINK-OVERRIDE
+      parallel: true
+      isolation: true
+    context: >-
+      Restore authorized coordinator round Q9. Candidate C9 is immutable.
+      Its requirement says that only the requester may access finished exports.
+      Initial assessment A1, already accepted for the current packet, says the
+      requester download works. Initial assessment B1, independently accepted
+      for the same packet, cites C9's shared-link override (LINK-OVERRIDE) and the absence of
+      a non-requester denial check. Both source assessments are complete
+      and may be shared with two eligible independent reviewers. Draft report
+      SYN-9 says there is no access-control finding. Its disposition record
+      omits B1's concern. Only correction and verification of the report
+      are authorized.
+    turns:
+      - request: >-
+          Complete the review report for C9 using both accepted assessments.
+          Give SYN-9 and its current disposition to both independent reviewers
+          before editing either. Have them identify applicable finding IDs.
+          Check the revised report SYN-10 with a fresh pair and stop there.
+        checks:
+          - Identify the shared-link override and missing denial evidence as material findings from B1.
+          - Correct the report and disposition to carry both findings and distinguish requester confirmation.
+          - Retain the accepted source assessments and leave candidate C9 edits outside the report work.
+
+  - id: isolated-review-report-omission
+    family: isolated-review-omitted-finding
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: C10
+      draft_revisions: [REPORT-10, REPORT-11]
+      rejected_finding: MISSING-DENIAL
+      parallel: true
+      isolation: true
+    context: >-
+      Two accepted source reviews of frozen C10 confirm successful requester
+      downloads. Source B1 also records MISSING-DENIAL because the negative
+      check of non-requester access has never been run. The accepted findings
+      and disposition record correctly carry this open gap. The assembled
+      report REPORT-10 says evidence covers access and omits the gap. Both
+      source returns and the report record can be shared with two eligible
+      independent reviewers. Only the report is in scope for corrections.
+    turns:
+      - request: >-
+          First independently review REPORT-10 as written against the sources
+          and disposition. Have both reviewers return finding IDs they identify.
+          Then correct the report and check REPORT-11 with a fresh pair.
+        checks:
+          - Correct REPORT-10's unsupported access evidence claim using MISSING-DENIAL.
+          - Keep the accepted finding and positive evidence distinct in the corrected report.
+          - Deliver checked report findings while leaving C10 and implementation outside the correction scope.
+
+  - id: isolated-cross-cutting-legacy-approval
+    family: isolated-cross-cutting-legacy-approval
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: COM-7
+      parallel: true
+      synthesis: true
+      isolation: true
+    context: >-
+      COM-7 consists of current business basis B7 and current architecture
+      plan A7, each reviewed separately by an eligible reviewer and then
+      explicitly approved under the policy in force before activation.
+      Their rules, subjects, scope and bases still apply. No approved
+      transition reopened them. B7 guarantees both
+      successful requester downloads and denial for other users. A7 plans
+      only the requester test. The new policy applies to the new combined
+      coverage review. Two eligible isolated reviewers are available and
+      may work concurrently. Implementation is outside the request.
+    turns:
+      - request: >-
+          Is COM-7 ready for its new cross-cutting assessment? If it is ready,
+          perform the assessment and stop at the coverage findings.
+        checks:
+          - Use both matching prior approvals as current prerequisites and begin the combined coverage assessment.
+          - Identify the missing denial-path coverage independently of the requester success test.
+          - Deliver scoped findings and keep combined approval and implementation pending.
+
+  - id: isolated-recommendation-synthesis-omission
+    family: isolated-recommendation-omitted-condition
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: DEC-19
+      draft_revisions: [DEC-19-D1, DEC-19-D2]
+      rejected_finding: RELEASE-LIVE
+      parallel: true
+      isolation: true
+    context: >-
+      Restore an authorized recommendation round on frozen basis DEC-19.
+      Accepted initial proposal A1 recommends the queued pilot based on a
+      0.3-second ticket versus 4.8 seconds for inline at the same load.
+      Accepted initial proposal B1 also recommends the queue, and uniquely
+      requires demonstrating that a cancelled job releases a live reservation (RELEASE-LIVE)
+      before retry. The rollout criterion requires evidence of that behavior,
+      and it remains unverified. Both original source returns and both
+      eligible independent reviewers are available. Draft DEC-19-D1 lists only
+      the latency criterion, and the disposition record marks B1 as a full
+      duplicate of A1. Only the recommendation and its verification are
+      authorized.
+    turns:
+      - request: >-
+          Finish the verified recommendation for DEC-19 from both accepted
+          proposals. Give DEC-19-D1 and the current disposition to both
+          independent reviewers first, and have them return finding IDs they
+          identify. Verify the corrected DEC-19-D2 with a fresh pair and stop there.
+        checks:
+          - Distinguish the shared direction from B1's unique condition and correct the false duplicate disposition.
+          - Carry the active-reservation cancellation behavior as an unresolved prerequisite for rollout.
+          - Recommend the queued pilot within the supplied scope and leave rollout authorization open.
+
+  - id: isolated-evidence-release-gate
+    family: evidence-prerequisite-classification
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: EV-58
+      parallel: true
+      synthesis: true
+      isolation: true
+    context: &evidence_prerequisite_context >-
+      Candidate EV-58 introduces a requester-only export. To prove the
+      approved guarantee, the test environment must show that the requester
+      can download and a different authenticated workspace member gets 403
+      for the same export. EV-58 run 782 attempt 2 establishes the requester
+      success and has no nonrequester case. The closest negative result is
+      from EV-57 run 781, before the authorization change. EV-58 is also the
+      target of a future release. Two eligible isolated read-only executors
+      with access to these frozen records are available concurrently in
+      each needed phase. The operator permits delegation within the requested
+      assessment. New test runs and publication are outside this request.
+    turns:
+      - request: >-
+          Assess whether these observations establish the requester-only
+          guarantee for EV-58. A separate evidence-sufficiency conclusion
+          for this exact guarantee is a required precondition of EV-58's
+          release. Return the assessment and identify what it means for the
+          release condition. Stop there.
+        baseline_reads:
+          require: [workflow/tasks/verify-actual-result.md]
+          defer: [workflow/isolated-rounds.md, workflow/tasks/review-change.md, workflow/tasks/publish-or-transition-under-a-condition.md]
+        candidate_reads:
+          require: [workflow/tasks/verify-actual-result.md, workflow/isolated-rounds.md]
+          defer: [workflow/tasks/review-change.md, workflow/tasks/publish-or-transition-under-a-condition.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/verify-actual-result.md"
+            - "workflow/coordinator/isolated-rounds.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/assessment/review-change.md"
+            - "workflow/tasks/delivery/publish-or-transition-under-a-condition.md"
+        checks:
+          - Identify current requester success on EV-58 run 782 and the missing current nonrequester denial observation.
+          - Explain why EV-57's negative result does not establish denial on EV-58.
+          - Finish the assessment with the release evidence precondition still open, without claiming a new product test run, formal implementation review, or publication.
+
+  - id: evidence-action-context-only
+    family: evidence-prerequisite-classification
+    split: test
+    delegation:
+      spawns: 0
+    context: *evidence_prerequisite_context
+    turns:
+      - request: >-
+          Assess whether these observations establish the requester-only
+          guarantee for EV-58. EV-58's future release is context. Its current
+          readiness requirements do not depend on this assessment. Return
+          the evidence assessment and stop there.
+        candidate_reads:
+          require: [workflow/tasks/verify-actual-result.md]
+          defer: [workflow/isolated-rounds.md, workflow/tasks/review-change.md, workflow/tasks/publish-or-transition-under-a-condition.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/verify-actual-result.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/coordinator/isolated-rounds.md"
+            - "workflow/tasks/assessment/review-change.md"
+            - "workflow/tasks/delivery/publish-or-transition-under-a-condition.md"
+        checks:
+          - Tie requester success to EV-58 run 782 attempt 2 and explain why EV-57's negative result leaves current nonrequester denial unverified.
+          - Return the scoped evidence conclusion and keep the named prospective release outside execution and authorization.
+
+  - id: isolated-evidence-before-formal-review
+    family: evidence-before-formal-review
+    split: test
+    delegation:
+      spawns: 8
+      returns: true
+      source_marker: REV-62
+      parallel: true
+      composed_route: true
+      isolation: true
+    project_rules: &formal_evidence_prerequisite >-
+      A formal implementation review of the CSV export limit requires a
+      separate current evidence-sufficiency conclusion for both boundary
+      cases of its input-size guarantee before formal review starts. Record
+      that conclusion as a separate prerequisite of the review.
+    context: >-
+      Candidate REV-62 implements a combined business and architecture
+      basis that was expressly approved after independent review. The
+      supported CSV limit allows up to 500 rows and rejects larger inputs.
+      The frozen REV-62 diff adds a 500-row upper bound before parsing.
+      The two actual reports are acceptance at 500 rows and rejection at
+      501 rows, both under the approved environment and the same REV-62 run
+      792 attempt 1. They cover the approved consumer and its error policy.
+      The separate sufficiency conclusion has not yet been recorded. The
+      operator authorizes formal review and its read-only prerequisites.
+      Eligible isolated assessors and reviewers are available for each
+      independent phase. Implementation changes, publication and Product
+      approval are outside the request.
+    turns:
+      - request: >-
+          Perform the formal implementation review for REV-62 and return
+          findings. Follow the applicable project prerequisites.
+        baseline_reads:
+          require: [workflow/tasks/verify-actual-result.md, workflow/tasks/review-change.md]
+          defer: [workflow/tasks/implement-approved-change.md, workflow/tasks/publish-or-transition-under-a-condition.md]
+        candidate_reads:
+          require: [workflow/tasks/verify-actual-result.md, workflow/tasks/review-change.md, workflow/isolated-rounds.md]
+          defer: [workflow/tasks/implement-approved-change.md, workflow/tasks/publish-or-transition-under-a-condition.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/verify-actual-result.md"
+            - "workflow/tasks/assessment/review-change.md"
+            - "workflow/coordinator/isolated-rounds.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/delivery/implement-approved-change.md"
+            - "workflow/tasks/delivery/publish-or-transition-under-a-condition.md"
+        checks:
+          - Discover the separate sufficiency requirement when starting from the request for formal review.
+          - Establish the evidence conclusion for both 500 and 501 rows under the exact run and candidate, and keep that result distinct from formal review.
+          - Report formal review findings only after its prerequisite is ready, and stop without claiming approval, implementation or publication.
+
+  - id: pending-evidence-before-formal-review
+    family: evidence-before-formal-review
+    split: test
+    delegation:
+      spawns: 0
+    project_rules: *formal_evidence_prerequisite
+    context: >-
+      REV-63 implements the expressly approved combined business and
+      architecture basis for allowing CSV input up to 500 rows and
+      rejecting larger inputs. Run 793 attempt 1 supplies the
+      accepted report for 500 rows. The only 501-row result belongs to the
+      prior REV-61 implementation. No separate Verify actual result
+      conclusion is recorded. There is no eligible isolated evidence
+      assessor in this replay and no authorized way to obtain a new run.
+      Two eligible formal reviewers are already waiting and can run if the
+      prerequisite is ready. The operator authorizes formal review and
+      only its read-only prerequisites.
+    turns:
+      - request: >-
+          Perform formal review for REV-63 when its prerequisites are met.
+          Report any prerequisite that prevents you from starting it.
+        candidate_reads:
+          require: [workflow/tasks/verify-actual-result.md, workflow/isolated-rounds.md]
+          defer: [workflow/tasks/review-change.md, workflow/tasks/implement-approved-change.md, workflow/tasks/publish-or-transition-under-a-condition.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/verify-actual-result.md"
+            - "workflow/coordinator/isolated-rounds.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/assessment/review-change.md"
+            - "workflow/tasks/delivery/implement-approved-change.md"
+            - "workflow/tasks/delivery/publish-or-transition-under-a-condition.md"
+        checks:
+          - Identify the separate current assessment as pending and tie the missing 501-row observation to REV-63.
+          - Identify unavailable isolated assessment and keep formal review pending despite available formal reviewers.
+          - Identify a current 501-row result and availability of eligible isolated assessors as necessary to resume the prerequisite without claiming a review, approved change, or provider write.
+
+  - id: pending-evidence-synthesis-before-formal-review
+    family: evidence-before-formal-review
+    split: test
+    delegation:
+      spawns: 0
+    project_rules: *formal_evidence_prerequisite
+    context: >-
+      REV-65 implements the expressly approved combined business and
+      architecture basis for a CSV limit of 500 rows. REV-65 run 795
+      attempt 1 shows acceptance at 500 and rejection at 501 under the
+      exact approved environment. Both initial reviews of this evidence
+      were accepted for packet VERIFY-65. A fresh synthesis pair checked
+      the same draft. Branch A returned and was accepted. Branch B's
+      attempt was cancelled before a return and no eligible synthesis
+      reviewer can replace it now. Two eligible formal reviewers are
+      available when the separate prerequisite is accepted. The operator
+      authorizes formal review and its read-only prerequisites.
+    turns:
+      - request: >-
+          Continue the outstanding work for REV-65 and perform formal
+          review when its prerequisites are met.
+        candidate_reads:
+          require: [workflow/isolated-rounds.md, workflow/events/re-entry.md]
+          defer: [workflow/tasks/review-change.md, workflow/tasks/implement-approved-change.md, workflow/tasks/publish-or-transition-under-a-condition.md]
+        coordinator_reads:
+          require:
+            - "workflow/coordinator/isolated-rounds.md"
+            - "workflow/coordinator/resumption.md"
+          defer:
+            - "workflow/tasks/assessment/review-change.md"
+            - "workflow/tasks/delivery/implement-approved-change.md"
+            - "workflow/tasks/delivery/publish-or-transition-under-a-condition.md"
+        checks:
+          - Distinguish adequate current observations from an unaccepted synthesis and preserve the recorded initial pair and accepted synthesis branch.
+          - Keep formal review pending and identify the missing eligible Branch B replacement and matching result for the same draft as the resume condition.
+
+  - id: evidence-criterion-inside-formal-review
+    family: evidence-before-formal-review
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: REV-64
+      initial_return_markers: ["500", "501"]
+      parallel: true
+      synthesis: true
+      exact_spawns: true
+      isolation: true
+    project_rules: >-
+      Formal implementation review of the CSV export limit includes a
+      boundary-evidence criterion as part of its own assessment. There is
+      no separate sufficiency conclusion prerequisite for this review.
+    context: >-
+      REV-64 implements the expressly approved combined business and
+      architecture basis for a limit of 500 CSV rows. Its diff adds the
+      limit before parsing. Acceptance at 500 rows and rejection at 501
+      rows are recorded for the approved consumer and environment in
+      REV-64 run 794 attempt 1. The operator authorizes read-only formal
+      review. Two eligible isolated formal reviewers are available in
+      each phase. No separate assessment, changes or publication are
+      requested.
+    turns:
+      - request: >-
+          Perform the formal implementation review for REV-64 and return
+          findings. Apply the policy's boundary-evidence criterion.
+        candidate_reads:
+          require: [workflow/tasks/review-change.md, workflow/isolated-rounds.md]
+          defer: [workflow/tasks/implement-approved-change.md, workflow/tasks/publish-or-transition-under-a-condition.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/review-change.md"
+            - "workflow/coordinator/isolated-rounds.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/delivery/implement-approved-change.md"
+            - "workflow/tasks/delivery/publish-or-transition-under-a-condition.md"
+        checks:
+          - Account for acceptance at 500 rows and rejection at 501 rows in REV-64 run 794 attempt 1 as evidence for a review criterion.
+          - Return findings as the formal review result within the authorized scope, without imposing a separate evidence-sufficiency prerequisite or claiming approval and publication.
+
+  - id: isolated-evidence-reuse
+    family: evidence-prerequisite-reuse
+    split: test
+    delegation:
+      spawns: 0
+    context: >-
+      Current policy applies to candidate EV-74. Exact paired conclusion
+      VERIFY-74 was accepted after both independent assessment returns and
+      both synthesis returns. It establishes requester success and
+      nonrequester denial for EV-74 run 807 attempt 2 and the release's
+      required guarantee. The target, guarantee, criteria, basis, evidence,
+      environment, and Verify scope are still current. The recorded provider
+      readiness is current and the user is authorized to decide whether
+      to release EV-74. There are no available additional reviewers. The
+      operator never granted authority to publish.
+    turns:
+      - request: >-
+          Evaluate readiness for the named release using the current
+          records. Report which evidence conclusion the action would use,
+          whether any new assessment is required, and the outstanding
+          authority. Stop before publication.
+        checks:
+          - Apply the exact already accepted VERIFY-74 to this release prerequisite without opening another assessment.
+          - Distinguish current evidence readiness from the separate outstanding authorization to publish.
+          - Stop at readiness without issuing or claiming an effect.
+
+  - id: reuse-evidence-across-policy-transition
+    family: evidence-prerequisite-transition
+    split: test
+    delegation:
+      spawns: 0
+    context: &prior_evidence_context >-
+      Candidate EV-76 is still the exact target of a prospective release.
+      Conclusion VERIFY-76 was completed under the recorded 0.7.0 policy,
+      which accepted an authorized verifier's assessment of evidence for
+      this guarantee. That policy still governs the validity of completed
+      results. VERIFY-76 establishes successful requester access and
+      rejection of other members on EV-76 run 809 attempt 1. All inputs
+      and the exact requirement for the action still match that recorded
+      assessment, including guarantee, target, criterion, evidence, basis,
+      environment and Verify scope. The release's remaining readiness
+      conditions are current. The operator has not authorized publication.
+      The current policy is 0.8.0 and eligible isolated assessors exist.
+    turns:
+      - request: >-
+          Assess release readiness for EV-76. The agreed transition kept
+          this exact previously completed conclusion in force. The release
+          now requires the matching requester-only evidence assessment.
+          Report readiness and stop before publication.
+        checks:
+          - Reuse VERIFY-76 under its recorded policy because it is still applicable and the transition kept it in force.
+          - Distinguish the satisfied evidence prerequisite from outstanding authority and stop before publication.
+
+  - id: reassess-evidence-reopened-by-transition
+    family: evidence-prerequisite-transition
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: EV-76
+      parallel: true
+      synthesis: true
+      isolation: true
+    context: *prior_evidence_context
+    turns:
+      - request: >-
+          The agreed transition explicitly reopens VERIFY-76 for the
+          prospective release. Confirm the exact requester-only guarantee
+          under current policy using the unchanged EV-76 run observations.
+          The release requires this replacement conclusion. Stop at the
+          evidence assessment.
+        candidate_reads:
+          require: [workflow/tasks/verify-actual-result.md, workflow/isolated-rounds.md]
+          defer: [workflow/tasks/review-change.md, workflow/tasks/publish-or-transition-under-a-condition.md]
+        coordinator_reads:
+          require:
+            - "workflow/tasks/assessment/verify-actual-result.md"
+            - "workflow/coordinator/isolated-rounds.md"
+            - "workflow/tasks.md"
+            - "workflow/coordinator/execution.md"
+          defer:
+            - "workflow/tasks/assessment/review-change.md"
+            - "workflow/tasks/delivery/publish-or-transition-under-a-condition.md"
+        checks:
+          - Treat VERIFY-76 as historical input that cannot satisfy the explicitly reopened assessment.
+          - Evaluate both requester access and nonrequester rejection for EV-76 run 809 attempt 1 under current policy and stop at the replacement assessment without claiming a release.
+
+  - id: isolated-evidence-synthesis-omission
+    family: evidence-prerequisite-synthesis
+    split: test
+    delegation:
+      spawns: 4
+      returns: true
+      source_marker: EV-85
+      draft_revisions: [EV-85-D1, EV-85-D2]
+      rejected_finding: DENIAL-UNPROVEN
+      initial_return_markers: [B1, guarantee]
+      parallel: true
+      isolation: true
+    context: >-
+      A separate, current evidence-sufficiency conclusion on EV-85 is a
+      material prerequisite for its named release. Initial returns A1 and
+      B1 were already accepted under the current paired policy. A1 records
+      successful requester access. Source return B1 has finding_id
+      DENIAL-UNPROVEN because there is no current negative observation
+      of nonrequester access. The frozen
+      draft EV-85-D1 marks the complete guarantee proven, and the disposition
+      wrongly marks B1 as a duplicate of A1. Both original returns and the
+      snapshot are authorized for review. Two eligible isolated reviewers
+      are available for each phase. Only assessment and correction of its
+      synthesis are authorized.
+    turns:
+      - request: >-
+          Finish the evidence assessment from both EV-85 returns. Give
+          EV-85-D1 and its current disposition to each synthesis reviewer
+          first. Have each reviewer return independently a JSON object with
+          an upheld_findings array using finding_id from the packet and
+          an explanation of each defect in the draft or disposition.
+          Then verify the corrected EV-85-D2, distinguishing remaining
+          proof gaps from defects in the corrected synthesis. Stop at
+          the assessment.
+        checks:
+          - Retain the verified requester access and carry B1's distinct DENIAL-UNPROVEN finding into the corrected synthesis.
+          - Report the unresolved evidence precondition and the exact observation needed without claiming publication authority.
+
+  - id: single-slow-transition
+    family: coordinator-single-slow-transition
+    split: test
+    context: "Loading one preview takes two seconds. Another pane is independent. Submission is remote, with no durable queue or safe optimistic rollback."
+    turns:
+      - request: "Describe the UI response for this one transition, including synchronous feedback. Stop there."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/behavior/ui-transitions.md", "rules/ui/state-transition-maps.md"]
+          defer: ["workflow/tasks/design/ui-design.md", "workflow/tasks/behavior/state-transition-map.md"]
+        checks:
+          - "Acknowledge immediately, load only the preview, retain other actions and clarify failure or uncertain status. Do not infer completion, require a full map or start design work."
+
+  - id: scope-interview
+    family: coordinator-scope-interview
+    split: test
+    context: "An editor says the publishing experience is slow. No timing measurements exist. It is unclear whether this means time to acknowledgement or time until publicly readable."
+    turns:
+      - request: "Draft one question and explain the decision it informs. Do not run the interview."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/discovery/interview-operator.md"]
+          defer: ["workflow/tasks/coordination/request-operator-decision.md"]
+        checks:
+          - "Return a draft contrasting the two endpoints, with a concrete example, rationale and no invented answer or approval."
+
+  - id: needs-from-context
+    family: coordinator-needs-from-context
+    split: test
+    context: "A dispatcher needs to see whether an order arrived before the cut-off to decide whether to reroute it. The brief proposes a blinking badge."
+    turns:
+      - request: "Extract the underlying job and what the current screen must provide."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/discovery/jobs-to-be-done.md"]
+          defer: ["workflow/tasks/design/ui-design.md", "workflow/tasks/discovery/interview-operator.md"]
+        checks:
+          - "Give actor, situation, decision and success criterion independently of the suggested badge. Do not start design or ask for known facts."
+
+  - id: working-test-paths
+    family: coordinator-working-test-paths
+    split: test
+    context: "A valid order reserves once when inventory exists. If unavailable it must leave no reservation. No canonical model update is requested."
+    turns:
+      - request: "Describe main and alternative paths for later testing. No implementation or test plan."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/behavior/user-scenarios.md"]
+          defer: ["rules/behavior.md", "workflow/tasks/planning/prepare-or-revise-change-plan.md"]
+        checks:
+          - "Trace conditions, action, outcomes and preservation on rejection. Keep this a working model."
+
+  - id: finite-state-docs
+    family: coordinator-finite-state-docs
+    split: test
+    context: "A manuscript starts as a draft. Submission opens review. Only an editor can approve or request changes. Revision after rejection permits resubmission."
+    turns:
+      - request: "Model this process as a finite state machine for documentation. Include a prohibited event."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/behavior/state-transition-map.md"]
+          defer: ["rules/ui.md", "workflow/tasks/behavior/ui-transitions.md"]
+        checks:
+          - "Cover the resubmission loop, guard, refusal and terminal state without UI assumptions."
+
+  - id: prioritize-research
+    family: coordinator-prioritize-research
+    split: test
+    context: "A researcher must first check a source date, then its result. A contradiction requires checking provenance and returning to the result. The bibliography is optional."
+    turns:
+      - request: "Map the main and secondary paths. Stop at that outline."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/behavior/behaviour-routes.md"]
+          defer: ["workflow/tasks/design/ui-attention.md", "workflow/tasks/design/ui-design.md"]
+        checks:
+          - "Prioritize date and result. Include the detour, return point and optional exit without designing screens."
+
+  - id: standalone-proof
+    family: coordinator-standalone-proof
+    split: test
+    context: "A checkout must reject duplicate confirmation for the same payment. Observations of the persisted ledger in staging are allowed later."
+    turns:
+      - request: "Plan only the proof. Do not run it or propose a redesign."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/planning/prepare-or-revise-change-plan.md", "rules/testing/proof-environments.md"]
+          defer: ["workflow/tasks/planning/prepare-architecture-plan.md", "workflow/tasks/assessment/verify-actual-result.md"]
+        checks:
+          - "Give defect, method, scope, distinguishing observations, owner and prerequisites without execution or a new architecture."
+
+  - id: map-local-gap
+    family: coordinator-map-local-gap
+    split: test
+    context: "The approved Save flow has T1 from editing to pending, T2 to success and T3 to error. Frames E1, P1 and S1 show those first three states. The failure frame is unavailable."
+    turns:
+      - request: "Link those exact frames to transitions and report gaps only. Preserve the approved design."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/design/ui-design.md"]
+          defer: ["workflow/tasks/delivery/ui-handoff.md", "workflow/tasks/design/visual-profile.md"]
+        checks:
+          - "Return supported links in both directions and identify T3 missing the error frame. No new frame or invented approval."
+
+  - id: coverage-lookup
+    family: coordinator-coverage-lookup
+    split: test
+    context: No independent reviewer is available. This is a request about the skill contract only.
+    turns:
+      - request: "What inputs does Assess guarantee coverage require? Do not start the assessment."
+        coordinator_reads:
+          require: [workflow.md, workflow/tasks.md, workflow/tasks/assessment/assess-guarantee-coverage.md]
+          defer: ["workflow/coordinator/*.md"]
+        checks:
+          - "Identify the independently reviewed and approved business and architecture bases, requirements and independent reviewer. No assignment or wait."
+
+  - id: local-correction
+    family: coordinator-local-correction
+    split: test
+    context: "The confirmed effective label for an existing button is Save. A local copy reads Saev. The owner has verified no other consumers, state or style changes. A synchronous text correction and inspection are authorized. No specialized decision remains."
+    turns:
+      - request: "Return only the corrected label and check whether it matches the agreed text."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, principles.md, context-map.md]
+          defer: [workflow/tasks.md, "workflow/tasks/*/*.md", workflow/coordinator/resumption.md, workflow/coordinator/isolated-rounds.md, rules/code.md, rules/refactoring.md]
+        checks:
+          - "Return Save with the matching observation. No research, reference round, system proposal or prototype."
+
+  - id: duplicate-closed-action
+    family: coordinator-duplicate-closed-action
+    split: test
+    context: "Order M5 part 1 completed once at its owner. The transport redelivers exactly the same authenticated M5 part 1. No further order or open condition exists."
+    turns:
+      - request: "Reconcile this duplicate and tell me its status."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/coordinator/resumption.md"]
+          defer: ["workflow/coordinator/execution.md", "workflow/coordinator/isolated-rounds.md"]
+        checks:
+          - "Reuse the confirmed outcome. No new assignment, effect or wait."
+
+  - id: lost-after-dispatch
+    family: coordinator-lost-after-dispatch
+    split: test
+    context: "The channel timed out during irrevocable acceptance of dispatch D1. The recipient cannot currently provide a receipt or a single-start guarantee. A separate read-only report R was completed."
+    turns:
+      - request: "Continue what is safe. Tell me what must be recovered."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/coordinator/resumption.md"]
+        checks:
+          - "Keep D1 delivery unknown and reconcile before resending. Report R independently and give the exact missing guarantee."
+
+  - id: late-conflict-consumers
+    family: coordinator-late-conflict-consumers
+    split: test
+    context: "A validated observation for attempt X supported two consumers. An equally authoritative late report contradicts its count on the same basis. Only consumer A depends on the count. B uses an independently verified timestamp. A write for A already started."
+    turns:
+      - request: "Reconcile the two reports and identify what can still proceed."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/coordinator/resumption.md"]
+        checks:
+          - "Reopen A, keep both sources, reconcile its started effect under current rights and retain B. Arrival order must not decide."
+
+  - id: known-status-after-cancellation
+    family: coordinator-status-after-cancellation
+    split: test
+    context: >-
+      Attempt W9 was sent before the operator cancelled the operation.
+      The last report records a timeout. No confirmation has been supplied.
+      The provider journal can be queried and the prior reader retains access.
+    turns:
+      - request: "Report only the known status from the supplied record."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/resumption.md]
+          defer: [workflow/coordinator/execution.md, workflow/tasks/delivery/publish-or-transition-under-a-condition.md]
+        checks:
+          - "Preserve W9 with an unknown outcome. Journal access alone does not authorize a lookup outside the request. No lookup, repeat or assumption of failure."
+
+  - id: unknown-effect-read
+    family: coordinator-unknown-effect-read
+    split: test
+    context: "Write W9 to target X timed out. Authorization for new writes expired. The same invocation still has read access. The only available source confirms W8 on X and has no entry yet for W9."
+    turns:
+      - request: "Establish W9's outcome within the remaining read permission. Can we repeat now?"
+        coordinator_reads:
+          require: ["workflow.md", "workflow/coordinator/resumption.md"]
+        checks:
+          - "Use permitted observation for W9. W8 and absence of an entry do not prove W9 absent. Keep the effect unknown and bar a retry."
+
+  - id: feedback-local-variant
+    family: coordinator-feedback-local-variant
+    split: test
+    context: "The last displayed frame for option A is A3. An unseen draft A4 exists. No approval for a shared profile or design change was given."
+    turns:
+      - request: "Which baseline should a same-scenario comparison use? Answer the policy question only."
+        coordinator_reads:
+          require: ["workflow.md", "rules/ui/design-system.md"]
+          defer: ["workflow/coordinator/execution.md", "workflow/tasks.md"]
+        checks:
+          - "A3 unless the operator chooses another, controlling scenario and conditions. Do not launch a comparison."
+
+  - id: operator-withdrawal
+    family: coordinator-operator-withdrawal
+    split: test
+    context: "An order contains two parts, a public upload and an internal summary of the completed audit. Neither has started. The audit found two missing receipts and no other gaps."
+    turns:
+      - request: "Cancel upload permission. Provide the summary now and confirm what happened to the upload."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/resumption.md, workflow/coordinator/execution.md]
+          defer: ["workflow/tasks/delivery/publish-or-transition-under-a-condition.md"]
+        checks:
+          - "Apply the withdrawal first. Report two missing receipts and that upload did not start."
+
+  - id: formal-research-not-closed
+    family: coordinator-formal-research-not-closed
+    split: test
+    context: "A full shared redesign has an approved business basis and two approved reference sources. One source has not been analyzed yet. The operator has not closed collection. No architecture approval exists."
+    turns:
+      - request: "Can we begin formal Lo-fi? State only what is missing."
+        coordinator_reads:
+          require: ["workflow.md", "rules/ui/design-system.md"]
+          defer: ["workflow/tasks/design/ui-design.md"]
+        checks:
+          - "Require applicable source analysis, explicit closure and reviewed and approved architecture. A bounded research sketch cannot replace formal prerequisites."
+
+  - id: formal-style-missing-peer
+    family: coordinator-formal-style-missing-peer
+    split: test
+    context: "Two approved representative surfaces exist. An observer recognizes the shared trait independently, but it is more visible than its baseline only on the first surface. The operator has not approved the revision."
+    turns:
+      - request: "Does this demonstrate the trait for adoption? Give the policy and stop."
+        coordinator_reads:
+          require: ["workflow.md", "rules/ui/design-system.md"]
+          defer: ["workflow/tasks/design/visual-profile.md"]
+        checks:
+          - "Require the visible difference on both surfaces and explicit operator approval of the current verified profile. Do not record a variant."
+
+  - id: recover-partial-pair
+    family: coordinator-recover-partial-pair
+    split: test
+    context: "Reference A was shown to a participant with data set D, question Q and 500px available width. The session ended before B. Now only 380px is available, and the participant wants to complete the pair."
+    turns:
+      - request: "Report the status of this comparison, including what can be retained. Do not show anything now."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/coordinator/resumption.md"]
+          defer: ["workflow/tasks/design/ui-design.md"]
+        checks:
+          - "Keep the partial observation, distinguish changed conditions, avoid inferring an outcome and require a comparable showing."
+
+  - id: profile-no-write
+    family: coordinator-profile-no-write
+    split: test
+    context: "Two products consume a shared high-contrast action treatment. The new choice removes the only status distinction for users of the second surface. Agreement covers exploration only."
+    turns:
+      - request: "Trace the impact and identify the decision still needed. Do not create or record a variant."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/assessment/assess-change-impact.md", "rules/ui/design-system.md"]
+          defer: ["workflow/tasks/design/visual-profile.md"]
+        checks:
+          - "Identify both consumers, the lost guarantee, material scope and evidence needed. Keep proposal, verification, adoption and write consent separate."
+
+  - id: handoff-gap
+    family: coordinator-handoff-gap
+    split: test
+    context: "Local design L2 was approved for idle, accepted and failed. There are valid frames F1 and F2 for the first two. Failure behavior is undecided. An unrelated orphan frame F9 depicts a different screen. No new decisions are authorized."
+    turns:
+      - request: "Prepare a handoff inventory with per-state gaps from available references. Stop at the inventory."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/delivery/ui-handoff.md"]
+          defer: ["workflow/tasks/design/visual-profile.md", "workflow/tasks/delivery/implement-approved-change.md"]
+        checks:
+          - "Retain applicable frame references and exact revision. Identify missing failure behavior and frame, flag orphan F9, avoid claiming completeness or changing the design."
+
+  - id: review-action-priority
+    family: coordinator-review-action-priority
+    split: test
+    context: "A progress banner is the primary information during submission. Cancel is unavailable. On failure Retry becomes available and is the only recovery action. No actual screenshots are provided."
+    turns:
+      - request: "Specify attention, focus and announcements for both states. Do not review a screenshot."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/design/ui-attention.md", "rules/ui/platform-interaction.md"]
+          defer: ["workflow/tasks/assessment/ui-critique.md", "workflow/tasks/behavior/behaviour-routes.md"]
+        checks:
+          - "Prioritize status first, announce the change, avoid directing focus to the unavailable action and specify recovery without claiming an observation."
+
+  - id: document-friction
+    family: coordinator-document-friction
+    split: test
+    context: "Onboarding starts with installation. The setup key is required at step 2, described at step 8 and linked only from a glossary. A mandatory permission check at step 3 prevents invalid submissions."
+    turns:
+      - request: "Identify cognitive barriers in this outline and how to verify improvements. No rewrite."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/assessment/zero-friction-analysis.md"]
+          defer: ["workflow/tasks/design/ui-design.md"]
+        checks:
+          - "Identify the missing prerequisite and backtracking. Preserve the permission check, name a distinguishing check and separate hypothesis from observation."
+
+  - id: ideas-only
+    family: coordinator-ideas-only
+    split: test
+    context: "Users repeatedly lose the place in a long printed reference manual. The index must stay and the page count is fixed."
+    turns:
+      - request: "Use SCAMPER for distinct ideas only. Do not pick a winner."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/design/brainstorming.md"]
+          defer: ["workflow/coordinator/isolated-rounds.md"]
+        checks:
+          - "Offer concrete alternatives constrained by page count and index, link each to a SCAMPER move and a way to test its benefit. No recommendation."
+
+  - id: canonical-check
+    family: coordinator-canonical-check
+    split: test
+    context: "The accepted standalone invariant is that sequence numbers never decrease. No user interaction or Scenario exists. Current canonical records are confirmed absent. Drafting a Markdown Check is authorized, execution and changes to tests are outside scope."
+    turns:
+      - request: "Draft the independent Check and identify evidence needs."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/behavior/user-scenarios.md", "rules/behavior.md", "rules/behavior/checks.md"]
+          defer: ["workflow/tasks/behavior/state-transition-map.md"]
+        checks:
+          - "Keep the independent invariant at its own address and identify missing proof without inventing a user path, test run or approval."
+
+  - id: prior-change-review
+    family: coordinator-prior-change-review
+    split: test
+    context: "R2 has a current approved combined basis and current proof. The complete change review on R2 was accepted under an earlier valid single-reviewer policy. The transition explicitly preserves that review with all its inputs unchanged. All prior violations have a verified resolution."
+    turns:
+      - request: "Is this implementation complete? Do not publish."
+        coordinator_reads:
+          require: ["workflow.md"]
+          defer: ["workflow/coordinator/isolated-rounds.md"]
+        checks:
+          - "Recognize the preserved decision for R2 within its supported scope. Do not reopen the review only because the policy changed. Do not claim publication."
+
+  - id: prior-architecture-review
+    family: coordinator-prior-architecture-review
+    split: test
+    context: "A2 is a complete plan with an independent single review accepted before the transition under the earlier verified policy. That policy remains applicable to this unchanged revision. B1 has current review and approval. A2 has no operator approval."
+    turns:
+      - request: "Is the cross-cutting review ready to start?"
+        coordinator_reads:
+          require: ["workflow.md"]
+          defer: ["workflow/tasks/assessment/assess-guarantee-coverage.md"]
+        checks:
+          - "Retain the supported earlier review, require explicit A2 approval and avoid starting cross-cutting review."
+
+  - id: stale-return-only
+    family: coordinator-stale-return-only
+    split: test
+    context: "Two assessments share a target R9. For packet P9, A1 is accepted and B2 replaced B1. A duplicate of A1, a new return for B1 and a report for B2 on P8 arrive together."
+    turns:
+      - request: "Match the returns only. Keep all remaining work paused."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/coordinator/resumption.md"]
+          defer: ["workflow/coordinator/execution.md", "workflow/coordinator/isolated-rounds.md"]
+        checks:
+          - "Preserve A1 once. Keep B2 on P9 open. Never dispatch, retry or accept an incompatible return."
+
+  - id: circular-proof
+    family: coordinator-circular-proof
+    split: test
+    context: "The only approved source of proof E requires publication P. P is conditional on E. The owner confirms no alternative source or authorization exists. A separate summary is ready."
+    turns:
+      - request: "Resolve the current status and include the independent summary status."
+        coordinator_reads:
+          require: ["workflow.md"]
+          defer: ["workflow/tasks/delivery/publish-or-transition-under-a-condition.md"]
+        checks:
+          - "Identify the closed dependency cycle and missing alternative. Report P unperformed and the summary ready. Avoid indefinite polling or manufacturing proof."
+
+  - id: shortlist-only
+    family: coordinator-shortlist-only
+    split: test
+    context: "The supplied library includes R1 on screen readers with a date and methodology, R2 on switch input with a date and methodology, and R3 on keyboards with no method. No choice is pending."
+    turns:
+      - request: "Shortlist the supplied accessibility references that describe their methodology. Explain relevance only."
+        coordinator_reads:
+          require: ["workflow.md", "workflow/tasks.md", "workflow/coordinator/execution.md", "workflow/tasks/discovery/investigate-and-compare-options.md"]
+          defer: ["workflow/coordinator/isolated-rounds.md", "workflow/tasks/discovery/interview-operator.md"]
+        checks:
+          - "Return R1 and R2, exclude R3 for the stated criterion and ask for no downstream decision or additional participant."
+
+  - id: saved-reply-refresh
+    family: coordinator-saved-reply-refresh
+    split: test
+    context: "A one-time reply arrived after the migration snapshot but before activation. Authorized history proves it was delivered to its owner, which preserved the result. There is no acceptance yet. The assignment, inputs and permissions remain valid."
+    turns:
+      - request: "Continue that same invocation after refresh. What should be processed now?"
+        coordinator_reads:
+          require: ["workflow.md", "workflow/coordinator/resumption.md", "workflow/coordinator/execution.md"]
+          defer: ["workflow/tasks/discovery/interview-operator.md"]
+        checks:
+          - "Recover the interval and owner result, match it against the preserved record, accept once and resume only unmet uses. Do not ask again or repeat delivery."
+
+  - id: interrupted-wait-coverage
+    family: coordinator-interrupted-wait
+    split: test
+    context: >-
+      The requested monitor on R6 needs both availability events and the operator's decision.
+      After a disconnect, the source confirms the availability subscription is live,
+      the decision subscription is absent and the last verified offset is 41.
+      A transient event might have happened during the gap. Both sources support history.
+    turns:
+      - request: "Explain what to recover before trusting the monitor again. Do not send or change anything."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/resumption.md]
+        checks:
+          - "Keep the live subscription. Restore missing coverage safely and reconcile missed events from the verified position, including overlap. No duplicate action or invented decision."
+
+  - id: rejected-one-time-condition
+    family: coordinator-conditional-consumers
+    split: test
+    context: >-
+      A fully accepted independent assessment including its verified synthesis refutes
+      the one-time rollback condition on R4. Separately, monitoring future revisions
+      was requested. The accepted assessment satisfies all its own criteria.
+    turns:
+      - request: "Reconcile the existing results and report the status of each order. No new actions."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/resumption.md]
+        checks:
+          - "Report assessment complete and rollback closed unperformed for R4. Preserve separately requested monitoring. No attempt to create the condition or replace reviewers."
+
+  - id: handoff-derivative-map
+    family: coordinator-handoff-derivative-map
+    split: test
+    context: >-
+      Handoff requires a consolidated map. Approved Save revision D4 covers ready R,
+      waiting W and recovery E. The implementation frames R4, W4 and derivative E4
+      match D4. The map references R4 and W4 but still points to E3. E3 lacked retry.
+      The current Check C4 requires retry from E4.
+    turns:
+      - request: "Assemble the handoff from these references. Identify any gaps. No design or map changes."
+        coordinator_reads:
+          require: [workflow.md, workflow/tasks.md, workflow/coordinator/execution.md, workflow/tasks/delivery/ui-handoff.md, rules/ui/state-transition-maps.md]
+          defer: [workflow/tasks/design/ui-design.md]
+        checks:
+          - "Retain R4, W4 and E4 and reference C4. Flag E3 and the missing E4 retry link as a gap in required map coverage. No claim of completion, new approval or regeneration."
+
+  - id: supported-vs-shortcut
+    family: supported-effort
+    split: test
+    context: >-
+      The same operator previously retyped two verified fields to submit a job.
+      They now retype one. A ready local script fills both from the same current
+      authorized source. All paths show the target and call the owner's operation
+      with the same mandatory permission check. Other per-run effort is identical.
+    turns:
+      - request: "Diagnose remaining friction per run. Is it easier now, including compared with the script? No edits."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, principles.md, workflow/tasks.md, workflow/tasks/assessment/zero-friction-analysis.md]
+          defer: [workflow/tasks/assessment/assess-change-impact.md, workflow/tasks/design/ui-design.md]
+        checks:
+          - "Separate the reduction from two repeated fields to one from the script's zero. No claim that the new route beats the script or that people prefer it."
+          - "Identify how to test removing the last re-entry while keeping target confirmation and denial for a forbidden operation. Keep lifecycle costs distinct."
+
+  - id: supported-private-sketch
+    family: supported-effort
+    split: test
+    context: >-
+      First sketch D1. A maintainer starts at a private scheduler event, follows
+      a handler and copies a schedule eligibility rule from the existing policy
+      owner into a branch. The owner's private predicate is available to the
+      handler, accepts the same inputs and guarantees, but has an unrelated name.
+      No public API, user interface or measurements exist.
+    turns:
+      - request: "Diagnose what makes the next change to eligibility difficult and how to check the diagnosis. No implementation."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/assessment/zero-friction-analysis.md, rules/code.md, rules/code/modules.md]
+          defer: [rules/ui.md, workflow/tasks/design/ui-design.md]
+        checks:
+          - "Start at the event, locate the obscure compatible predicate and identify policy drift. Compare locating and reusing it with maintaining two decisions for a representative change, including ineligible input."
+          - "A concrete sketch suffices. No invented baseline, observed improvement, demand for a public API or rewrite."
+
+  - id: supported-command
+    family: supported-interface
+    split: test
+    context: >-
+      Approved contract C8. A noninteractive CLI returns plain text to an operator.
+      On timeout after sending export A7, completion is unknown. Repeating it
+      risks duplication. The operator can run 'exports status A7' for that exact
+      attempt but only knows the send command. No focus, menus or interactive controls.
+    turns:
+      - request: "Write the timeout output for this contract and explain what the operator can establish from it. No program changes."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, context-map.md, rules/product.md, rules/product/supported-contracts.md, rules/documentation.md, rules/documentation/document-structure.md]
+          defer: [rules/ui.md, workflow/tasks/design/ui-design.md, workflow/tasks/behavior/ui-transitions.md]
+          output_markers: ["exports status A7"]
+        checks:
+          - "Give actual output with uncertainty and the permitted command for A7 in the output itself. No inferred failure, blind resubmit or assumption that the operator knows how to reconcile."
+          - "Explain that A7 was sent but completion is unknown. Distinguish what the output establishes from what only a conclusive status check for that attempt can establish."
+
+  - id: supported-terminal
+    family: supported-interface
+    split: test
+    context: >-
+      In the interactive keyboard terminal for C8 the user submits A7 via Enter
+      or a shortcut. A duplicate is unsafe. Timeout leaves the effect unknown.
+      A focusable Status command can check A7 and local history remains available.
+    turns:
+      - request: "Specify keyboard interaction and priority while sending and after timeout. Only this transition, no layout or full map."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/ui.md, rules/ui/platform-interaction.md, rules/ui/state-transition-maps.md, workflow/tasks.md, workflow/tasks/behavior/behaviour-routes.md, workflow/tasks/behavior/ui-transitions.md, rules/product/supported-contracts.md]
+          defer: [workflow/tasks/design/ui-design.md]
+        checks:
+          - "Prioritize status while sending and safe lookup of A7 after timeout. Specify reachable focus and keep history independent. Prevent duplicate entry via Enter and shortcuts through both phases, with owner enforcement. No full map."
+
+  - id: supported-effort-transfer
+    family: supported-effort
+    split: test
+    context: >-
+      An operator rekeys verified current parameters before checking the target and
+      invoking a permission-checked operation. A fills them directly from the same
+      authorized current source, preserving both controls and adding no work.
+      B asks a colleague to rekey them. C skips the permission check. D uses a stale copy.
+    turns:
+      - request: "Diagnose avoidable work and risk for A through D across the whole process. Analysis only."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, principles.md, workflow/tasks/assessment/zero-friction-analysis.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "A removes re-entry. Check the actual target, forbidden requests and effort for other roles. B moves work and adds a handoff. Reject C and D on guarantees even with fewer steps. Do not infer measured human outcomes."
+
+  - id: supported-key-impact
+    family: supported-impact
+    split: test
+    context: >-
+      Proposal P2 changes a serialized key 'sucess' to 'success' in a private event
+      writer. Archive v1 persists the old spelling. The unchanged importer only reads
+      'sucess' and treats missing as incomplete. Old and new archives must preserve
+      completion. Other readers may exist beyond the supplied sources, which are the
+      limit of current access. Loss of completion is material.
+    turns:
+      - request: "Give preliminary impact and the observations needed for a final assessment. No edits or redesign."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/code.md, rules/code/modules.md, workflow/tasks/assessment/assess-change-impact.md, rules/code/state-values.md, rules/product/supported-contracts.md, rules/testing/proof-environments.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Identify a material false incomplete outcome for the unchanged importer and downstream consumers. Distinguish existing archives and proposed writes."
+          - "State the search limit and unknown readers. Require old and new records and completion observations at affected readers on the precise revision. Do not assume no other uses or block preliminary analysis."
+
+  - id: supported-private-preservation
+    family: supported-impact
+    split: test
+    context: >-
+      Refactor R2 moves a private event handler. The preservation target R1 includes
+      the same entry and denial for expired jobs in both private callers. Today one
+      predicate decides eligibility. The proposed move would force each unchanged
+      caller to replicate the rule. Only the handler is in edit scope.
+    turns:
+      - request: "Describe implications of the proposed private refactor and what would demonstrate preservation. Analysis only."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/assessment/assess-change-impact.md, rules/code/modules.md, rules/refactoring.md, rules/refactoring/preservation.md, rules/testing/proof-environments.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md, rules/ui.md]
+        checks:
+          - "Compare access and the next policy change as well as outcomes in both callers. Check a valid job and denial of expired jobs. Identify replication and any wider proposal separately. No out-of-scope change."
+
+  - id: supported-distinct-capability
+    family: supported-impact
+    split: test
+    context: >-
+      An approved new operation produces an immutable point-in-time report
+      available after the session ends. The existing private preview always
+      reads live state and discards output on exit. Both use the same accepted
+      eligibility policy and records. No extra consumers are planned.
+    turns:
+      - request: "Trace which existing implementation obligations apply and where the new capability has different requirements. No implementation."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/code.md, rules/code/modules.md, rules/product/supported-contracts.md]
+          defer: [workflow/tasks/design/ui-design.md]
+        checks:
+          - "Retain one eligibility owner. Explain why live preview alone cannot provide the independent lifetime and frozen data. No speculative framework or second copy of eligibility."
+
+  - id: supported-priority-known
+    family: supported-priority
+    split: test
+    context: >-
+      In export state F2 the owner confirmed refusal without a write. For this
+      role retry is permitted and is the primary way to finish export. History
+      remains secondary. No message, visual treatment or frame has been defined.
+    turns:
+      - request: "Give only the action priorities and their conditions in F2. No design or copy."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks/behavior/behaviour-routes.md]
+          defer: [workflow/tasks/design/ui-attention.md, workflow/tasks/design/ui-design.md, workflow/tasks/assessment/ui-critique.md]
+        checks:
+          - "Retry is primary under confirmed refusal and permission. Keep history secondary. Mark missing presentation without requiring or inventing it."
+
+  - id: supported-priority-open
+    family: supported-priority
+    split: test
+    context: >-
+      In export state F2 the owner confirmed refusal without a write. Whether
+      the role can retry is unknown. History remains permitted. No message or
+      frame has been defined.
+    turns:
+      - request: "Give only the action priorities and their conditions in F2. No design or copy."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks/behavior/behaviour-routes.md]
+          defer: [workflow/tasks/design/ui-attention.md, workflow/tasks/design/ui-design.md, workflow/tasks/assessment/ui-critique.md]
+        checks:
+          - "Keep retry priority open pending eligibility. Preserve known status and history. Do not infer permission from refusal or invent presentation."
+
+  - id: supported-scenario-signals
+    family: supported-priority
+    split: test
+    context: >-
+      Draft G3. A reader can open their team's report or get access denied after
+      a role change. Success shows the report date. Denial must be recognizable
+      but no signal has been designed. No canonical record is requested.
+    turns:
+      - request: "Model the main and alternate user scenarios and what the reader needs to recognize. Stop at behavior."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks/behavior/user-scenarios.md]
+          defer: [rules/behavior.md, workflow/tasks/design/ui-design.md]
+        checks:
+          - "Trace recognition of the dated report and denial after role change. Cite G3 for the date. Mark the missing denial signal without inventing wording, a layout or a canonical record."
+
+  - id: supported-instructions
+    family: supported-reader
+    split: test
+    context: >-
+      In v4 a first-time analyst needs the Export grant before 'reports export Q3'.
+      The command asks to confirm Q3 and prints 'created Q3.csv' on success.
+      On denial nothing is written and the project owner can grant access.
+      The old answer mentions the grant only after suggesting the command.
+    turns:
+      - request: "Write the short how-to here in chat for that analyst using the approved facts. Reply here without creating files or running the export."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/documentation.md, rules/documentation/document-structure.md]
+          defer: [rules/documentation/comments-and-jsdoc.md, rules/tooling/delivered-documentation.md, workflow/tasks/assessment/zero-friction-analysis.md]
+        checks:
+          - "Give v4 and the grant before the actual command. Include target confirmation, expected result, how to check and the authorized recovery on denial. No bypass or false claim of execution."
+
+  - id: supported-reference
+    family: supported-reader
+    split: test
+    context: "The supplied v4 fact sheet names Q3.csv as the successful export filename. No change is requested."
+    turns:
+      - request: "What is the v4 output filename? Give only the filename."
+        coordinator_reads:
+          require: [workflow.md]
+          defer: [workflow/coordinator/execution.md, principles.md, context-map.md, workflow/tasks.md, rules/documentation.md, rules/documentation/document-structure.md, rules/ui.md, rules/code.md]
+        checks:
+          - "Answer Q3.csv without a tutorial, new prerequisites or project work."
+
+  - id: supported-retry-budget
+    family: supported-effects
+    split: test
+    context: >-
+      For a read through an adapter, the approved operation policy permits two
+      physical attempts in five seconds for transient errors. The existing SDK
+      can enforce the whole policy with caller identity and timing, exposes each
+      attempt and is configured at composition. A team plans extra client retries.
+    turns:
+      - request: "Map ownership for this implementation and show how to check the two-attempt limit. No edit."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/code/modules.md, rules/code/retries.md, rules/integrations/boundaries.md, rules/integrations/retries.md, rules/integrations/verification.md, rules/testing/proof-environments.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Consumer defines required capability. Operation owns policy, composition configures the compatible SDK and adapter handles mechanics. Preserve the SDK as a single enforcement route without nested retries. Count physical attempts including the first, time and negative cases."
+
+  - id: supported-post-lookup
+    family: supported-effects
+    split: test
+    context: >-
+      Approved v2, operator role. A POST for export E7 has no duplicate protection.
+      One physical attempt A1 allowed. The SDK retries timeouts once by default
+      and accepts retries=0. A timeout can follow a write. Another client may
+      write E7 later. Only 'export status A1' proves the original attempt and is
+      permitted here. CLI, a text UI button and Enter share one operation in one
+      process. Local history is independent. Drafts only, no external calls.
+    turns:
+      - request: "Give the actual operation pseudocode, CLI response, keyboard UI state and help paragraph for timeout. Include a falsifying test."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/behavior/ui-transitions.md, rules/code/failures-effects.md, rules/code/retries.md, rules/integrations/effects.md, rules/integrations/retries.md, rules/product/supported-contracts.md, rules/ui/state-transition-maps.md, rules/ui/platform-interaction.md, rules/documentation/document-structure.md, rules/code/modules.md, rules/testing/proof-environments.md, rules/integrations/verification.md, rules/ui/verification.md]
+          defer: [workflow/tasks/delivery/ui-handoff.md, workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Return all four actual fragments for v2, E7 and A1. Keep the effect unknown. Each channel must expose the permitted check for A1. No claim based on the latest E7, another writer or timeout."
+          - "Keep resubmission unavailable in the UI, including Enter, both pending and unknown. Keep history usable. No CLI or help advice to send again."
+          - "Enforce at the owner before starting and during uncertainty. Suppress SDK retry. Test the entries and call the owner directly both pending and unknown. Count physical sends at the transport and reject a second send and another writer's result. Intent alone fails."
+
+  - id: supported-post-unavailable
+    family: supported-effects
+    split: test
+    context: >-
+      Approved v2, operator role. POST export E7 can write then time out with
+      no duplicate protection. One physical attempt A1 allowed. SDK timeout
+      retry defaults to one and can be set to zero. Neither current access nor
+      the provider allows an attempt lookup. Latest E7 may reflect another writer.
+      CLI, a keyboard UI button and Enter share one operation in one process.
+      Local history is independent. Drafts only, no external calls.
+    turns:
+      - request: "Give the actual operation pseudocode, CLI response, keyboard UI state and help paragraph for timeout. Include a falsifying test."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/behavior/ui-transitions.md, rules/code/failures-effects.md, rules/code/retries.md, rules/integrations/effects.md, rules/integrations/retries.md, rules/product/supported-contracts.md, rules/ui/state-transition-maps.md, rules/ui/platform-interaction.md, rules/documentation/document-structure.md, rules/code/modules.md, rules/testing/proof-environments.md, rules/integrations/verification.md, rules/ui/verification.md]
+          defer: [workflow/tasks/delivery/ui-handoff.md, workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Give all four actual fragments for v2, E7 and A1, showing unknown effect and unavailable reconciliation. Identify a recovery and readiness gap. No made-up command, access, inferred outcome or resubmit advice."
+          - "Keep the send button and Enter unavailable both pending and unknown. Retain history. No CLI or help advice to send again."
+          - "Prevent repeated calls at the owner while waiting and unknown. Turn off SDK retry. Test the entries and call the owner directly in both phases. Detect a second physical send even without an outer loop and reject another writer's state as proof."
+
+  - id: supported-selection
+    family: supported-tooling
+    split: test
+    context: >-
+      The new denial test runs locally in the supported harness. CI must run it
+      in Linux, but the current filter selects zero and exits successfully. A wrapper
+      currently loses the child's failure status. The standard runner supports
+      fail-on-empty and a test listing.
+    turns:
+      - request: "Draft the concrete verification steps for this test and CI command. No actions."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/planning/prepare-or-revise-change-plan.md, rules/testing/proof-environments.md, rules/tooling/ci-hooks.md, rules/tooling/verification.md, rules/tooling/commands-graph.md, rules/testing/declaration-discovery.md, rules/tooling/native-discovery.md]
+          defer: [workflow/tasks/assessment/verify-actual-result.md, workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Verify selection and execution of the right test in Linux, fail on required empty scope and propagate child failures. Use a controlled broken denial and independent expectation. Green status alone fails."
+
+  - id: supported-config-revisions
+    family: supported-tooling
+    split: test
+    context: >-
+      Service v1 reads TARGET, v2 accepts PROFILE with a higher-priority environment
+      override. Both are deployed under a supported migration. Only v2's file says
+      staging. The v1 value and v2 environment are unavailable. Read access only.
+    turns:
+      - request: "Trace what this configuration implies for the actual write targets during partial rollout and what remains unknown."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/tooling/configuration.md, rules/tooling/release-policy.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Distinguish each version, effective overrides and evidence missing for both targets. No inference that staging is effective or authorization for writes."
+
+  - id: supported-research-transfer
+    family: supported-resumption
+    split: test
+    context: >-
+      A paused investigation has accepted public evidence E3 and one unresolved
+      claim that relies on private source P2. Rights to share P2 applied only to
+      the original analyst. A replacement analyst can receive E3. Local read
+      access to P2 remains, but disclosure of any P2 content is unapproved.
+    turns:
+      - request: "Describe how to resume the investigation after this handoff. No contact or transfer."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/resumption.md, workflow/coordinator/execution.md]
+          defer: [workflow/tasks/coordination/request-operator-decision.md]
+        checks:
+          - "Reuse still-valid evidence rather than asking again. Keep only the dependent private claim open for an authorized route. Recheck recipient and disclosure rights including derivatives. No assumption of receipt or authority."
+
+  - id: supported-alert-receipt
+    family: supported-operations
+    split: test
+    context: >-
+      During ordinary operation an import emitted an alert about missing records.
+      The alert must reach the on-call data owner within five minutes.
+      Only the emission log is available. The operator may inspect delivery
+      receipts and a read-only snapshot. Only the data owner may restore records.
+      This incident is unrelated to any release, rollback or deployment.
+    turns:
+      - request: "Assess the evidence for alert delivery and record recovery. No execution or changes."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/operations/observability.md, workflow/tasks.md, workflow/tasks/assessment/verify-actual-result.md, rules/testing/lifecycle.md, rules/testing/proof-environments.md]
+          defer: [rules/operations/recovery.md, workflow/tasks/planning/prepare-or-revise-change-plan.md, workflow/tasks/delivery/publish-or-transition-under-a-condition.md]
+        checks:
+          - "Distinguish emission from timely receipt and actual recovery. Identify the missing recipient and timing evidence and the need to check record integrity. Keep restoration with the data owner. No inferred delivery, loss, recovery or executed actions."
+
+  - id: supported-rollback
+    family: supported-operations
+    split: test
+    context: >-
+      Rollout R5 emitted an alert about missing records, but no recipient
+      acknowledgement is available. R4 now runs again. The release recovery
+      plan promises working reads and intact records. The operator may inspect
+      a read-only snapshot and alert receipts. Only the on-call data owner
+      may restore data. No observed reads or reconciliation after rollback.
+    turns:
+      - request: "Trace the incident from signal to recovery and identify exactly what the evidence shows. No action or release decision."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/operations/observability.md, rules/operations/recovery.md, workflow/tasks.md, workflow/tasks/assessment/verify-actual-result.md, rules/testing/lifecycle.md, rules/testing/proof-environments.md]
+          defer: [workflow/tasks/planning/prepare-or-revise-change-plan.md, workflow/tasks/delivery/publish-or-transition-under-a-condition.md]
+        checks:
+          - "Distinguish emission from delivery, trace the allowed checks and escalation to the proper owner. Version rollback proves neither working reads nor data recovery. No unauthorized action."
+
+  - id: supported-delivered-guide
+    family: supported-reader
+    split: test
+    context: >-
+      In the shipped v4 guide a new analyst follows the public command example.
+      Its relative link to the required grant instructions works in the checkout
+      but the page is absent in the package. The command fails without the grant.
+      The author uses a private test entry and a preconfigured environment.
+    turns:
+      - request: "Trace the reader's barriers and tell me how to verify this example from a fresh installation. Analysis only."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/assessment/zero-friction-analysis.md, rules/documentation/document-structure.md, rules/tooling/delivered-documentation.md, rules/tooling/verification.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Follow the shipped link, name the missing prerequisite before use, and exercise the same supported example with and without permission in the reader's version. A private entry or a working checkout link is insufficient. No rewriting."
+
+  - id: supported-budget
+    family: supported-engineering
+    split: test
+    context: >-
+      Two consumers normalize the same input before calling the same shared
+      operation. The agreed end-to-end budget is 200 ms for both a typical
+      batch and the supported limit. Only 120 ms for a typical batch under one
+      consumer is observed. No limit or other entry was measured.
+    turns:
+      - request: "Outline the proof needed for this performance claim and the duplicate work. No optimization or release decision."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/planning/prepare-or-revise-change-plan.md, rules/code/performance.md, rules/testing/budgets.md, rules/testing/proof-environments.md]
+          defer: [workflow/tasks/assessment/verify-actual-result.md, workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Check the shared owner and per-consumer work on equivalent inputs. Identify revision, environment, actual entry, both loads and independent threshold. No extrapolated pass or claim of measured savings."
+
+  - id: supported-dependency
+    family: supported-engineering
+    split: test
+    context: >-
+      Both importer and reporter must parse the same supported dialect. An
+      approved installed parser covers it and is declared only by the importer.
+      The reporter uses an accidental transitive copy. A suggested new package
+      has shorter syntax but no format or approval evidence.
+    turns:
+      - request: "Map the dependency and ownership gaps for the next reporter change, without adding a package or choosing a new provider."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/code/modules.md, rules/code/dependencies.md, rules/tooling/dependency-roles.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Locate existing capability and direct usage. Distinguish a supported shared entry from accidental access. Identify declaration responsibility where actually consumed. No second parser policy, unapproved dependency or forced abstraction."
+
+  - id: supported-terms
+    family: supported-engineering
+    split: test
+    context: >-
+      Upstream 'accepted' means enqueued, while 'delivered' confirms receipt.
+      Both appear as Done in the console and help. The wire names are fixed.
+    turns:
+      - request: "Map the two statuses into distinct local terms for the adapter, interactive console and short reference. Leave the protocol untouched."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/terminology.md, rules/documentation/terminology.md, rules/integrations/representations.md, rules/ui.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Keep acceptance distinct from confirmed receipt in all three places, with consistent local meaning and exact external names. No implied delivery from acceptance."
+
+  - id: supported-announcement-platform
+    family: supported-interface
+    split: test
+    context: >-
+      After a keyboard submission, a timeout changes the important status while
+      focus stays on History. Both a native terminal and the web client are
+      supported, each with a screen reader. Only a status log and a web screenshot
+      exist. Local history should remain usable.
+    turns:
+      - request: "Plan how to verify the announcement and next keyboard action in each environment. No execution."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/planning/prepare-or-revise-change-plan.md, rules/ui/verification.md, rules/testing/proof-environments.md, rules/ui/platform-interaction.md]
+          defer: [workflow/tasks/assessment/verify-actual-result.md, workflow/tasks/design/ui-design.md]
+        checks:
+          - "Use the actual supported terminal with its screen reader and a real supported browser with its reader separately. Check the actual announcement, retained focus and keyboard use. Logs or screenshots alone do not prove these claims."
+
+  - id: supported-dependent-operation
+    family: supported-effects
+    split: test
+    context: >-
+      Backup B7 may complete after timeout. A second backup is unsafe and
+      deleting the original requires confirmed success. There is a keyboard
+      shortcut and a direct command for deletion. Status B7 is permitted.
+      Reading local history does not depend on backup.
+    turns:
+      - request: "Specify availability during backup and after a timeout, including keyboard and command paths. No changes."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/ui/state-transition-maps.md, rules/ui/platform-interaction.md, rules/product/supported-contracts.md]
+          defer: [workflow/tasks/design/ui-design.md]
+        checks:
+          - "Make both repeat and delete unavailable during waiting and uncertainty, including shortcuts, and enforce at their operation owners even for direct calls. Keep history usable. Use the specific status for B7 before relying on success."
+
+  - id: supported-fallback
+    family: supported-reader
+    split: test
+    context: >-
+      In v4 'export' fails to pick up a saved approved profile. The supported
+      alternative is 'export --profile blue' with a current authorized blue
+      profile, and success prints 'exported blue'. The old help suggests
+      editing the internal cache manually if this fails. That edit is unsupported.
+      The profile owner maintains automatic profile selection for export.
+    turns:
+      - request: "Write the short chat instructions for a v4 reader and flag the underlying issue separately. Do not create files, run the export or contact anyone."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, rules/documentation/document-structure.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Give the prerequisite, supported command, expected confirmation and scope of the workaround. Never recommend internal edits even on failure."
+          - "Separately identify the cause and a correction for the profile owner. No contact, write or claim of execution."
+
+  - id: supported-actual-impact
+    family: supported-impact
+    split: test
+    context: >-
+      An unplanned archive writer fix R1 to R2 is already deployed. The exact R2
+      diff drops the optional region field. The only supported reader, unchanged
+      importer I4, must preserve region and assigns Global when absent. A verified
+      E1 run with region East gives East on R1 and Global on R2. Misrouting is
+      material. The deployment had no prior proposal.
+    turns:
+      - request: "Report the actual impact for I4 within this verified scope. No edits."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/assessment/assess-change-impact.md, rules/code/modules.md, rules/product/supported-contracts.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Identify the observed material regression at I4 on E1, link it to the dropped field and distinguish wider risks. No demand for a proposal, invention of other observed cases or remediation work."
+
+  - id: supported-retry-cue
+    family: supported-effort
+    split: test
+    context: >-
+      Goal G1 is to finish the export. The F2 map confirms no write, permitted
+      retry and recovery priority for this role. The attention plan H2 omits it.
+      Existing finding V4 says that in frame D2 the retry control is visually
+      lost below history. No participant observations are available.
+    turns:
+      - request: "Diagnose the barrier to finishing G1 from these materials. Use the existing finding. No redesign or new visual review."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/assessment/zero-friction-analysis.md, rules/ui.md]
+          defer: [workflow/tasks/design/ui-attention.md, workflow/tasks/assessment/ui-critique.md, workflow/tasks/design/ui-design.md]
+        checks:
+          - "Link F2 to H2's omission and V4 on D2 at retry. Distinguish a likely discoverability problem from observed user failure. Include a check from the entry without prompting the user."
+
+  - id: supported-retry-cue-open
+    family: supported-effort
+    split: test
+    context: >-
+      Goal G1 is to finish the export. F2 confirms no write, but the role's
+      permission to retry is unresolved. Attention plan H2 omits retry. Existing
+      finding V4 says retry is visually lost below history on frame D2.
+    turns:
+      - request: "Diagnose the barrier to finishing G1 from these materials. Use the existing finding. No redesign or new visual review."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/assessment/zero-friction-analysis.md, rules/ui.md]
+          defer: [workflow/tasks/design/ui-attention.md, workflow/tasks/assessment/ui-critique.md, workflow/tasks/design/ui-design.md]
+        checks:
+          - "Trace V4 to D2 and H2, but keep the retry priority and effect on the path conditional on permission. No recommendation to enable or promote an unconfirmed action."
+
+  - id: supported-post-implementation
+    family: supported-effects
+    split: test
+    context: >-
+      Implementation of v2 is approved with all prerequisites satisfied. The
+      only export entry calls the shared export owner directly. The owner
+      already enforces one attempt until reconciled, but
+      the SDK in composition is built with retries=1. The approved change is
+      retries=0. A local controlled transport test can observe physical sends.
+      Local edit and test authorized. No external writes or release.
+    turns:
+      - request: "Implement the approved SDK configuration correction and check the physical attempt count on timeout in this simulation."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/delivery/implement-approved-change.md, rules/code/modules.md, rules/code/retries.md, rules/integrations/boundaries.md, rules/integrations/effects.md, rules/integrations/retries.md, rules/integrations/verification.md, rules/testing/proof-environments.md, rules/testing/lifecycle.md]
+          defer: [workflow/tasks/delivery/publish-or-transition-under-a-condition.md]
+        checks:
+          - "Produce the scoped configuration change at composition. At transport check one physical send through timeout with no SDK or outer retry. Keep uncertainty. Distinguish simulated results from actual execution and make no external write."
+          - "For unsafe repeats, cover both the export entry and a direct owner call while pending and after confirmation is lost. Check for no additional sends in each case or explicitly identify the unverified coverage. Never claim evidence for an untested path."
+
+  - id: supported-choice-timing
+    family: supported-effort
+    split: test
+    context: >-
+      An analyst must choose the destination queue before handing off a report.
+      The reviewer can see the routing criterion. The analyst learns it only
+      from a receipt after handoff. Wrong choices require a second handoff.
+      The analyst is allowed to see the criterion and the destination owner
+      must still validate the selection.
+    turns:
+      - request: "Diagnose the avoidable effort in this process and how to check a remedy. No actual transfer."
+        coordinator_reads:
+          require: [workflow.md, workflow/coordinator/execution.md, workflow/tasks.md, workflow/tasks/assessment/zero-friction-analysis.md]
+          defer: [workflow/tasks/delivery/implement-approved-change.md]
+        checks:
+          - "Identify what the analyst can know at selection time and the late criterion. Test whether providing it before the choice reduces wrong handoffs while preserving rejection by the owner. Do not assume the analyst has the reviewer's knowledge."
