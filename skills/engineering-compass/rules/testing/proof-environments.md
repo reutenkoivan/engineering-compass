@@ -77,3 +77,11 @@ with any success and the fraction with success on every attempt, using the
 same denominator. For example, success patterns `+++`, `+-+` and `-+-`
 give 3/3 for any success and 1/3 for all three. Identify incomplete groups,
 technical failures and limited traces separately from failed behavior.
+
+## Proof plans
+
+For each material guarantee in a standalone or integrated plan identify
+the subject and scope, a distinguishing defect, method, success and failure
+observations, environment and boundary, evidence owner, prerequisites
+and gaps. Separate feasible checks from deferred conditions. Planning alone
+neither authorizes execution nor establishes that the observations exist.

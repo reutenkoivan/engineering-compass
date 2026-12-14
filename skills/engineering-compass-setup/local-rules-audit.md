@@ -26,9 +26,11 @@ context. Finding a conflict does not close the traversal. Leave the audit
 incomplete while any required source is inaccessible or incompletely read.
 
 Read the installed [Workflow](../engineering-compass/workflow.md), including
-its operator interface, request classifier and all indexed tasks. Follow Workflow’s links to its components, event rules, nested Design systems
-workflow and all expert profiles. Use these instructions to
+the task index, all indexed contracts, operator components and each
+coordinator procedure. Use these instructions to
 identify how the installed rules are applied and which findings need a comparison.
+Follow the execution guide to its conditional procedures so the audit
+compares the requirements they introduce for applicable outcomes.
 Audit project obligations against the governing rules and their scope.
 
 Compare requirements, scope, levels, conditions, exceptions, and outcomes.
@@ -44,3 +46,31 @@ check the decision must satisfy. Track inaccessible or ambiguous rule
 sources and obtain enough evidence to compare them before completing the
 audit. For a legacy binding, distinguish project policy from the rules
 supplied by its historical Compass source.
+
+## Compatibility only
+
+Check the [previous design systems procedure](../engineering-compass/workflow/design-systems.md)
+only against the package of an open legacy invocation. Check the following
+temporary addresses for local bindings. Restore old text from the matching
+revision. These references are outside current routing.
+
+- [agents/architecture-code.md](../engineering-compass/workflow/agents/architecture-code.md)
+- [agents/product-behavior.md](../engineering-compass/workflow/agents/product-behavior.md)
+- [agents/testing-evidence.md](../engineering-compass/workflow/agents/testing-evidence.md)
+- [classifiers/request.md](../engineering-compass/workflow/classifiers/request.md)
+- [events/re-entry.md](../engineering-compass/workflow/events/re-entry.md)
+- [execution.md](../engineering-compass/workflow/execution.md)
+- [isolated-rounds.md](../engineering-compass/workflow/isolated-rounds.md)
+- [tasks/assess-guarantee-coverage.md](../engineering-compass/workflow/tasks/assess-guarantee-coverage.md)
+- [tasks/conduct-independent-review.md](../engineering-compass/workflow/tasks/conduct-independent-review.md)
+- [tasks/establish-business-basis.md](../engineering-compass/workflow/tasks/establish-business-basis.md)
+- [tasks/establish-working-basis.md](../engineering-compass/workflow/tasks/establish-working-basis.md)
+- [tasks/implement-approved-change.md](../engineering-compass/workflow/tasks/implement-approved-change.md)
+- [tasks/investigate-and-compare-options.md](../engineering-compass/workflow/tasks/investigate-and-compare-options.md)
+- [tasks/prepare-architecture-plan.md](../engineering-compass/workflow/tasks/prepare-architecture-plan.md)
+- [tasks/prepare-or-revise-change-plan.md](../engineering-compass/workflow/tasks/prepare-or-revise-change-plan.md)
+- [tasks/prepare-review-packet.md](../engineering-compass/workflow/tasks/prepare-review-packet.md)
+- [tasks/publish-or-transition-under-a-condition.md](../engineering-compass/workflow/tasks/publish-or-transition-under-a-condition.md)
+- [tasks/request-operator-decision.md](../engineering-compass/workflow/tasks/request-operator-decision.md)
+- [tasks/review-change.md](../engineering-compass/workflow/tasks/review-change.md)
+- [tasks/verify-actual-result.md](../engineering-compass/workflow/tasks/verify-actual-result.md)

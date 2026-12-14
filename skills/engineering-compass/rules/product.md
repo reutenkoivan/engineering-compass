@@ -12,5 +12,6 @@ including Architecture review, and for work on a Product plan or assessment
 of a candidate against agreed intent.
 
 Read [Supported contracts](product/supported-contracts.md) when identifying,
-defining, changing or evaluating a supported boundary. It owns access,
+defining, changing or evaluating a supported boundary, including how a
+role discovers and uses a capability through a command. It owns access,
 consumers, guarantees, transition and proof.

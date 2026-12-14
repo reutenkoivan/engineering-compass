@@ -15,7 +15,7 @@ apply local requirements.
 
 | Owner | Load for | Alone insufficient |
 | --- | --- | --- |
-| [Modules](code/modules.md) | Responsibility/interface/decomposition, changes to file exports or exported entities, implementation form, file ownership, dependency direction, or composition. | Pure wording, including comment-only edits with no proposed extraction and known unchanged responsibility, interface and exported entity. |
+| [Modules](code/modules.md) | Choosing, changing or evaluating implementation or how consumers reach it, including private code. Also covers module relationships or impact, responsibility/interface/decomposition, changes to file exports or exported entities, implementation form, file ownership, dependency direction, or composition. | Pure wording, including comment-only edits with no proposed extraction and known unchanged responsibility, interface and exported entity. |
 | [Frontend structure](code/frontend-structure.md) | File structure or layout in frontend implementation, or placement, discovery and delegation of a framework entry. | A UI consumer of headless code or a presentation change with known unchanged file structure and entry contract. |
 | [State and values](code/state-values.md) | State/resource ownership, inputs/outputs, validation, normalization, value/type/guard guarantees or schema exposure. | Reading an unchanged value as a factual input. |
 | [Failures and effects](code/failures-effects.md) | Outcome and absence channels, suspension, cancellation, effect confirmation, commit, atomic publication, or a simultaneous external primary and cleanup failure. | An unchanged invocation or a retry/diagnostic-only edit with established unchanged failure and effect semantics. |

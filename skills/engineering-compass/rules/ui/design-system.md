@@ -27,6 +27,16 @@ consistent existing surfaces, active tokens and the component actually used
 in the affected scope. Name the sources and scope. Report conflicting evidence
 to the owner as an unresolved shared decision.
 
+An inaccessible profile is unknown. For a confirmed first interface
+without reusable surfaces use a neutral, scoped platform baseline.
+Evaluate reach at the final revision, including indirect consumers.
+Changes to shared roles, reusable patterns, tokens, supported interactions
+or guarantees across surfaces are material. Name the affected scope and
+evidence for proposing a new system or variant. A local refinement can
+end locally. Shared exploration needs explicit agreement on scope and
+adoption needs explicit approval of the verified revision. Recording a
+shared decision requires its own write authority, even after adoption.
+
 ## Pattern classification
 
 Read the [pattern catalog](pattern-catalog.yaml) when planning a new or materially
@@ -39,13 +49,67 @@ their IDs and relationship to UI responsibilities. The catalog owns matching
 and identity rules. When deriving structure and contracts, classify the
 affected UI composition and module boundaries.
 
+## Visual comparison and iteration
+
+For edits use the last shown revision of the affected variant unless the
+operator chooses another baseline. A new draft alone leaves that baseline
+intact. For comparison show the requested pair, including the edited
+revision when requested. After A versus B2, a request to revise B and
+compare again edits B2 and compares A with B3. A participant's preference
+cannot change the operator's chosen basis.
+Record feedback against variant, frame and transition IDs. Recheck
+classification on each round, including changed goals or constraints.
+Keep stable IDs while meaning holds. Reconcile frames, models, maps and
+rules together and reopen materially affected decisions.
+
+For a comparison including a requested post-edit pair hold scenario, state,
+data, available width and viewing conditions constant except for the
+property under test. For external references compare only properties with
+a common basis and disclose other differences. Prefer numbered static
+frames with a map for interaction review. Use a prototype for a distinct
+interaction question under applicable project constraints.
+
+## Visual approval
+
+Approval covers an identified decision, scope and revision. For each
+applicable agreed state, width and transition, require matching frames or
+observations, the expected behavior and verified outcome. Trace checks to
+the actual frame, transition and revision. Retain earlier evidence only
+where its inputs and claim still hold. Explain any inapplicability. Missing
+or failed required checks and unresolved material findings block a request
+for approval of that scope.
+
+For a local change limit verification to affected guarantees and consumers.
+Formal stages also require the evidence below. Identify the exact frames,
+map where required, verification and remaining limits for the operator.
+Reference selection, feedback, a preferred variant or consent to iterate
+establish only that choice. Require explicit approval for adoption.
+
 ## Research and visual review criteria
+
+Apply formal requirements below to initial establishment or material
+reconsideration of a shared system, starting at the earliest affected
+decision. Scale incremental work to actual impact. A scoped local outcome
+or exploratory sketch requires only its applicable inputs. Record a research
+sketch's question, conditions, observation and limits. Code experiments need
+separate authority. A sketch cannot satisfy a formal stage.
+
+For formal research record the inventory, gaps, business criteria and
+relevant candidates. The operator chooses or adds sources, distinguishes
+requirements from preferences and explicitly closes collection. Preserve
+links, screenshots where available and agreed reference roles.
 
 For approved research sources, establish User Persona, Journey Map and User
 Flow with alternatives, frequency, data sources and failures or absence.
 Identify the proposed usability advantage and its possible observation.
 Classify references as visual, behavioral or combined and record the role,
 scope and observation of each applicable property.
+
+Formal Lo-fi needs completed applicable research, explicit closure of
+reference collection and a reviewed and approved architecture including module
+relationships, flows and pattern classification. Verify agreed coverage,
+guard availability and frame consistency automatically. Require a realistic
+operator walkthrough and resolution of material issues before approval.
 
 A Lo-fi comparison has two meaningfully different variants and one balanced
 variant on the same typical and large fixtures for the same flows. Apply
@@ -55,6 +119,12 @@ numbered frames and [state transition maps](state-transition-maps.md). Check
 branches, guards, preserved/reset context, feedback, inputs and focus.
 The realistic walkthrough covers a frequent action and, where relevant,
 finding an item in a large set. Observe action, visible response and next step.
+
+Formal Hi-fi needs operator-approved Lo-fi, maps and walkthrough results.
+A new second-surface Scenario needs operator agreement on its revision and
+applicable research and Lo-fi first. Require automated checks and operator
+review of key frames, states and transitions. Both surfaces need approval
+together for the style baseline.
 
 Hi-fi has two representative surfaces with different composition or density.
 Use the established style or a neutral baseline for a new system. Show
@@ -78,6 +148,14 @@ comparable conditions. For a focus treatment, exercise the actual keyboard
 path in addition to comparing the visual indicator.
 
 ## Visual profile criteria
+
+For formal style use the latest approved Hi-fi, inventory and agreed
+references. Confirm material choices with focused questions or same-frame
+samples. Agree changed transitions before using them as a baseline. Show
+both surfaces beside their own baselines. Obtain the operator's unprompted
+account before naming shared traits. Recheck unconfirmed or changed
+properties, references and exceptions, resolve lost guarantees and obtain
+approval on the complete current profile before recording.
 
 A complete profile captures visible character and references, color and
 themes, typography, spacing and density, icons, shapes and surfaces,
@@ -124,3 +202,9 @@ Record owner, scope, applicability, observable guarantee and consumers.
 Screen-specific details stay with the screen owner. The accepted profile,
 frame references, maps, and decision links must remain accessible with the
 project's canonical owners, including during incremental changes.
+
+Reconcile affected consumers, tokens, components, canonical behavior and
+Checks. Identify expected outcomes, evidence obtained and remaining
+browser, accessibility and interaction proof. A routing probe starts at
+the real entry and records reached owners and expected versus observed
+results for each affected consumer. Limit conclusions to the observed layer.

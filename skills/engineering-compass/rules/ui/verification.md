@@ -9,7 +9,8 @@ the observation to the specific UI responsibility:
 - Prepared-view-data guarantees use owner results.
 - Wiring uses rendered interaction and observed outcome or semantic action payload.
 - Disabled, keyboard, and focus guarantees use supported interaction behavior.
-- Browser layout, geometry and platform guarantees require the relevant real browser.
+- Check platform behavior in the actual supported environment. Web layout,
+  geometry and browser behavior require the relevant real browser.
 - Agreed exact appearance uses visual evidence alongside applicable semantic and
   accessibility evidence.
 
@@ -28,9 +29,10 @@ Report confirmed guarantees and missing checks separately.
   narrow width and zoom. Observe the actual focused element and its visibility
   after scrolling.
 - For an important asynchronous status, check its semantics and actual
-  announcement with the supported browser and screen reader. For a status
-  that leaves focus in place, observe focus before and after and exercise the
-  next action. Re-rendering the same outcome should avoid another announcement.
+  announcement with the supported screen reader on the target platform.
+  Use the actual terminal for a terminal UI and the supported real browser
+  for web. Where focus stays in place, observe it before and after and try
+  the next action. Re-rendering the same outcome should avoid another announcement.
 - When a rendered control precedes client readiness, delay initialization and
   try the first action. An available action has its promised effect once.
   An unavailable action communicates its status and leaves no delayed effect

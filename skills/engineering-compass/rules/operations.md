@@ -3,8 +3,9 @@
 Use these rules for proof supporting a risky release's recovery or containment
 plan, operational alert delivery, or aggregate metrics used in operation.
 
-- Read [Recovery](operations/recovery.md) when a release decision relies on
-  restoration or a fallback that bounds the impact.
+- Read [Recovery](operations/recovery.md) for restoration or containment
+  required by a release plan. Include assessing the result after rollback
+  even when no new release decision is requested.
 - Read [Observability](operations/observability.md) for actionable alert delivery
   or the dimensions and cost of aggregate operational metrics.
 

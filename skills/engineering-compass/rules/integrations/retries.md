@@ -1,8 +1,10 @@
 # External retries
 
-Classify retry ownership, retryable failures, request identity, safety,
-budgets, and cancellation. Account
-for caller, adapter, SDK, and every physical attempt. Use a sufficient SDK
+Separate the capability required by the consumer from the retry policy
+owned by the operation. Identify both roles even when they coincide.
+Trace the operation's retryable failures, request identity, safety,
+budgets and cancellation through the caller, adapter, SDK and every
+physical attempt. Use a sufficient SDK
 facility or remove duplicated loops. Do not wait a delay that cannot fit.
 A budget does not physically interrupt noncancellable in-flight work.
 
