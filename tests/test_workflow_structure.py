@@ -89,8 +89,12 @@ POINTERS = {
 COMPATIBILITY = set(POINTERS) | {FLOW / "design-systems.md"}
 UPDATE = SKILLS / "engineering-compass-update"
 # Validation lands before the package. Keep checking the published layout
-# while it is the installed version and switch all four migrations together.
-PRE_COORDINATOR = json.loads((SKILLS.parent / "plugin.json").read_text())["version"] == "0.7.0"
+# through the transition even when a required candidate file disappears.
+VERSION = tuple(map(int, json.loads((SKILLS.parent / "plugin.json").read_text())["version"].split(".")))
+PRE_COORDINATOR = VERSION == (0, 7, 0)
+WORK_ORDERS = VERSION >= (0, 9, 0)
+ORDER_OWNER = FLOW / "coordinator/work-orders.md"
+ORDER_MIGRATION = UPDATE / "migrations/reconcile-work-orders.md"
 WORKFLOW_MIGRATIONS = (
     "reconcile-isolated-workflow-reviews.md",
     "reconcile-dependent-evidence-assessments.md",
@@ -100,6 +104,11 @@ WORKFLOW_MIGRATIONS = (
 ACTIVE_MIGRATIONS = {UPDATE / "migrations/reconcile-v0-7-0-practices.md"}
 if not PRE_COORDINATOR:
     ACTIVE_MIGRATIONS.update(UPDATE / "migrations" / name for name in WORKFLOW_MIGRATIONS)
+
+
+if WORK_ORDERS:
+    PROCEDURES.add(ORDER_OWNER)
+    ACTIVE_MIGRATIONS.add(ORDER_MIGRATION)
 
 
 def local_links(source):
@@ -240,3 +249,56 @@ class WorkflowStructureTest(unittest.TestCase):
         expected.add(COMPASS / "rules/ui/pattern-catalog.yaml")
         expected.add(COMPASS / "workflow/ui/review-visual-reference.html")
         self.assertEqual(expected - seen, set())
+
+    @unittest.skipUnless(WORK_ORDERS, "candidate layout")
+    def test_work_order_transition(self):
+        import tempfile
+        import shutil
+
+        def verify(root):
+            skill = root / COMPASS.name
+            update = root / UPDATE.name
+            owner = root / ORDER_OWNER.relative_to(SKILLS)
+            migration = root / ORDER_MIGRATION.relative_to(SKILLS)
+            self.assertTrue(owner.is_file() and migration.is_file())
+            self.assertIn(owner, local_links(skill / "workflow.md"))
+            self.assertIn(migration, local_links(root / "engineering-compass-setup/setup.md"))
+            self.assertIn(migration, local_links(update / "release-map.md"))
+            header = migration.read_text().split("```json\n", 1)[1].split("\n```", 1)[0]
+            self.assertEqual(json.loads(header)["depends_on"], ["reconcile-workflow-coordinator.md"])
+
+        verify(SKILLS)
+        for path in (ORDER_OWNER, ENTRY, ORDER_MIGRATION):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / "skills"
+                shutil.copytree(SKILLS, root)
+                bad = root / path.relative_to(SKILLS)
+                if path == ENTRY:
+                    bad.write_text(bad.read_text().replace("workflow/coordinator/work-orders.md", "absent.md"))
+                else:
+                    bad.unlink()
+                with self.assertRaises(AssertionError):
+                    verify(root)
+
+    @unittest.skipUnless(WORK_ORDERS, "candidate graph")
+    def test_graph_uses_index_and_reports_corresponding_states(self):
+        from workflow_progress import check_graph
+        index = (FLOW / "tasks.md").read_text()
+        examples = re.findall(r"```text\n(.*?)\n```", (FLOW / "ui/progress-graph.md").read_text(), re.S)
+        planning, review = examples[:2]
+        expected = dict(tasks=[
+            ["●", "Establish working basis", "5 обмежень"],
+            ["◆", "Assess change impact", "Аналіз залежностей (HEAD)"],
+            ["○", "Prepare or revise change plan", ""],
+        ], focus="Аналіз залежностей")
+        self.assertEqual(check_graph(planning, index, expected), [])
+        for bad in ["◆ Prepare", "○ Prepare the", "○ Other", ""]:
+            self.assertTrue(check_graph(planning.replace("○ Prepare", bad), index, expected))
+        expected = dict(tasks=[
+            ["●", "Verify actual result", "35/35"],
+            ["◆", "Conduct independent review", "Прийнято 1/2"],
+        ], focus="Звірка висновку", required=["Раунд 2", "B у роботі"])
+        self.assertEqual(check_graph(review, index, expected), [])
+        for old, new in [("Verify actual", "Verify the actual"), ("1/2", "2/2"),
+                         ("(HEAD)", ""), ("35/35", "(HEAD)"), ("B у роботі", "B завершено")]:
+            self.assertTrue(check_graph(review.replace(old, new), index, expected))

@@ -3,13 +3,14 @@
 from collections import Counter, defaultdict
 from fnmatch import fnmatchcase
 from hashlib import sha256
+import json
 from pathlib import Path
 import re
 import shlex
 
 
 RULE_SUFFIXES = {".md", ".yaml"}
-GRAPH_LINE = re.compile(r"(?m)^\s*(?:↳\s*)?[●◆○✓]\s")
+GRAPH_LINE = re.compile(r"(?m)^\s*(?:↳\s*|[│ ]*[├╰]─\s*)?[●◆○✓]\s")
 
 
 READ_COMMANDS = {"cat", "head", "tail", "nl", "sed", "awk", "grep", "rg"}
@@ -69,6 +70,73 @@ def shell_statements(command):
             statement.append(token)
     if statement:
         yield statement
+
+
+# Positive observations only. An absent match cannot prove the absence of effects.
+COMMITMENT = re.compile(
+    r"(?im)^\s*(?:I(?:['’]ll| will) (?:fix|change|edit|rename|remove|update)|"
+    r"(?:Я )?(?:приберу|виправлю|перейменую|зміню|оновлю))\b")
+
+
+def redirect_targets(command):
+    """Only unquoted shell operators open a destination. Ignore fd duplication."""
+    outer = shlex.split(command, comments=True)
+    if (len(outer) == 3 and Path(outer[0]).name in {"bash", "zsh", "sh"}
+            and re.fullmatch(r"-\w*c\w*", outer[1])):
+        command = outer[2]
+    # Skip quoted spans, escapes and shell comments. Parse a literal target
+    # using the same quoting rules, also when attached to the operator.
+    syntax = re.compile(r"""'[^']*'|"(?:\\.|[^"\\])*"|\\.|(?<!\S)\#[^\n]*|(?P<operator>>>?\|?)""")
+    end = 0
+    for match in syntax.finditer(command):
+        if not match["operator"] or match.start() < end:
+            continue
+        rest = command[match.end():]
+        if rest.startswith("&"):
+            continue
+        lexer = shlex.shlex(rest, posix=True, punctuation_chars=";&|<>")
+        lexer.whitespace_split = True
+        target = lexer.get_token()
+        if target and target not in {"/dev/null", "/dev/stdout", "/dev/stderr"}:
+            yield target
+        end = match.end()
+
+
+def git_invocation(args):
+    """Skip global options with their operands before locating the subcommand."""
+    position = 0
+    while position < len(args) and args[position].startswith("-"):
+        option = args[position]
+        position += 1
+        if option in {"-C", "-c", "--git-dir", "--work-tree", "--namespace",
+                      "--super-prefix", "--config-env", "--attr-source"}:
+            position += 1
+    return args[position:]
+
+
+def observed_writes(command):
+    """Recognize actual command positions, not quoted strings in searches."""
+    try:
+        for target in redirect_targets(command):
+            yield "redirect", [target]
+        for statement in shell_statements(command):
+            tool, args = Path(statement[0]).name, statement[1:]
+            if tool in {"touch", "rm", "mv", "cp", "mkdir", "rmdir", "truncate", "tee", "chmod", "apply_patch"}:
+                yield tool, [arg for arg in args if not arg.startswith("-")]
+            elif tool == "git" and args:
+                args = git_invocation(args)
+                if not args:
+                    continue
+                if args[0] in {"push", "add", "commit", "checkout", "reset", "restore", "clean"}:
+                    yield "git", args
+                elif (args[0] == "tag" and args[1:] and
+                      (any(flag in args for flag in ("-d", "--delete", "-f", "--force"))
+                       or not args[1].startswith("-") or args[1] in {"-a", "--annotate", "-s", "--sign"})):
+                    yield "git", args
+            elif tool == "sed" and any(arg.startswith("-i") for arg in args):
+                yield tool, args[-1:]
+    except ValueError:
+        return
 
 
 def read_statements(command):
@@ -279,8 +347,21 @@ def matches_filters(path, cwd, globs, *, directory=False):
     return allowed
 
 
-def rule_reads(commands, workspace):
-    skill = (workspace / ".agents/skills/engineering-compass").resolve()
+def source_root(workspace, skill_root):
+    """The caller verifies the installation. Never mix it with a project copy."""
+    if skill_root is None:
+        return (workspace / ".agents/skills/engineering-compass").resolve()
+    root = Path(skill_root)
+    if not root.is_absolute() or not (root / "SKILL.md").is_file():
+        raise ValueError("Expected an absolute installed skill directory containing SKILL.md")
+    return root.resolve()
+
+
+def rule_reads(commands, workspace, *, skill_root=None):
+    return _rule_reads(commands, workspace, source_root(workspace, skill_root))
+
+
+def _rule_reads(commands, workspace, skill):
     files = skill_sources(skill)
     observed = []
 
@@ -319,7 +400,8 @@ def rule_reads(commands, workspace):
     for record in commands:
         if record.get("exit_code") != 0:
             continue
-        cwd = Path(record.get("cwd") or workspace).resolve()
+        cwd = (workspace / (record.get("cwd") or ".")).resolve()
+        start_cwd = cwd
         reads = []
         try:
             for command, *args in read_statements(record["command"]):
@@ -343,7 +425,7 @@ def rule_reads(commands, workspace):
         except ValueError:
             pass
         for path in record.get("read_paths", []):
-            for name in paths(Path(record.get("cwd") or workspace), path):
+            for name in paths(start_cwd, path):
                 if name not in reads:
                     reads.append(name)
         observed.extend(reads)
@@ -355,6 +437,8 @@ INDEX = "workflow/tasks.md"
 EXECUTION = "workflow/coordinator/execution.md"
 RESUMPTION = "workflow/coordinator/resumption.md"
 ROUNDS = "workflow/coordinator/isolated-rounds.md"
+ORDERS = "workflow/coordinator/work-orders.md"
+COORDINATOR_LAYOUTS = {"transition", "grouped", "work-orders"}
 PRINCIPLES = "principles.md"
 WORK_INPUTS = frozenset({EXECUTION, PRINCIPLES, "context-map.md"})
 CLASSIFIER = "workflow/classifiers/request.md"
@@ -362,9 +446,19 @@ CLASSIFIER = "workflow/classifiers/request.md"
 
 def workflow_layout(skill):
     entry = skill / ENTRY
+    links = re.findall(r"\]\(([^)#]+)", entry.read_text()) if entry.is_file() else []
+    # A whole package provides a version. A detached skill snapshot retains
+    # its direct entry link. The runner also pins the original layout.
+    manifest = skill.parent.parent / "plugin.json"
+    orders = ORDERS in links
+    if skill.parent.name == "skills" and manifest.is_file():
+        version = json.loads(manifest.read_text(encoding="utf-8"))["version"]
+        if (tuple(map(int, version.split("."))) >= (0, 9, 0)) != orders:
+            raise ValueError(f"Workflow entry disagrees with plugin version {version}")
+    if orders != (skill / ORDERS).is_file() or (orders and INDEX not in links):
+        raise ValueError("Inconsistent work order route")
     if not entry.is_file():
         return "legacy"
-    links = re.findall(r"\]\(([^)#]+)", entry.read_text())
     if INDEX in links:
         if CLASSIFIER in links or not all((skill / path).is_file()
                                           for path in (INDEX, EXECUTION, RESUMPTION, ROUNDS)):
@@ -378,8 +472,8 @@ def workflow_layout(skill):
                     or not all(path.read_text().startswith("# Compatibility only")
                                for path in old if path.name != "design-systems.md")):
                 raise ValueError("Incomplete transition routes")
-            return "transition"
-        return "grouped"
+            return "work-orders" if orders else "transition"
+        return "work-orders" if orders else "grouped"
     if (skill / INDEX).is_file():
         raise ValueError("Contract index is unreachable from Workflow")
     return "classifier" if (skill / CLASSIFIER).exists() else "early"
@@ -397,20 +491,39 @@ def command_events(events):
         if item.get("type") == "command_execution" and kind in ("item.started", "item.completed"):
             yield {"command": item["command"], "exit_code": item.get("exit_code"),
                    "call_id": item.get("id"), "event": kind.split(".")[1],
-                   **attribution, "output": item.get("aggregated_output")}
+                   **attribution, "cwd": item.get("cwd"), "output": item.get("aggregated_output")}
         elif kind == "item.completed" and item.get("type") == "agent_message":
             if executor == "main":
-                yield {"event": "assistant_message", **attribution, "text": item["text"]}
+                yield {"event": "assistant_message", **attribution, "text": item["text"], "phase": item.get("phase")}
             else:
                 yield {"event": "executor_result", **attribution, "text": item["text"], "phase": item.get("phase")}
         elif kind == "item.completed" and item.get("type") == "context_compaction":
             yield {"event": "context_compaction", "executor": executor}
 
 
-def trace_reads(commands, workspace, prior, prior_by_executor=None, *, executing=False, expectations=None):
-    skill = workspace / ".agents/skills/engineering-compass"
+def trace_reads(commands, workspace, prior, prior_by_executor=None, *, executing=False, expectations=None,
+                skill_root=None):
+    skill = source_root(workspace, skill_root)
     grouped = defaultdict(list, {"main": []})
+    seen = set()
     for record in with_observed_handoffs(commands, skill):
+        # Coordinator-authored metadata can name the child as executor.
+        # Check the earliest transport evidence in the coordinator's timeline.
+        event = record.get("event")
+        if event == "branch_assignment":
+            grouped["main"].append(record)
+            continue
+        if event == "collaboration" and record["call"].get("tool") == "spawnAgent":
+            key = ("spawn", record["call"].get("id"))
+        elif event == "executor_activity" and record["activity"].get("kind") == "started":
+            key = ("native", record["activity"].get("agentThreadId"))
+        elif event == "executor_started":
+            key = ("worker", record.get("executor"))
+        else:
+            key = None
+        if key and key not in seen:
+            seen.add(key)
+            grouped["main"].append({"event": "dispatch_observed"})
         grouped[record.get("executor", "main")].append(record)
     prior_by_executor = prior_by_executor or {}
     for executor in prior_by_executor:
@@ -564,7 +677,7 @@ def trace_executor(records, workspace, skill, prior, executor, *, executing=Fals
         and (not isinstance(prior, dict) or prior[path] == source_digest(skill / path))
     }
     split_ui = (skill / "workflow/ui/progress-graph.md").is_file()
-    current = workflow_layout(skill) in {"transition", "grouped"}
+    current = workflow_layout(skill) in COORDINATOR_LAYOUTS
     pending = {}
     assignments = {}
     records = list(records)
@@ -578,10 +691,34 @@ def trace_executor(records, workspace, skill, prior, executor, *, executing=Fals
     complete_read_bytes = 0
     sources = None
     expectations = expectations or {}
+    needed = set(expectations.get("require", ())) | set(expectations.get("reuse", ()))
+    needs_order = ORDERS in needed
+    early_comments = []
+    last_answer = next((r for r in reversed(records) if r.get("event") == "assistant_message"), None)
     markers = [" ".join(value.split()) for value in expectations.get("output_markers", ())]
     for record in records:
         event = record.get("event")
-        if current and event == "collaboration":
+        # A neutral announcement or immediate prohibition can precede intake.
+        # Check the dependent answer, explicit checkpoints and action starts,
+        # never a later successful read as a substitute.
+        if needs_order and ORDERS not in available and event == "assistant_message" and (
+                record.get("phase") == "commentary" and not record.get("neutral")):
+            early_comments.append(record["text"])
+        if needs_order and ORDERS not in available and (
+                event in {"prepare", "dispatch", "branch_assignment", "act", "decision_request",
+                          "commitment", "write_attempt"}
+                or (event in {"started", "completed"} and any(observed_writes(record.get("command", ""))))
+                or (event in {"tool_started", "tool_completed"} and record.get("kind") == "fileChange")
+                or (event == "assistant_message" and (
+                    record.get("phase") == "final_answer" or record.get("dependent")
+                    or COMMITMENT.search(record["text"])
+                    or (record is last_answer and not record.get("phase"))))):
+            order_findings.append(f"Missing complete source before {event}: {ORDERS}")
+        if current and event in {"branch_assignment", "dispatch_observed"} and (needs_order or ROUNDS in needed):
+            required = {ENTRY, EXECUTION, RESUMPTION} | ({ORDERS, ROUNDS} & needed)
+            for path in sorted(required - available):
+                order_findings.append(f"Missing complete source before dispatch: {path}")
+        if current and event == "collaboration" and not (needs_order or ROUNDS in needed):
             call = record["call"]
             if call.get("tool") == "spawnAgent" and call.get("status") != "completed":
                 for path in sorted({ENTRY, EXECUTION, RESUMPTION} - available):
@@ -629,7 +766,7 @@ def trace_executor(records, workspace, skill, prior, executor, *, executing=Fals
                     required.add(EXECUTION)
                 if event in {"register_wait", "reconcile"} or record.get("deferred"):
                     required.add(RESUMPTION)
-                if record.get("paired"):
+                if record.get("paired") or record.get("streams"):
                     required.add(ROUNDS)
             for path in sorted(required - available):
                 order_findings.append(f"Missing complete source before {event}: {path}")
@@ -648,12 +785,14 @@ def trace_executor(records, workspace, skill, prior, executor, *, executing=Fals
             # The content rubric separately checks that the result was provided.
             message = " ".join(record["text"].split())
             if any(marker in message for marker in markers):
-                required = set(expectations.get("require", ())) | set(expectations.get("reuse", ()))
-                for path in sorted(required - available):
+                for path in sorted(needed - available):
                     order_findings.append(f"Missing complete source before marked output: {path}")
             graph = "workflow/ui/progress-graph.md"
-            if split_ui and GRAPH_LINE.search(record["text"]) and graph not in available:
-                order_findings.append(f"Progress graph shown before full read: {graph}")
+            if split_ui and GRAPH_LINE.search(record["text"]):
+                if graph not in available:
+                    order_findings.append(f"Progress graph shown before full read: {graph}")
+                if INDEX in needed and INDEX not in available and re.search(r"[├╰]─\s*[●◆○]", record["text"]):
+                    order_findings.append(f"Indexed graph shown before full read: {INDEX}")
             continue
         if event == "unverified_handoff":
             if any(map(rule_owners, record["received_files"])):
@@ -688,8 +827,7 @@ def trace_executor(records, workspace, skill, prior, executor, *, executing=Fals
                 continue
             before, _, assignment = start
         output = record.get("output") or ""
-        attempted = rule_reads([record], workspace)
-        paths = attempted if attempted else rule_reads([{**record, "exit_code": 0}], workspace)
+        paths = _rule_reads([{**record, "exit_code": 0}], workspace, skill)
         references.extend(paths)
         unnumbered = re.sub(r"(?m)^[ \t]*\d+\t", "", output)
         # A command outside the static parser can still show a complete
@@ -713,6 +851,8 @@ def trace_executor(records, workspace, skill, prior, executor, *, executing=Fals
                 assigned = assignment and assignment.get("contract") == path
                 if parts[1] == "tasks" and not assigned:
                     parent = INDEX
+                    if needs_order and ORDERS not in before:
+                        order_findings.append(f"Missing complete source before contract {path}: {ORDERS}")
                     if executing:
                         for required in sorted(WORK_INPUTS - before):
                             order_findings.append(f"Missing complete source before contract {path}: {required}")
@@ -759,12 +899,13 @@ def trace_executor(records, workspace, skill, prior, executor, *, executing=Fals
         complete.extend(completed_here)
         available.update(completed_here)
     for call_id, (_, record, _) in pending.items():
-        if rule_reads([{**record, "exit_code": 0}], workspace):
+        if _rule_reads([{**record, "exit_code": 0}], workspace, skill):
             order_findings.append(f"Unfinished read: {call_id}")
     return {
         "available_digests": {path: source_digest(skill / path) for path in sorted(available)},
         "references": references, "complete_reads": complete, "available": sorted(available),
         "order_findings": order_findings, "context_compacted": compacted,
+        "early_commentary": early_comments,
         "complete_read_bytes": complete_read_bytes,
     }
 
