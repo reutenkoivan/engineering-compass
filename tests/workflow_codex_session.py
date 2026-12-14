@@ -9,7 +9,7 @@ from time import monotonic
 
 class CodexSession:
     def __init__(self, executable, workspace, state_dir, model, timeout,
-                 sandbox="read-only", dynamic_tool=None):
+                 sandbox="read-only", dynamic_tool=None, multi_agent_v2=False):
         self.workspace = workspace
         self.model = model
         self.timeout = timeout
@@ -21,6 +21,8 @@ class CodexSession:
             "-c", f"sqlite_home={json.dumps(str(state_dir))}",
             "-c", f"log_dir={json.dumps(str(state_dir))}",
         ]
+        if multi_agent_v2:
+            self.command += ["--enable", "multi_agent_v2"]
         self.inbox = Queue()
         self.request_id = 0
         self.input_tokens = 0
@@ -44,6 +46,8 @@ class CodexSession:
             result = self._request("thread/start", thread)
             self.thread_id = result["thread"]["id"]
             self.actual_model = result.get("model")
+            self.actual_sandbox = result.get("sandbox")
+            self.actual_multi_agent_mode = result.get("multiAgentMode")
         except BaseException:
             self.__exit__(None, None, None)
             raise
@@ -147,6 +151,12 @@ class CodexSession:
                 return messages, self.input_tokens - before, commands
             if primary and params.get("turnId") != turn_id:
                 continue
+            if not primary and method == "turn/started":
+                commands.append({"event": "executor_started", "executor": executor,
+                                 "turn": params["turn"]["id"]})
+            if not primary and method == "turn/completed":
+                commands.append({"event": "executor_completed", "executor": executor,
+                                 "turn": params["turn"]["id"], "status": params["turn"]["status"]})
             if method == "thread/tokenUsage/updated":
                 token_usage = params["tokenUsage"]
                 total = token_usage["total"]["inputTokens"]
@@ -163,16 +173,25 @@ class CodexSession:
                 if item["type"] == "collabAgentToolCall":
                     commands.append({"event": "collaboration", **attribution, "call": item})
                     continue
+                if item["type"] == "commandExecution" and method == "item/started":
+                    commands.append({**attribution, "event": "started", "call_id": item["id"],
+                                     "command": item["command"], "cwd": item.get("cwd")})
                 if method != "item/completed":
                     continue
                 if item["type"] == "agentMessage" and primary:
                     messages.append(item["text"])
                     commands.append({"event": "assistant_message", "text": item["text"]})
                 elif item["type"] == "agentMessage":
-                    commands.append({"event": "executor_result", **attribution, "text": item["text"]})
+                    commands.append({"event": "executor_result", **attribution, "text": item["text"],
+                                     "phase": item.get("phase")})
+                elif item["type"] == "userMessage" and not primary:
+                    content = "\n".join(part["text"] for part in item.get("content", [])
+                                        if part.get("type") == "text")
+                    if content:
+                        commands.append({"event": "executor_input", **attribution, "text": content})
                 elif item["type"] == "commandExecution":
                     commands.append({
-                        **attribution,
+                        **attribution, "event": "completed", "call_id": item["id"],
                         "command": item["command"], "exit_code": item["exitCode"],
                         "read_paths": [action["path"] for action in item["commandActions"]
                                        if action["type"] == "read"],
