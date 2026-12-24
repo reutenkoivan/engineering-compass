@@ -1,0 +1,13 @@
+﻿factor,contrast,no_O11,block,left,right,start,end,group1,group2,input1,input2
+title,O11/O01,False,1,R8-10,R8-04,other,unknown,index,unknown,95624,
+title,O11/O01,False,2,R8-14,R8-19,analysis,analysis,full,full,119289,101404
+title,O11/O01,False,3,R8-24,R8-28,other,analysis,index,full,93476,102099
+title,O10/O00,True,1,R8-08,R8-09,other,analysis,index,full,93461,101864
+title,O10/O00,True,2,R8-20,R8-17,other,analysis,index,full,95700,101536
+title,O10/O00,True,3,R8-22,R8-21,lookup,analysis,map,full,89328,102383
+verb,O11/O10,False,1,R8-10,R8-08,other,other,index,index,95624,93461
+verb,O11/O10,False,2,R8-14,R8-20,analysis,other,full,index,119289,95700
+verb,O11/O10,False,3,R8-24,R8-22,other,lookup,index,map,93476,89328
+verb,O01/O00,True,1,R8-04,R8-09,unknown,analysis,unknown,full,,101864
+verb,O01/O00,True,2,R8-19,R8-17,analysis,analysis,full,full,101404,101536
+verb,O01/O00,True,3,R8-28,R8-21,analysis,analysis,full,full,102099,102383

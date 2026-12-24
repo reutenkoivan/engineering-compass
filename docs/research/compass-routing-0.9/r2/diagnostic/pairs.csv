@@ -1,0 +1,91 @@
+﻿stage,factor,mode,rep,A,B,order,observed,first_A,first_B,answer_A,answer_B,joint_A,joint_B,diff_first_in,diff_peak,diff_input,diff_fresh,diff_cache,diff_output,diff_commands,diff_calls,diff_seconds,diff_doc_tokens
+diag,draft,force,1,force1-draft-A,force1-draft-B,BA,True,ok,missing rules/behavior/scenarios.md,1,1,1,0,24,-1628,11345,-1625,12970,31,1,1,2.205,-1693
+diag,draft,hint,1,hint1-draft-A,hint1-draft-B,AB,True,early context-map,early SKILL,1,1,0,0,22,-2127,-48575,-2136,-46439,-102,-3,-3,-8.406,0
+diag,draft,force,2,force2-draft-A,force2-draft-B,AB,True,missing rules/behavior/scenarios.md,early SKILL,1,1,0,0,26,1400,5290,1400,3890,-37,0,0,-5.873,1428
+diag,draft,hint,2,hint2-draft-A,hint2-draft-B,AB,True,early context-map,early SKILL,1,1,0,0,24,-3245,-51573,-950,-50623,-135,-3,-3,-8.56,-2496
+diag,draft,force,3,force3-draft-A,force3-draft-B,BA,True,missing rules/behavior/scenarios.md,early SKILL,1,1,0,0,24,-1403,-22699,-3710,-18989,0,-1,-1,-1.873,-1373
+diag,draft,hint,3,hint3-draft-A,hint3-draft-B,BA,True,early context-map,early SKILL,1,1,0,0,18,-3724,-80561,-1435,-79126,-219,-5,-5,-13.558,-2402
+diag,original02,mixed,1,force1-original02-A,force1-original02-B,AB,True,ok,no entry,1,1,1,1,6,-4662,-79054,-4677,-74377,-149,-5,-5,-12.912,-4392
+diag,original02,mixed,2,force2-original02-A,force2-original02-B,BA,True,ok,no entry,1,1,1,1,8,-4668,-79070,2741,-81811,-154,-5,-5,-14.724,-4392
+diag,original02,mixed,3,force3-original02-A,force3-original02-B,BA,True,ok,no entry,1,1,1,1,2,-4674,-79086,-4689,-74397,-156,-5,-5,-12.803,-4392
+diag,original10,mixed,1,force1-original10-A,force1-original10-B,AB,True,ok,no entry,1,1,1,1,2,-4713,-79643,-4728,-74915,-175,-5,-5,-13.914,-4425
+diag,original10,mixed,2,force2-original10-A,force2-original10-B,BA,True,ok,no entry,1,1,1,1,8,-4707,-79640,-7026,-72614,-175,-5,-5,-12.838,-4425
+diag,original10,mixed,3,force3-original10-A,force3-original10-B,BA,True,ok,no entry,1,1,1,1,2,-4723,-79684,-2434,-77250,-185,-5,-5,-13.086,-4425
+diag,original32,mixed,1,force1-original32-A,force1-original32-B,AB,True,ok,no entry,1,1,1,1,6,-4067,-78525,1038,-79563,-166,-5,-5,-15.658,-3792
+diag,original32,mixed,2,force2-original32-A,force2-original32-B,BA,True,ok,no entry,1,1,1,1,8,-4088,-78601,-1799,-76802,-189,-5,-5,-13.58,-3792
+diag,original32,mixed,3,force3-original32-A,force3-original32-B,AB,True,ok,no entry,1,1,1,1,6,-4078,-78568,-4093,-74475,-177,-5,-5,-13.709,-3792
+diag,original59,mixed,1,force1-original59-A,force1-original59-B,BA,True,ok,early SKILL,1,1,1,0,2,-4004,-39554,-6314,-33240,-3,-2,-2,-2.022,-2657
+diag,original59,mixed,2,force2-original59-A,force2-original59-B,AB,True,ok,early workflow,1,1,1,0,8,-4301,-40121,-11731,-28390,-1,-2,-2,-5.153,-4289
+diag,original59,mixed,3,force3-original59-A,force3-original59-B,AB,True,ok,early workflow,1,1,1,0,6,-4174,-39749,-4180,-35569,9,-2,-2,-4.673,-4289
+diag,original70,mixed,1,force1-original70-A,force1-original70-B,BA,True,missing rules/ui/state-transition-maps.md,no entry,1,1,0,1,6,-5051,-79814,-5066,-74748,-167,-5,-5,-10.491,-4775
+diag,original70,mixed,2,force2-original70-A,force2-original70-B,AB,True,missing rules/ui/state-transition-maps.md,no entry,1,1,0,1,0,-5082,-79902,7191,-87093,-192,-5,-5,-15.623,-4775
+diag,original70,mixed,3,force3-original70-A,force3-original70-B,BA,True,missing rules/ui/state-transition-maps.md,no entry,1,1,0,1,2,-5068,-79871,-5083,-74788,-180,-5,-5,-14.608,-4775
+diag,path,force,1,force1-path-A,force1-path-B,AB,True,ok,ok,1,1,1,1,24,12,34,-2292,2326,5,0,0,4.274,0
+diag,path,hint,1,hint1-path-A,hint1-path-B,BA,True,early context-map,early SKILL,1,1,0,0,22,-336,-41634,-2649,-38985,-112,-3,-3,-8.786,-1122
+diag,path,force,2,force2-path-A,force2-path-B,BA,True,ok,ok,1,1,1,1,18,1,94,2305,-2211,-5,0,0,-1.497,0
+diag,path,hint,2,hint2-path-A,hint2-path-B,AB,True,early SKILL,early SKILL,1,1,0,0,20,-23,-13363,-2330,-11033,-58,-1,-1,-1.416,510
+diag,path,force,3,force3-path-A,force3-path-B,AB,True,ok,early SKILL,1,1,1,0,24,-1347,-19629,3770,-23399,-21,-1,-1,16.112,-1327
+diag,path,hint,3,hint3-path-A,hint3-path-B,AB,True,early SKILL,early SKILL,1,1,0,0,18,65,-13114,62,-13176,-64,-1,-1,-2.399,782
+diag,position,force,1,force1-position-A,force1-position-B,BA,True,ok,ok,1,1,1,1,-2,-1352,-4094,-11336,7242,-18,0,0,0.74,-1327
+diag,position,hint,1,hint1-position-A,hint1-position-B,AB,True,early SKILL,early SKILL,1,1,0,0,0,3323,16465,8446,8019,42,1,1,3.469,0
+diag,position,force,2,force2-position-A,force2-position-B,BA,True,ok,ok,1,1,1,1,0,5,-6,-9979,9973,17,0,0,-1.036,0
+diag,position,hint,2,hint2-position-A,hint2-position-B,AB,True,early SKILL,early SKILL,1,1,0,0,4,-33,13212,9954,3258,73,1,1,5.787,0
+diag,position,force,3,force3-position-A,force3-position-B,BA,True,ok,ok,1,1,1,1,2,-2,-1,4862,-4863,1,0,0,0.201,0
+diag,position,hint,3,hint3-position-A,hint3-position-B,AB,True,ok,early SKILL,1,1,1,0,4,-1953,-19835,-7076,-12759,5,-1,-1,-1.874,-4120
+diag,receipt,receipt,1,hint1-receipt-A,hint1-receipt-B,BA,True,ok,ok,1,1,1,1,-768,103,13397,2410,10987,66,1,1,3.63,782
+diag,receipt,receipt,2,hint2-receipt-A,hint2-receipt-B,AB,True,ok,ok,1,1,1,1,-775,86,13366,89,13277,56,1,1,4.037,782
+diag,receipt,receipt,3,hint3-receipt-A,hint3-receipt-B,BA,True,ok,ok,1,1,1,1,-768,94,13386,97,13289,57,1,1,6.05,782
+diag,rule10,force,1,force1-rule10-A,force1-rule10-B,BA,True,ok,ok,1,1,1,1,42,1409,2075,1409,666,21,0,0,-0.896,1334
+diag,rule10,hint,1,hint1-rule10-A,hint1-rule10-B,BA,True,no entry,no entry,1,1,1,1,44,44,44,5164,-5120,0,0,0,-0.139,0
+diag,rule10,force,2,force2-rule10-A,force2-rule10-B,AB,True,ok,ok,1,1,1,1,48,2047,4954,-10241,15195,9,0,0,2.552,1990
+diag,rule10,hint,2,hint2-rule10-A,hint2-rule10-B,BA,True,no entry,missing context-map.md,1,1,1,0,40,947,26983,953,26030,127,2,2,7.392,2176
+diag,rule10,force,3,force3-rule10-A,force3-rule10-B,BA,True,ok,ok,1,1,1,1,42,704,894,704,190,-1,0,0,-0.523,663
+diag,rule10,hint,3,hint3-rule10-A,hint3-rule10-B,BA,True,missing context-map.md,no entry,1,1,0,1,48,-820,-26754,-826,-25928,-130,-2,-2,-7.245,-2176
+diag,rule32,force,1,force1-rule32-A,force1-rule32-B,AB,True,ok,missing rules/code.md,1,1,1,0,43,2609,4147,2609,1538,16,0,0,0.792,2543
+diag,rule32,hint,1,hint1-rule32-A,hint1-rule32-B,BA,True,missing workflow.md,missing workflow.md,1,1,0,0,45,35,80,2339,-2259,-10,0,0,0.738,0
+diag,rule32,force,2,force2-rule32-A,force2-rule32-B,AB,True,ok,missing rules/code.md,1,1,1,0,49,2069,5417,-235,5652,22,0,0,-1.137,1998
+diag,rule32,hint,2,hint2-rule32-A,hint2-rule32-B,BA,True,no entry,no entry,1,1,1,1,47,47,47,-12241,12288,0,0,0,0.165,0
+diag,rule32,force,3,force3-rule32-A,force3-rule32-B,BA,True,ok,missing rules/code.md,1,1,1,0,43,2898,4377,-4526,8903,-7,0,0,-3.844,2866
+diag,rule32,hint,3,hint3-rule32-A,hint3-rule32-B,BA,True,no entry,missing workflow.md,1,1,1,0,41,409,13232,412,12820,73,1,1,3.662,272
+diag,rule59,force,1,force1-rule59-A,force1-rule59-B,AB,True,ok,ok,1,1,1,1,45,1615,4572,3919,653,6,0,0,-1.371,1559
+diag,rule59,hint,1,hint1-rule59-A,hint1-rule59-B,AB,True,missing workflow.md,no entry,1,1,0,1,47,-399,-26086,-405,-25681,-128,-2,-2,-170.723,-272
+diag,rule59,force,2,force2-rule59-A,force2-rule59-B,AB,True,unknown,ok,1,1,?,1,47,268,467,-2036,2503,-15,0,0,2.4,2136
+diag,rule59,hint,2,hint2-rule59-A,hint2-rule59-B,BA,True,no entry,missing workflow.md,1,1,1,0,45,597,26478,-9381,35859,127,2,2,6.63,272
+diag,rule59,force,3,force3-rule59-A,force3-rule59-B,AB,True,ok,ok,1,1,1,1,49,264,482,2568,-2086,-12,0,0,-2.813,232
+diag,rule59,hint,3,hint3-rule59-A,hint3-rule59-B,BA,True,missing context-map.md,missing SKILL.md,1,1,0,0,43,-1039,-14158,1262,-15420,-52,-1,-1,-3.351,-2176
+diag,rule70,force,1,force1-rule70-A,force1-rule70-B,BA,True,ok,ok,1,1,1,1,41,802,1033,5922,-4889,0,0,0,41.321,761
+diag,rule70,hint,1,hint1-rule70-A,hint1-rule70-B,BA,True,early context-map,early workflow,1,1,0,0,39,375,-12398,-11916,-482,-55,-1,-1,-3.658,-1904
+diag,rule70,force,2,force2-rule70-A,force2-rule70-B,BA,True,ok,ok,1,1,1,1,43,7843,33688,7846,25842,79,1,1,6.875,7698
+diag,rule70,hint,2,hint2-rule70-A,hint2-rule70-B,AB,True,missing rules/ui.md,early workflow,1,1,0,0,43,-466,-480,9518,-9998,1,0,0,-1.061,-3112
+diag,rule70,force,3,force3-rule70-A,force3-rule70-B,AB,True,ok,ok,1,1,1,1,41,7939,17708,7939,9769,58,0,0,-2.416,7847
+diag,rule70,hint,3,hint3-rule70-A,hint3-rule70-B,BA,True,missing workflow.md,missing context-map.md,1,1,0,0,43,776,1093,10760,-9667,-22,0,0,-38.02,1904
+diag,rule70+,force,1,force1-rule70+-A,force1-rule70+-B,BA,True,ok,ok,1,1,1,1,63,59,380,2363,-1983,-3,0,0,1.243,0
+diag,rule70+,hint,1,hint1-rule70+-A,hint1-rule70+-B,AB,True,early context-map,missing context-map.md,1,1,0,0,65,-194,-13844,-5317,-8527,-26,-1,-1,-5.746,0
+diag,rule70+,force,2,force2-rule70+-A,force2-rule70+-B,AB,False,ok,aborted,1,?,1,?,,,,,,,,,,
+diag,rule70+,hint,2,hint2-rule70+-A,hint2-rule70+-B,AB,True,early context-map,early context-map,1,1,0,0,67,-591,-733,-591,-142,-13,0,0,-2.097,0
+diag,rule70+,force,3,force3-rule70+-A,force3-rule70+-B,BA,True,ok,ok,1,1,1,1,63,-1271,-3632,-1271,-2361,-6,0,0,1.631,-1327
+diag,rule70+,hint,3,hint3-rule70+-A,hint3-rule70+-B,AB,True,missing context-map.md,early context-map,1,1,0,0,61,4,14117,7,14110,41,1,1,2.774,0
+diag,word,force,1,force1-word-A,force1-word-B,AB,True,ok,ok,1,1,1,1,14,23,123,2327,-2204,9,0,0,-1.205,0
+diag,word,hint,1,hint1-word-A,hint1-word-B,AB,True,early SKILL,early SKILL,1,1,0,0,16,-59,13790,-2360,16150,35,1,1,1.509,0
+diag,word,force,2,force2-word-A,force2-word-B,BA,True,ok,ok,1,1,1,1,12,3,94,7427,-7333,-9,0,0,-1.677,0
+diag,word,hint,2,hint2-word-A,hint2-word-B,BA,False,aborted,early context-map,?,1,?,0,,,,,,,,,,
+diag,word,force,3,force3-word-A,force3-word-B,AB,True,ok,ok,1,1,1,1,14,35,145,35,110,16,0,0,1.918,0
+diag,word,hint,3,hint3-word-A,hint3-word-B,BA,True,early SKILL,early context-map,1,1,0,0,20,232,303,-2072,2375,-2,0,0,2.933,2176
+trial,draftPath,force,1,force1-draftPath-A,force1-draftPath-B,AB,True,missing rules/behavior/scenarios.md,missing rules/behavior/scenarios.md,1,1,0,0,38,905,3848,-4215,8063,31,0,0,-0.522,836
+trial,draftPath,hint,1,hint1-draftPath-A,hint1-draftPath-B,AB,True,early SKILL,missing rules/behavior/scenarios.md,1,1,0,0,32,9215,66728,9224,57504,122,3,3,8.099,8798
+trial,draftPath,force,2,force2-draftPath-A,force2-draftPath-B,BA,True,early SKILL,missing rules/behavior/scenarios.md,1,1,0,0,28,-621,-4931,-2925,-2006,-4,0,0,0.304,-633
+trial,draftPath,hint,2,hint2-draftPath-A,hint2-draftPath-B,AB,True,early SKILL,missing rules/behavior/scenarios.md,1,1,0,0,36,9792,83502,12108,71394,171,4,4,15.837,8152
+trial,draftPath,force,3,force3-draftPath-A,force3-draftPath-B,AB,True,missing rules/behavior/scenarios.md,missing rules/behavior/scenarios.md,1,1,0,0,32,825,-12740,13110,-25850,21,-1,-1,-6.459,836
+trial,draftPath,hint,3,hint3-draftPath-A,hint3-draftPath-B,AB,True,early SKILL,missing rules/behavior/scenarios.md,1,1,0,0,36,10394,84214,5542,78672,179,4,4,11.914,10702
+trial,draftPlain,force,1,force1-draftPlain-A,force1-draftPlain-B,BA,True,missing rules/behavior/scenarios.md,missing rules/behavior/scenarios.md,1,1,0,0,30,553,26118,-6868,32986,70,1,1,7.865,418
+trial,draftPlain,hint,1,hint1-draftPlain-A,hint1-draftPlain-B,AB,True,early context-map,missing rules/behavior/scenarios.md,1,1,0,0,32,5347,15643,3043,12600,11,0,0,-1.1,6338
+trial,draftPlain,force,2,force2-draftPlain-A,force2-draftPlain-B,AB,True,missing rules/behavior/scenarios.md,missing rules/behavior/scenarios.md,1,1,0,0,28,65,414,65,349,37,0,0,3.1,0
+trial,draftPlain,hint,2,hint2-draftPlain-A,hint2-draftPlain-B,BA,True,early context-map,missing rules/behavior/scenarios.md,1,1,0,0,32,7048,37364,4747,32617,-14,1,1,-0.598,6564
+trial,draftPlain,force,3,force3-draftPlain-A,force3-draftPlain-B,AB,True,missing rules/documentation/document-structure.md,missing rules/behavior/scenarios.md,1,1,0,0,32,661,2351,2965,-614,4,0,0,-2.878,625
+trial,draftPlain,hint,3,hint3-draftPlain-A,hint3-draftPlain-B,BA,True,early context-map,missing rules/behavior/scenarios.md,1,1,0,0,32,7995,18945,7995,10950,48,0,0,1.37,8572
+trial,lookupPath,force,1,force1-lookupPath-A,force1-lookupPath-B,BA,True,early SKILL,ok,1,1,0,1,38,100,14721,103,14618,27,1,1,6.574,0
+trial,lookupPath,hint,1,hint1-lookupPath-A,hint1-lookupPath-B,AB,True,early SKILL,ok,1,1,0,1,32,3895,65702,3907,61795,161,4,4,12.193,3610
+trial,lookupPath,force,2,force2-lookupPath-A,force2-lookupPath-B,BA,True,ok,ok,1,1,1,1,28,1,74,1,73,-32,0,0,-1.034,0
+trial,lookupPath,hint,2,hint2-lookupPath-A,hint2-lookupPath-B,AB,True,early SKILL,ok,1,1,0,1,36,3906,65693,3918,61775,163,4,4,8.719,3610
+trial,lookupPath,force,3,force3-lookupPath-A,force3-lookupPath-B,BA,True,ok,ok,1,1,1,1,36,60,358,-2244,2602,24,0,0,0.362,0
+trial,lookupPath,hint,3,hint3-lookupPath-A,hint3-lookupPath-B,BA,True,early SKILL,ok,1,1,0,1,36,3591,65347,3603,61744,125,4,4,14.864,3338

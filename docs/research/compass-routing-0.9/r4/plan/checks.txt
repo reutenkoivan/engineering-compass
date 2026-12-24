@@ -1,0 +1,29 @@
+R3 A
+1-1-1 time offset s 0.001 fourth input 16083 rc 1 T 1
+1-2-2 time offset s 60.267 fourth input 16080 rc 0 T 0
+1-3-1 time offset s 0.001 fourth input 16083 rc 0 T 0
+R3 B
+1-1-2 time offset s 60.286 fourth input 16100 rc 0 T 0
+1-2-1 time offset s 0.0 fourth input 16113 rc 1 T 1
+1-3-2 time offset s 60.269 fourth input 16126 rc 1 T 0
+model for fresh A levels of Testing coverage n/3 (rescale old A by adding or removing packages, other reads held constant) 0 +5.510% / +18.951%
+model for fresh A levels of Testing coverage n/3 (rescale old A by adding or removing packages, other reads held constant) 1 +4.438% / +14.803%
+model for fresh A levels of Testing coverage n/3 (rescale old A by adding or removing packages, other reads held constant) 2 +3.388% / +10.934%
+model for fresh A levels of Testing coverage n/3 (rescale old A by adding or removing packages, other reads held constant) 3 +2.358% / +7.318%
+R2 force 32 matched delivery A with Testing n/3 0 +3.160% / +11.266%
+R2 force 32 matched delivery A with Testing n/3 1 +2.121% / +7.306%
+R2 force 32 matched delivery A with Testing n/3 2 +1.103% / +3.618%
+R2 force 32 matched delivery A with Testing n/3 3 +0.106% / +0.176%
+required peak saving per complete run for target 860
+required global mixed 2w+t+p 1327
+required 32 sum reduction per run 1055
+axes at 440,275,210: aggregate extra headroom in sum-of-peaks and per run 231.8400000000256 12.880000000001424
+R3 reference-only mean input per run 92120.83333333333
+R3 design, first decision, sensitivity OK
+zero T base, target peak sum 51807 required 1546 at w440 etc 13.594687976528274 2.5722277177064434
+zero T base, target peak sum 51798 required 1550 at w440 etc 13.614425267384833 2.5753766701573477
+one extra full hint 106.41660114394958 5.2467260685649775 4.407847018390609
+force only 9+18 855423 1710846 hint 232734 1140564
+9+30 2799003 3706833
+extensions 570282 3421692
+A full [284797, 61467]

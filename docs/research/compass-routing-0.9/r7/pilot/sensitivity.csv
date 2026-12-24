@@ -1,0 +1,17 @@
+﻿metric,R6_illustration,stress,minimum_missing,measured
+input,0,0,91991,False
+input,127,0,92112,False
+input,328,0,92303,False
+input,455,0,92424,False
+input,656,0,92616,False
+peak,0,0,18798,False
+peak,0,78,18869,False
+peak,127,0,18913,False
+peak,127,78,18984,False
+peak,328,0,19096,False
+peak,328,78,19167,False
+peak,455,0,19211,False
+peak,455,78,19282,False
+peak,656,0,19394,False
+peak,656,78,19465,False
+fresh,0,0,18809,False

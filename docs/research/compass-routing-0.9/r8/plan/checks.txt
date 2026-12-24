@@ -1,0 +1,26 @@
+Archived inputs and offline arithmetic, no new pilot
+     469 m1
+9861ff712cf1c5c5badc9718e30c6d562e6bb4fc82aed3aef36271e4e91545c7  m1
+     481 m2
+d8ae49d13ffb32588be4ea9cf52e386dda7ada3384708c2e3a9f8401a8c48b9b  m2
+     486 m3
+5c3ace77581c60bf0a5c1d299e260cd213a2c50683e0122863d2ae5e0b910e84  m3
+['slot', 'prefix_diff', 'observed_call_4_diff', 'observed_call_5_diff', 'observed_call_6_diff', 'input_diff', 'peak_diff', 'map_command_delta', 'map_output_delta', 'map_3_calls', 'contract_2_calls', 'children_1_call', 'sum_estimate', 'unallocated_difference']
+['R7-05', 26, 3729, 4285, 5021, 13061, 5021, 11, 3668, 11037, 1158, 752, 12947, 114]
+['R7-08', 33, 3702, 4274, 5333, 13342, 5333, 11, 3668, 11037, 1158, 1059, 13254, 88]
+Python 3.14.4 seed 8140627 slots 29 input cap 6380000 output cap 348000
+0 A-Chint A-Cforce
+1 F-D0 F-O01 F-L1 F-L0 F-D1 F-O10 F-O00 F-O11 A-O11
+2 F-L0 A-O11 F-O11 F-D0 F-D1 F-O00 F-L1 F-O01 F-O10
+3 F-O00 F-O10 F-D1 F-O11 A-O11 F-L0 F-D0 F-O01 F-L1
+39e7d1982ea0a1f1b6eff31bceaa62e9a5ceb9bc2ef39721bd7cb36ec4c4c09c  r8-2.md
+50efa07bc5a09fc43f9c54dd57ebb800b7f85188e783ce68dbee6646ebb758dc  questions8.json
+75643d2579db18d76729af0db1f973b6a5aa34e4fb72f4dee4d9aee9b1abd1d6  slots8.csv
+b1cfdd7cc00151ca51d19fa79d39a4abc6995ad9d98c163bf4bd9a768fef3910  cost.csv
+2686099aac3fe4e9eb697b5c328d7dee79b0fd33dcfb810a75f23ae0aeb04441  observations.csv
+design 10 unique prompts • 29 planned slots • 2 calibration + 3 × 9 • 3 A/F pairs on O11 • 0 R8 calls
+R7-05 13061 84.5 %
+R7-08 13342 82.72 %
+records, arithmetic, triples, scopes, measurements OK
+R7 view: two three-stage comparisons x both R8 witness states, including reverse transition, OK
+all compared outputs match

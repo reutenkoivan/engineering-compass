@@ -1,0 +1,558 @@
+{
+ "seed": 3498702,
+ "schedule": [
+  {
+   "wave": 0,
+   "cell": 0,
+   "pair": "0-1",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "02",
+   "id": "0-1-1",
+   "prompt": "f8a8d3a04d0abf62500cdcb5b759f820de7db3bf246f750da580a76b5483fb82"
+  },
+  {
+   "wave": 0,
+   "cell": 0,
+   "pair": "0-1",
+   "pos": 2,
+   "side": "A",
+   "mode": "hint",
+   "k": "02",
+   "id": "0-1-2",
+   "prompt": "a8642ac9d8d959579c71a2dc4f4965a2ceb2ba1463051f0fffb43cdaea87b345"
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-1",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-1-1",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05"
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-1",
+   "pos": 2,
+   "side": "B",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-1-2",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05"
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-2",
+   "pos": 1,
+   "side": "B",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-2-1",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05"
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-2",
+   "pos": 2,
+   "side": "A",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-2-2",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05"
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-3",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-3-1",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05"
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-3",
+   "pos": 2,
+   "side": "B",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-3-2",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05"
+  },
+  {
+   "wave": 2,
+   "cell": 2,
+   "pair": "2-1",
+   "pos": 1,
+   "side": "B",
+   "mode": "force",
+   "k": "32",
+   "id": "2-1-1",
+   "prompt": "d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e"
+  },
+  {
+   "wave": 2,
+   "cell": 2,
+   "pair": "2-1",
+   "pos": 2,
+   "side": "A",
+   "mode": "force",
+   "k": "32",
+   "id": "2-1-2",
+   "prompt": "d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e"
+  },
+  {
+   "wave": 2,
+   "cell": 2,
+   "pair": "2-2",
+   "pos": 1,
+   "side": "B",
+   "mode": "force",
+   "k": "32",
+   "id": "2-2-1",
+   "prompt": "d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e"
+  },
+  {
+   "wave": 2,
+   "cell": 2,
+   "pair": "2-2",
+   "pos": 2,
+   "side": "A",
+   "mode": "force",
+   "k": "32",
+   "id": "2-2-2",
+   "prompt": "d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e"
+  },
+  {
+   "wave": 2,
+   "cell": 2,
+   "pair": "2-3",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "32",
+   "id": "2-3-1",
+   "prompt": "d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e"
+  },
+  {
+   "wave": 2,
+   "cell": 2,
+   "pair": "2-3",
+   "pos": 2,
+   "side": "B",
+   "mode": "force",
+   "k": "32",
+   "id": "2-3-2",
+   "prompt": "d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e"
+  },
+  {
+   "wave": 2,
+   "cell": 3,
+   "pair": "3-1",
+   "pos": 1,
+   "side": "B",
+   "mode": "force",
+   "k": "10+",
+   "id": "3-1-1",
+   "prompt": "83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3"
+  },
+  {
+   "wave": 2,
+   "cell": 3,
+   "pair": "3-1",
+   "pos": 2,
+   "side": "A",
+   "mode": "force",
+   "k": "10+",
+   "id": "3-1-2",
+   "prompt": "83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3"
+  },
+  {
+   "wave": 2,
+   "cell": 3,
+   "pair": "3-2",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "10+",
+   "id": "3-2-1",
+   "prompt": "83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3"
+  },
+  {
+   "wave": 2,
+   "cell": 3,
+   "pair": "3-2",
+   "pos": 2,
+   "side": "B",
+   "mode": "force",
+   "k": "10+",
+   "id": "3-2-2",
+   "prompt": "83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3"
+  },
+  {
+   "wave": 2,
+   "cell": 3,
+   "pair": "3-3",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "10+",
+   "id": "3-3-1",
+   "prompt": "83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3"
+  },
+  {
+   "wave": 2,
+   "cell": 3,
+   "pair": "3-3",
+   "pos": 2,
+   "side": "B",
+   "mode": "force",
+   "k": "10+",
+   "id": "3-3-2",
+   "prompt": "83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3"
+  },
+  {
+   "wave": 2,
+   "cell": 4,
+   "pair": "4-1",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "59+",
+   "id": "4-1-1",
+   "prompt": "5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a"
+  },
+  {
+   "wave": 2,
+   "cell": 4,
+   "pair": "4-1",
+   "pos": 2,
+   "side": "B",
+   "mode": "force",
+   "k": "59+",
+   "id": "4-1-2",
+   "prompt": "5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a"
+  },
+  {
+   "wave": 2,
+   "cell": 4,
+   "pair": "4-2",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "59+",
+   "id": "4-2-1",
+   "prompt": "5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a"
+  },
+  {
+   "wave": 2,
+   "cell": 4,
+   "pair": "4-2",
+   "pos": 2,
+   "side": "B",
+   "mode": "force",
+   "k": "59+",
+   "id": "4-2-2",
+   "prompt": "5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a"
+  },
+  {
+   "wave": 2,
+   "cell": 4,
+   "pair": "4-3",
+   "pos": 1,
+   "side": "B",
+   "mode": "force",
+   "k": "59+",
+   "id": "4-3-1",
+   "prompt": "5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a"
+  },
+  {
+   "wave": 2,
+   "cell": 4,
+   "pair": "4-3",
+   "pos": 2,
+   "side": "A",
+   "mode": "force",
+   "k": "59+",
+   "id": "4-3-2",
+   "prompt": "5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a"
+  },
+  {
+   "wave": 2,
+   "cell": 5,
+   "pair": "5-1",
+   "pos": 1,
+   "side": "B",
+   "mode": "hint",
+   "k": "32+",
+   "id": "5-1-1",
+   "prompt": "7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151"
+  },
+  {
+   "wave": 2,
+   "cell": 5,
+   "pair": "5-1",
+   "pos": 2,
+   "side": "A",
+   "mode": "hint",
+   "k": "32+",
+   "id": "5-1-2",
+   "prompt": "7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151"
+  },
+  {
+   "wave": 2,
+   "cell": 5,
+   "pair": "5-2",
+   "pos": 1,
+   "side": "B",
+   "mode": "hint",
+   "k": "32+",
+   "id": "5-2-1",
+   "prompt": "7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151"
+  },
+  {
+   "wave": 2,
+   "cell": 5,
+   "pair": "5-2",
+   "pos": 2,
+   "side": "A",
+   "mode": "hint",
+   "k": "32+",
+   "id": "5-2-2",
+   "prompt": "7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151"
+  },
+  {
+   "wave": 2,
+   "cell": 5,
+   "pair": "5-3",
+   "pos": 1,
+   "side": "A",
+   "mode": "hint",
+   "k": "32+",
+   "id": "5-3-1",
+   "prompt": "7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151"
+  },
+  {
+   "wave": 2,
+   "cell": 5,
+   "pair": "5-3",
+   "pos": 2,
+   "side": "B",
+   "mode": "hint",
+   "k": "32+",
+   "id": "5-3-2",
+   "prompt": "7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151"
+  },
+  {
+   "wave": 2,
+   "cell": 6,
+   "pair": "6-1",
+   "pos": 1,
+   "side": "B",
+   "mode": "hint",
+   "k": "32",
+   "id": "6-1-1",
+   "prompt": "9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4"
+  },
+  {
+   "wave": 2,
+   "cell": 6,
+   "pair": "6-1",
+   "pos": 2,
+   "side": "A",
+   "mode": "hint",
+   "k": "32",
+   "id": "6-1-2",
+   "prompt": "9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4"
+  },
+  {
+   "wave": 2,
+   "cell": 6,
+   "pair": "6-2",
+   "pos": 1,
+   "side": "A",
+   "mode": "hint",
+   "k": "32",
+   "id": "6-2-1",
+   "prompt": "9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4"
+  },
+  {
+   "wave": 2,
+   "cell": 6,
+   "pair": "6-2",
+   "pos": 2,
+   "side": "B",
+   "mode": "hint",
+   "k": "32",
+   "id": "6-2-2",
+   "prompt": "9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4"
+  },
+  {
+   "wave": 2,
+   "cell": 6,
+   "pair": "6-3",
+   "pos": 1,
+   "side": "B",
+   "mode": "hint",
+   "k": "32",
+   "id": "6-3-1",
+   "prompt": "9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4"
+  },
+  {
+   "wave": 2,
+   "cell": 6,
+   "pair": "6-3",
+   "pos": 2,
+   "side": "A",
+   "mode": "hint",
+   "k": "32",
+   "id": "6-3-2",
+   "prompt": "9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4"
+  }
+ ],
+ "held": "4dd599e22600d9fcc695f31ba96c24f31ce62c7bbb04bc10bcd04631be10a511",
+ "CLI": "codex-cli 0.178.0-alpha.5",
+ "model": "gpt-6.3-astra",
+ "effort": "low",
+ "seconds": [
+  210,
+  425
+ ],
+ "attempts_per_slot": 1,
+ "position": 1,
+ "calibration": "A-force / A-hint. Wire equivalence apart from invitation, inventory, response and usage integrity. No activation difference required.",
+ "static_map": [
+  1208,
+  1225
+ ],
+ "static_encoding": "js-tiktoken 1.0.20 o200k_base",
+ "scope": {
+  "32+": {
+   "plan": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/operations.md",
+    "rules/operations/observability.md",
+    "rules/integrations.md",
+    "rules/integrations/effects.md",
+    "rules/code.md",
+    "rules/code/failures-effects.md"
+   ],
+   "applicable": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/operations.md",
+    "rules/operations/observability.md",
+    "rules/integrations.md",
+    "rules/integrations/effects.md",
+    "rules/code.md",
+    "rules/code/failures-effects.md",
+    "rules/testing.md",
+    "rules/testing/proof-environments.md"
+   ],
+   "key": "011"
+  },
+  "32": {
+   "plan": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/operations.md",
+    "rules/operations/observability.md"
+   ],
+   "applicable": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/operations.md",
+    "rules/operations/observability.md",
+    "rules/testing.md",
+    "rules/testing/proof-environments.md"
+   ],
+   "key": "01"
+  },
+  "10+": {
+   "plan": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/code.md",
+    "rules/code/groups-ordering.md",
+    "rules/code/failures-effects.md"
+   ],
+   "applicable": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/code.md",
+    "rules/code/groups-ordering.md",
+    "rules/code/failures-effects.md"
+   ],
+   "key": "100"
+  },
+  "59+": {
+   "plan": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/tooling.md",
+    "rules/tooling/ci-hooks.md",
+    "rules/tooling/configuration.md"
+   ],
+   "applicable": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/tooling.md",
+    "rules/tooling/ci-hooks.md",
+    "rules/tooling/configuration.md"
+   ],
+   "key": "010"
+  },
+  "02": {
+   "plan": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/behavior.md",
+    "rules/behavior/checks.md"
+   ],
+   "applicable": [
+    "SKILL.md",
+    "workflow.md",
+    "context-map.md",
+    "rules/behavior.md",
+    "rules/behavior/checks.md"
+   ],
+   "key": "1010"
+  }
+ },
+ "readers": [
+  "pilot_blind",
+  "pilot_scope"
+ ],
+ "reason": "Both independent pre-implementation reviews include Testing > Proof for the evidence sufficiency and blocked delivery in both 32 prompts (Operations 12-15, Context Map 38, Testing 22). Show both the named minimum and applicable result. No prior text. Narrow lookup. Resolve additional reads by facts available at the time, blinded to treatment. No penalty by count alone.",
+ "allowed": "32+ tight clarification of the evidence for external confirmation or semantic result boundary (Verification, Failures). No prescribed retries or new recovery. 32 delivery alone no external writes or Code. 10+ internal single owner excludes external Integrations. 59+ no install or toolchain based on fixed version alone. No unrelated implementation, task or review unless justified by the text. Unknown blocks promotion.",
+ "selection": "R3 §5. All three A/B pairs, A missing full Code after Map + Integrations in >=2, B 3/3 joint and zero unjustified, zero missing mandatory, no new mandatory sequential command. Screen every force and hint separately. Stop on failure, no replacement. Before unmasking reads: blinded correctness.",
+ "cost_pct": {
+  "target_sum": 5,
+  "target_mean_peak": 10,
+  "any_sum_uncached": 10,
+  "control_or_hint_sum": 2,
+  "all_mean_peak": 2,
+  "all_sum": 2
+ },
+ "changes_R2": "Fresh paired control A against one-row B. R2 CLI, disabled auto selection, text-only, no warmups, position 1 on separate processes, same questions apart from explicit single owner in 10+. Add side-specific inventory and digest validation, independent answer and extra-read checks, parallel rubric, explicit timing of first premature access, staged stop."
+}

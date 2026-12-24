@@ -1,0 +1,23 @@
+manifest 1 25
+manifest 2 31
+manifest 3 36
+manifest 4 40
+projection 2240 rows 6 versions
+base-WTP 0 in 4.4383 peak 14.8028 low 18.9718 32 in 3.1599 all 1.7309 4.6973 5.3691
+compact-WTP 878 in 1.6145 peak 9.8959 low 13.8866 32 in 0.3331 all -0.5132 1.8746 2.5283
+compact-TP 368 in 3.8551 peak 12.7461 low 16.8404 32 in 2.5761 all 1.4724 3.9489 4.6159
+compact-W 510 in 2.1977 peak 11.9525 low 16.018 32 in 0.917 all -0.2548 2.623 3.2815
+lean-WTP 1108 in 0.9445 peak 8.6104 low 12.5545 32 in -0.3375 all -1.0203 1.1873 1.8365
+lean-TP 490 in 3.6596 peak 12.0643 low 16.1338 32 in 2.3804 all 1.3858 3.7008 4.3662
+lean-W 618 in 1.7232 peak 11.3489 low 15.3925 32 in 0.442 all -0.6753 2.1838 2.8394
+restored-WTP 738 in 1.9967 peak 10.6783 low 14.6975 32 in 0.7158 all -0.2368 2.2712 2.9274
+restored-TP 283 in 3.9956 peak 13.2212 low 17.3327 32 in 2.7168 all 1.5347 4.1218 4.7899
+restored-W 455 in 2.4393 peak 12.2599 low 16.3365 32 in 1.1588 all -0.0406 2.8467 3.5066
+checked-WTP 728 in 2.0209 peak 10.7342 low 14.7554 32 in 0.7399 all -0.2183 2.2997 2.9561
+checked-TP 277 in 4.0022 peak 13.2547 low 17.3675 32 in 2.7234 all 1.5377 4.134 4.8021
+checked-W 451 in 2.4569 peak 12.2823 low 16.3597 32 in 1.1764 all -0.0251 2.863 3.523
+final-WTP 724 in 2.0253 peak 10.7565 low 14.7786 32 in 0.7443 all -0.2163 2.3078 2.9642
+final-TP 273 in 4.0066 peak 13.2771 low 17.3906 32 in 2.7278 all 1.5396 4.1421 4.8103
+final-W 451 in 2.4569 peak 12.2823 low 16.3597 32 in 1.1764 all -0.0251 2.863 3.523
+final tests 57 failure 0 errors 0 skips 0
+replay OK

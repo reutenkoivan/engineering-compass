@@ -1,0 +1,98 @@
+--- base/rules/code/groups-ordering.md
++++ 10/rules/code/groups-ordering.md
+@@ -20,9 +20,4 @@
+ input/contractual canonical order. Completion order requires a named streaming
+ contract and concrete consumer; execution and result order differ.
+
+-Let actual prerequisites and the governing contract determine when work can
+-start. If C consumes A while B is independent, C may start before B finishes
+-under the same resource and concurrency limits. C still waits when its scenario
+-also consumes B. Where timing informs the decision, compare the critical path
+-under equal limits. Preserve failure isolation and the result or publication
+-contract.
++Schedule by contract and prerequisites. Allow C after A while independent B runs, subject to the same resource and concurrency limits. Wait for B if C also depends on it. For timing decisions compare critical paths under equal limits. Preserve failure isolation and result or publication semantics.
+--- base/rules/operations/observability.md
++++ 32/rules/operations/observability.md
+@@ -2,13 +2,7 @@
+
+ ## Actionable alerts
+
+-**Default:** page for a sustained user symptom or predictable material impact
+-that calls for immediate action. Set the scope, threshold, duration, intended
+-receiver and delivery window. Define the behavior for sparse or missing data
+-when it changes the decision. Give the receiver the first check and escalation
+-path. Observe a test crossing the threshold reach the receiver in time. Use a
+-short spike, blocked route and late delivery to distinguish threshold behavior
+-from timely receipt. Exercise escalation without acknowledgement if promised.
++**Default:** page for sustained user symptoms or predictable material impact requiring immediate action. Specify scope, threshold, duration, recipient, delivery window and relevant sparse/missing-data policy. Provide first check and escalation path. Test timely receipt on breach against spikes, blocked routes and late delivery. Test unacknowledged escalation if promised.
+
+ A late export can cross a symptom threshold while the effect is still unknown.
+ Track the symptom separately from the confirmed failure count and from any
+@@ -16,11 +10,7 @@
+
+ ## Aggregate metrics
+
+-**Default:** keep metric dimensions bounded and useful for the required
+-operating questions. Agree the series budget, time window and owner. Prefer
+-dimensions such as a route template, status class or known provider. Use request
+-identifiers for correlation in logs or traces. Observe a distribution when
+-tail latency matters.
++**Default:** bound metric cardinality by operational need. Agree on series budget, window and owner. Prefer route templates, status classes or known providers. Correlate request IDs in logs/traces. Measure distributions for tail latency.
+
+ Exercise varied traffic and unexpected dimension values. At the metrics store,
+ verify the number of series in the agreed window and that needed queries still
+--- base/rules/tooling/ci-hooks.md
++++ 59/rules/tooling/ci-hooks.md
+@@ -11,8 +11,4 @@
+ their canonical owners and verify the affected native selection. Classify any
+ change to the required evidence or evaluation of its sufficiency.
+
+-Scope permissions/credentials to need; follow toolchain version owners. Third-party
+-GitHub Actions use audited full commit SHAs with readable version explanation; persist
+-checkout credentials only for actual need. Other platforms use supported equivalents.
+-Hosted labels may roll; retain actual environment identity when runner software affects
+-the claim.
++Scope permissions and credentials by least privilege. Follow toolchain version owners. Pin third-party GitHub Actions to audited full commit SHAs. Explain each version clearly. Persist checkout credentials only as needed. Use supported platform equivalents. Record actual runner environment identity when its software affects proof.
+--- base/rules/ui/composition.md
++++ 70/rules/ui/composition.md
+@@ -29,20 +29,11 @@
+ composition supplies them. Classify changes to frontend file structure or
+ framework entry placement when composition affects those boundaries.
+
+-When a request changes, keep visible data, status and actions tied to the
+-same known identity. If results for A remain visible while B loads, identify
+-them as A and make any allowed action explicitly target A. Otherwise make
+-that action unavailable. A late response for A cannot replace the accepted B.
++Bind visible data, status and actions to one known request identity. If A remains visible while B loads, label it as A. Explicitly target A or disable the action. Prevent late A responses from replacing accepted B.
+
+ ### Widgets and Pages
+
+-**Invariant:** design a widget as a module: bounded problem, invariants, narrow
+-interface, encapsulated implementation and composition. Independent subproblems
+-define inner owners, not consumer count. State belongs to its invariant owner;
+-created resources to their composition. Widget-owned state stays private; state
+-owned elsewhere arrives through narrow inputs/actions. Shared guarantees need
+-their actual coordination owner rather than automatically moving to Page/global
+-state. Keep orchestration and controlled rendering distinct inside widgets.
++**Invariant:** encapsulate each widget’s problem, invariants, composition and implementation behind a narrow interface. Split by independent subproblem. Keep local state private with its invariant owner and resources with their creator. Pass external state through narrow inputs/actions. Coordinate shared guarantees at their actual owner. Separate orchestration from controlled rendering.
+
+ Selection, draft, availability, and operation outcome are semantic UI state even
+ within one widget. Proximity to markup, variable name, or short lifetime does not
+--- base/rules/behavior/checks.md
++++ 02/rules/behavior/checks.md
+@@ -11,13 +11,9 @@
+ Use the [Scenario Markdown grammar](scenarios.md#markdown-grammar) and these
+ criteria for the canonical definition.
+
+-**Default:** place a Check in the narrowest category that expresses its complete
+-guarantee. A state result belongs to that State; a guarantee shared by branches
+-belongs to their nearest common ancestor, possibly the Scenario root.
++**Default:** place each Check in the narrowest category covering its guarantee. Use the State for local results or the lowest common ancestor (possibly the Scenario root) across branches.
+
+-**Invariant:** category is the definition's address, not an inferred execution
+-path. `Guarantee` states the property or references a specific fact at its owner.
+-It does not duplicate the whole contract, setup, observation mechanism, or oracle.
++**Invariant:** use the category as definition address only. In `Guarantee`, state the property or cite its exact source. Omit contract copies, setup, observation and oracle.
+ **Contextual choice:** use `At: [[scenario-id/state-id]]` for a property at a state,
+ or `Paths` containing explicit Entry/Target pairs for a path/transition guarantee.
+ List all covered semantic paths for a shared guarantee. Add `Conditions` when

@@ -1,0 +1,30 @@
+Routed requests: 420 input tokens: 18026787
+Direct requests: 42 input tokens: 582211
+Verified all checksums, all 342 active threads and 462 answers.
+1 force entry n 30 sum correct/SKILL/target/ordered/plus two/zero commands 30 30 29 26 1 0 triples same rules/same shape/any ordered/all ordered 8 6 10 7 Counter({'none': 26, 'recursive': 4})
+1 force transfer n 30 sum correct/SKILL/target/ordered/plus two/zero commands 30 30 30 0 0 0 triples same rules/same shape/any ordered/all ordered 8 6 0 0 Counter({'target-first': 30})
+1 hint entry n 30 sum correct/SKILL/target/ordered/plus two/zero commands 30 0 0 0 0 29 triples same rules/same shape/any ordered/all ordered 10 9 0 0 Counter({'none': 29, 'recursive': 1})
+1 hint transfer n 30 sum correct/SKILL/target/ordered/plus two/zero commands 30 2 7 0 0 23 triples same rules/same shape/any ordered/all ordered 9 8 0 0 Counter({'none': 23, 'target-first': 7})
+2 force transfer n 30 sum correct/SKILL/target/ordered/plus two/zero commands 30 30 30 28 3 0 triples same rules/same shape/any ordered/all ordered 6 3 10 8 Counter({'none': 28, 'recursive': 1, 'filtered-map': 1})
+2 hint transfer n 30 sum correct/SKILL/target/ordered/plus two/zero commands 30 3 1 1 0 26 triples same rules/same shape/any ordered/all ordered 8 8 1 0 Counter({'none': 28, 'filtered-map': 1, 'recursive': 1})
+4 force entry n 30 sum correct/SKILL/target/ordered/plus two/zero commands 30 30 30 27 0 0 triples same rules/same shape/any ordered/all ordered 9 8 10 7 Counter({'none': 27, 'recursive': 3})
+4 force transfer n 30 sum correct/SKILL/target/ordered/plus two/zero commands 30 30 30 28 2 0 triples same rules/same shape/any ordered/all ordered 5 4 10 8 Counter({'none': 28, 'recursive': 2})
+4 hint entry n 30 sum correct/SKILL/target/ordered/plus two/zero commands 30 0 0 0 0 30 triples same rules/same shape/any ordered/all ordered 10 10 0 0 Counter({'none': 30})
+4 hint transfer n 30 sum correct/SKILL/target/ordered/plus two/zero commands 28 2 1 1 1 27 triples same rules/same shape/any ordered/all ordered 9 8 1 0 Counter({'none': 28, 'recursive': 2})
+issues Counter({'none': 247, 'target-first': 37, 'recursive': 14, 'filtered-map': 2}) flags 2863
+02 ordered 11 other rules Counter()
+10 ordered 12 other rules Counter()
+32 ordered 11 other rules Counter({'rules/integrations.md': 1, 'rules/integrations/effects.md': 1})
+59 ordered 10 other rules Counter({'rules/tooling/toolchain-installation.md': 12, 'rules/tooling/configuration.md': 2})
+70 ordered 11 other rules Counter({'rules/ui/state-transition-maps.md': 5, 'rules/code.md': 5, 'rules/code/state-values.md': 2, 'rules/ui/platform-interaction.md': 1})
+4/32f1/A/2 4/32f2/A/2 identical command/hash prefix 2 inputs 93160 125458
+4/70f1/A/2 4/70f3/A/2 identical command/hash prefix 3 inputs 97222 94402
+4/70f1/A/2 4/70f2/A/2 identical command/hash prefix 4 inputs 97222 96590
+4/59f1/A/2 4/59f3/A/2 identical command/hash prefix 4 inputs 94527 94732
+force A,C,delta 3150303 3090377 -59926
+hint A,C,delta 658266 738401 80135
+flag ['02f1', '70f2', '59f3', '32f3'] cost A 865108 C-A -45189
+other ['10f1', '70f1', '32f2', '59f2', '70f3'] cost A 1058906 C-A -14323
+matched ['32f1', '59f1', '02f2', '10f2', '02f3', '10f3'] cost A 1226289 C-A -414
+wrong ['4/02h2/B/2', '4/02h3/A/2']
+S4 hint 02 delta [('02h1', 35690), ('02h2', -1), ('02h3', 44461)]

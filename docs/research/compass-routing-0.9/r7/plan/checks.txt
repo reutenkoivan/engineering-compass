@@ -1,0 +1,7 @@
+m1 8af3e523ae30430552ed97f1501c49cef1fc03883a85923729ba4725d3e0b951 315
+m4 768bafb3cb746fdb3256d36d3b7d871df86756899a9721d2f5bda3db411e8797 327
+A/F with rev9 284/284, K and F maps pinned. 1 K/F difference
+41 planned slots, 18/18 A/F, 3 K + 2 A calibration. All keys and prompt hashes match R3.
+Reserve table 48 groups match 192 assignments, minimum stress margin in profile 5
+Resource illustrations reconciled with R3, R6 and R4
+Links on plan + dispositions verified. Files only. No model sessions.

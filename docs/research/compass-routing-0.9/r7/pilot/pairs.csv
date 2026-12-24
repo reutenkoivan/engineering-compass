@@ -1,0 +1,6 @@
+﻿condition,block,comparison,reference,F,content,format,route,joint,both_complete,same_set,same_groups,input_delta,peak_delta,uncached_delta
+force_32+,1,F/A,R7-03,R7-05,both,both,neither,neither,True,False,False,8398,2990,2990
+force_32+,1,F/K,R7-04,R7-05,both,both,neither,neither,True,False,False,-2435,-544,-544
+force_32+,2,F/K,R7-07,R7-08,both,both,neither,neither,True,False,False,-17081,-437,-440
+force_32+,3,F/A,R7-09,R7-11,both,both,F only,F only,True,False,False,-4701,-2044,-2044
+force_32+,3,F/K,R7-10,R7-11,both,both,F only,F only,False,False,False,-4265,-251,-251

@@ -1,0 +1,19 @@
+{
+ "status": "conditional",
+ "spent": [
+  2,
+  3
+ ],
+ "eligible": [
+  "R8-10",
+  "R8-14",
+  "R8-24"
+ ],
+ "remaining": [],
+ "placements": 1,
+ "worst": {
+  "margin_input": 14957,
+  "margin_peak": 4465,
+  "stress_peak": 4387
+ }
+}

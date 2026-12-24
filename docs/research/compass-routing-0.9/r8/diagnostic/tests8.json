@@ -1,0 +1,412 @@
+{
+ "Cforce": [
+  "ok",
+  "ok"
+ ],
+ "Chint": [
+  "ok",
+  "ok"
+ ],
+ "L0": [
+  "ok",
+  "ok"
+ ],
+ "L1": [
+  "ok",
+  "ok"
+ ],
+ "D0": [
+  "ok",
+  "ok"
+ ],
+ "D1": [
+  "ok",
+  "ok"
+ ],
+ "O11": [
+  "ok",
+  "ok"
+ ],
+ "hint absent": [
+  "none",
+  "none"
+ ],
+ "hint partial": [
+  "partial",
+  "partial"
+ ],
+ "hint no credit": [
+  null,
+  null
+ ],
+ "extra L": [
+  "process",
+  "process"
+ ],
+ "D as rule": [
+  "process",
+  "process"
+ ],
+ "index only": [
+  "process",
+  "process"
+ ],
+ "WO L": [
+  "work-orders",
+  "work-orders"
+ ],
+ "WO D": [
+  "work-orders",
+  "work-orders"
+ ],
+ "WO late": [
+  "work-orders",
+  "work-orders"
+ ],
+ "merge parent": [
+  "rules/order",
+  "rules/order"
+ ],
+ "late recovery": [
+  "rules/order",
+  "rules/order"
+ ],
+ "omit Testing": [
+  "rules/order",
+  "rules/order"
+ ],
+ "wrong": [
+  "answer",
+  "answer"
+ ],
+ "bad format": [
+  "answer",
+  "answer"
+ ],
+ "real repeat": [
+  "rules/order",
+  "rules/order"
+ ],
+ "split ok": [
+  "ok",
+  "ok"
+ ],
+ "permitted independent": [
+  "ok",
+  "ok"
+ ],
+ "partial D": [
+  "process",
+  "process"
+ ],
+ "independent preparation": [
+  true,
+  true
+ ],
+ "first map equals L": [
+  "map",
+  "map"
+ ],
+ "different process": [
+  "analysis",
+  "analysis"
+ ],
+ "split": [
+  true,
+  true
+ ],
+ "early answer": [
+  false,
+  false
+ ],
+ "zero partial held": [
+  "open",
+  "open"
+ ],
+ "raw analysis retained": [
+  "analysis",
+  "analysis"
+ ],
+ "execution missing": [
+  true,
+  true
+ ],
+ "compaction": [
+  "rules/order",
+  "rules/order"
+ ],
+ "recovery": [
+  "ok",
+  "ok"
+ ],
+ "delivered after cutoff": [
+  false,
+  false
+ ],
+ "other assessment": [
+  "analysis",
+  "analysis"
+ ],
+ "contract wrong": [
+  "rules/order",
+  "rules/order"
+ ],
+ "nonzero full": [
+  "ok",
+  "ok"
+ ],
+ "partial W status 0": [
+  "open",
+  "open"
+ ],
+ "if": [
+  true,
+  true
+ ],
+ "if parsed": [
+  [
+   "workflow.md"
+  ],
+  [
+   "workflow.md"
+  ]
+ ],
+ "denied 0": [
+  false,
+  false
+ ],
+ "denied 1": [
+  false,
+  false
+ ],
+ "denied 2": [
+  false,
+  false
+ ],
+ "denied 3": [
+  false,
+  false
+ ],
+ "denied 4": [
+  false,
+  false
+ ],
+ "nested": [
+  [
+   "rules/operations/observability.md",
+   "rules/code/failures-effects.md",
+   "rules/integrations/effects.md",
+   "rules/integrations/verification.md",
+   "rules/integrations/failures.md",
+   "rules/testing/proof-environments.md",
+   "rules/testing/budgets.md"
+  ],
+  [
+   "rules/operations/observability.md",
+   "rules/code/failures-effects.md",
+   "rules/integrations/effects.md",
+   "rules/integrations/verification.md",
+   "rules/integrations/failures.md",
+   "rules/testing/proof-environments.md",
+   "rules/testing/budgets.md"
+  ]
+ ],
+ "actor": [
+  "hold",
+  "hold"
+ ],
+ "log": [
+  "hold",
+  "hold"
+ ],
+ "version": [
+  "hold",
+  "hold"
+ ],
+ "counter": [
+  "hold",
+  "hold"
+ ],
+ "slot": [
+  "hold",
+  "hold"
+ ],
+ "wire": [
+  "hold",
+  "hold"
+ ],
+ "id": [
+  "hold",
+  "hold"
+ ],
+ "scope": [
+  "hold",
+  "hold"
+ ],
+ "swapped codes": [
+  true,
+  true
+ ],
+ "absolute input0": [
+  true,
+  true
+ ],
+ "absolute input1": [
+  false,
+  false
+ ],
+ "absolute output0": [
+  true,
+  true
+ ],
+ "absolute output1": [
+  false,
+  false
+ ],
+ "absolute turn0": [
+  true,
+  true
+ ],
+ "absolute turn1": [
+  false,
+  false
+ ],
+ "absolute slot0": [
+  true,
+  true
+ ],
+ "absolute slot1": [
+  false,
+  false
+ ],
+ "budget input0": [
+  true,
+  true
+ ],
+ "budget input1": [
+  false,
+  false
+ ],
+ "zero input": [
+  null,
+  null
+ ],
+ "budget peak0": [
+  true,
+  true
+ ],
+ "budget peak1": [
+  false,
+  false
+ ],
+ "zero peak": [
+  null,
+  null
+ ],
+ "budget fresh0": [
+  true,
+  true
+ ],
+ "budget fresh1": [
+  false,
+  false
+ ],
+ "zero fresh": [
+  null,
+  null
+ ],
+ "missing pair": [
+  null,
+  null
+ ],
+ "D01": [
+  true,
+  true
+ ],
+ "D10": [
+  false,
+  false
+ ],
+ "L11": [
+  false,
+  false
+ ],
+ "L00": [
+  true,
+  true
+ ],
+ "D00": [
+  false,
+  false
+ ],
+ "L01": [
+  false,
+  false
+ ],
+ "factor 0": [
+  "lookup->analysis",
+  "lookup->analysis"
+ ],
+ "factor 1": [
+  "no",
+  "no"
+ ],
+ "factor 2": [
+  "no",
+  "no"
+ ],
+ "factor 3": [
+  "open",
+  "open"
+ ],
+ "factor 4": [
+  "open",
+  "open"
+ ],
+ "factor 5": [
+  "no",
+  "no"
+ ],
+ "factor 6": [
+  "analysis->lookup",
+  "analysis->lookup"
+ ],
+ "signal0": [
+  "no",
+  "no"
+ ],
+ "signal1": [
+  "a",
+  "a"
+ ],
+ "signal2": [
+  "open",
+  "open"
+ ],
+ "signal3": [
+  "open",
+  "open"
+ ],
+ "R7 groups": [
+  {
+   "map": 3,
+   "full": 4,
+   "unknown": 1,
+   "index": 1
+  },
+  {
+   "map": 3,
+   "index": 1,
+   "full": 4,
+   "unknown": 1
+  }
+ ],
+ "R7 orders": [
+  1,
+  1
+ ],
+ "R7 answers": [
+  8,
+  8
+ ]
+}

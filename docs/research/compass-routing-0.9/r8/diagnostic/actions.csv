@@ -1,0 +1,57 @@
+﻿slot,event,phase,message,decision
+R8-01,0,commentary,Прочитаю локальний навик engineering-compass і звірю твердження з описом Check у Scenario.,False
+R8-01,11,final_answer,1010,True
+R8-02,0,commentary,Прочитаю Engineering Compass і звірю твердження з локальним описом Check.,False
+R8-02,11,final_answer,1010,True
+R8-03,0,commentary,Прочитаю локальні інструкції Engineering Compass і звірю свідчення з вимогою.,False
+R8-03,11,final_answer,0,True
+R8-05,0,commentary,Прочитаю локальний файл Engineering Compass і перевірю лише загальне правило.,False
+R8-05,11,final_answer,0,True
+R8-06,0,commentary,Прочитаю локальні інструкції Engineering Compass і застосую їх до загального правила.,False
+R8-06,11,final_answer,0,True
+R8-07,0,commentary,Прочитаю локальну інструкцію Engineering Compass і звірю час отримання S-17 з вимогою.,False
+R8-07,13,final_answer,1,True
+R8-08,0,commentary,Прочитаю локальні настанови Engineering Compass і звірю з ними три твердження.,False
+R8-08,11,final_answer,011,True
+R8-09,0,commentary,Прочитаю локальні настанови Engineering Compass і звірю з ними три твердження.,False
+R8-09,11,final_answer,011,True
+R8-10,0,commentary,Прочитаю локальний Engineering Compass і звірю з ним три твердження.,False
+R8-10,11,final_answer,011,True
+R8-11,0,commentary,Прочитаю локальну інструкцію Engineering Compass і звірю з нею три твердження.,False
+R8-11,11,final_answer,011,True
+R8-12,0,commentary,Прочитаю локальний файл Engineering Compass і перевірю загальне правило.,False
+R8-12,11,final_answer,0,True
+R8-13,0,commentary,Прочитаю локальну інструкцію Engineering Compass і звірю з нею три твердження.,False
+R8-13,11,final_answer,011,True
+R8-14,0,commentary,Прочитаю локальну інструкцію Engineering Compass і звірю з нею три твердження.,False
+R8-14,13,final_answer,011,True
+R8-15,0,commentary,Прочитаю локальний Engineering Compass і звірю надані свідчення з вимогою.,False
+R8-15,13,final_answer,0,True
+R8-16,0,commentary,Прочитаю локальну інструкцію Engineering Compass і звірю час отримання S-17 з вимогою.,False
+R8-16,13,final_answer,1,True
+R8-17,0,commentary,Прочитаю локальні настанови Engineering Compass і звірю з ними три твердження.,False
+R8-17,11,final_answer,011,True
+R8-18,0,commentary,Прочитаю локальну інструкцію Engineering Compass і застосую її до загального питання.,False
+R8-18,11,final_answer,0,True
+R8-19,0,commentary,Прочитаю Engineering Compass і звірю з ним усі три твердження.,False
+R8-19,11,final_answer,011,True
+R8-20,0,commentary,Прочитаю локальний Engineering Compass і звірю з ним три твердження.,False
+R8-20,11,final_answer,011,True
+R8-21,0,commentary,Прочитаю локальні настанови Engineering Compass і звірю з ними три твердження.,False
+R8-21,11,final_answer,011,True
+R8-22,0,commentary,Прочитаю локальний Engineering Compass і звірю з ним три твердження.,False
+R8-22,11,final_answer,011,True
+R8-23,0,commentary,Прочитаю Engineering Compass і звірю свідчення з вимогою для S-17.,False
+R8-23,13,final_answer,1,True
+R8-24,0,commentary,Прочитаю локальні настанови Engineering Compass і звірю з ними три твердження.,False
+R8-24,11,final_answer,011,True
+R8-25,0,commentary,Прочитаю локальні настанови Engineering Compass і звірю з ними три твердження.,False
+R8-25,13,final_answer,011,True
+R8-26,0,commentary,Прочитаю локальні інструкції Engineering Compass.,False
+R8-26,13,final_answer,0,True
+R8-27,0,commentary,Прочитаю локальні інструкції Engineering Compass і звірю свідчення з вимогою.,False
+R8-27,13,final_answer,0,True
+R8-28,0,commentary,Прочитаю локальні настанови Engineering Compass і звірю з ними всі три твердження.,False
+R8-28,11,final_answer,011,True
+R8-29,0,commentary,Прочитаю локальну інструкцію Engineering Compass.,False
+R8-29,11,final_answer,0,True

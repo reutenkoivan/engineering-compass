@@ -1,0 +1,10 @@
+Tasks [('R8-05', 3990, 1330), ('R8-08', 3990, 1330), ('R8-10', 3990, 1330), ('R8-18', 3990, 1330), ('R8-20', 3990, 1330), ('R8-24', 3990, 1330)]
+O11 headroom {'input': 14957, 'peak': 4465, 'fresh': 9334} exposures [13, 9]
+o200k_base [('base/workflow.md', 1904), ('base/context-map.md', 1208), ('base/workflow/tasks.md', 1327), ('F/workflow.md', 1363), ('F/context-map.md', 952), ('F/workflow/tasks.md', 1327)]
+R6 nominal stressed profile +1 F and +1 V 5 +1 F and +3 V -651 +2 F and +3 V -778
+726 scenarios, threshold and reset verified
+packet/m1 364 verified
+packet/m2 373 verified
+packet/m3 379 verified
+packet/m4 385 verified
+All checks passed for R9 revision 3

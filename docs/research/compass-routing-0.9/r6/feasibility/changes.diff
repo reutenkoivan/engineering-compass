@@ -1,0 +1,299 @@
+--- verified/workflow.md
++++ r6/workflow.md
+@@ -1,32 +1,32 @@
+ # Workflow
+
+-Coordinate outstanding outcomes, authority and delivery on requests, changes, returns and resumptions. Executors own subject decisions/artifacts. Stay within assigned phases. Only explicit coordination assignments permit nested routes.
++Coordinate outstanding outcomes, authority and delivery across requests, changes, returns and resumptions. Executors own subject decisions/artifacts within assigned phases. Nested routes require explicit coordination assignment.
+
+ ## Entry checks
+
+-Coordinators take smallest applicable route. Reuse this executor's complete current texts. Await each read.
++Coordinators take smallest applicable route. Reuse own full current texts. Await each read.
+
+-- Enforce prohibitions immediately. Confirm endpoint and explicit authority before promising changes, announcements included. For ambiguity or authority determination/revision (feedback, new orders, partial answers, withdrawals included), finish [Work orders](workflow/coordinator/work-orders.md) after Workflow before dependent replies, choices or consent requests. Skip this read for simple lookup/status without new action.
+-- Unambiguous lookup/status alone uses the narrow source. Reconcile returns/interruptions via Resumption. Duplicate checks can stop there.
++- Enforce prohibitions immediately. Confirm endpoint and explicit authority before promising changes, announcements included. For ambiguity or authority determination/revision (including feedback, new orders, partial answers, withdrawals) finish [Work orders](workflow/coordinator/work-orders.md) after Workflow before dependent replies/choices/consent requests. Skip for simple lookup/status without new action.
++- Unambiguous lookup/status alone uses narrow source. Reconcile returns/interruptions via Resumption. Duplicate checks may stop there.
+ - Before any new result including advice, supplied-fact analysis or drafting questions even without edits/delegation, fully read [Execution](workflow/coordinator/execution.md), [Principles](principles.md) and [Context Map](context-map.md). Include task index in this batch for specialized results. Finish before selected contract.
+-- Even for lookups, partial reads or recursive searches, finish map before applicable top-level rules and those before selected children in a later call.
++- Even for lookups, partial reads or recursive searches finish map before applicable top-level rules, then selected children in a later call.
+
+ ## Choose the next action
+
+-1. Parse entire message into facts, questions, answers, approvals, changes, cancellations and instructions. Before opening work match source, original message, revision and part to orders. Keep explicitly separate identical orders distinct. Resume redelivery at confirmed state. Never replay closed actions or restore old permission. Resolve or clarify uncertain identity before dependent effects. Apply restrictions and changed inputs before advancing.
+-2. For events, interruptions or continuing work finish [Resumption](workflow/coordinator/resumption.md). Compare all known applicable claims including incoming reports. Report conflicts. Reconciliation alone grants no continuation. Settled facts/status may return from narrow source. Rule lookup requires [Context Map](context-map.md) and actual owner. End lookup at answer.
++1. Parse whole message into facts, questions, answers, approvals, changes, cancellations and instructions. Before work match source, original message, revision and part to orders. Keep explicitly separate identical orders distinct. Resume redelivery at confirmed state. Never replay closed actions or restore old permission. Resolve or clarify uncertain identity before dependent effects. Apply restrictions and changed inputs before advancing.
++2. For events, interruptions or continuation finish [Resumption](workflow/coordinator/resumption.md). Compare all known applicable claims including incoming reports. Report conflicts. Reconciliation alone grants no continuation. Settled facts/status may return from narrow source. Rule lookup requires [Context Map](context-map.md) and actual owner. Stop at answer.
+ 3. Distinguish goal, endpoint, subject, consumer, criterion, scope, revision, source and authority. Trace backward to nearest missing prerequisite. Reuse matching accepted results, resume live work or start needed work. Share compatible prerequisites, register consumers separately, drop cancelled links. Reopen only affected conditions. Material changes reopen earliest affected decision and dependents. Obtain impact assessment for unclear reach.
+-4. Respect dependencies, explicit priorities and resources. Advance compatible independent branches, oldest ready peer first. Serialize potential conflicts unless owner confirms compatibility. Recheck shared basis between changes. Resolve material order ambiguity before acting. Apply procedures below before steps, waits or acceptance.
+-5. Reconcile new inputs from step 1. Keep per goal accepted result, active attempt, concrete resumption condition or inaction reason. Continue while authorized steps help. Report supported results and exact limits.
++4. Respect dependencies, explicit priorities and resources. Advance compatible independent branches oldest ready peer first. Serialize potential conflicts unless owner confirms compatibility. Recheck shared basis between changes. Resolve material order ambiguity before acting. Apply procedures below before steps, waits or acceptance.
++5. Reconcile new inputs from step 1. Track per goal accepted result, active attempt, concrete resumption condition or inaction reason. Continue useful authorized work. Report supported results and exact limits.
+
+-Check dependencies for cycles before adding. Try independent evidence or permitted alternatives. Show blocked chain and possible exits for loops. Recurring corrections require owner-identified changed basis, viable different method or new observation. Renumbering proves nothing. Stop exhausted paths. Await only possible events, otherwise report unmet condition and undone work. Continue unrelated work.
++Check cycles before adding dependencies. Try independent evidence or permitted alternatives. Show blocked chain and possible exits for loops. Recurring corrections require owner-identified changed basis, viable different method or new observation. Renumbering proves nothing. Stop exhausted paths. Await only possible events, otherwise report unmet conditions and undone work. Continue unrelated work.
+
+ ## Task index
+
+-Read [Task index](workflow/tasks.md) fully to find a contract for execution or lookup. Match output, claim, scope, consumer and basis regardless of order/directory. Check known opening conditions before execution. Read current contract fully before resolving requirements. Keep future contracts closed. Requested lookup ignores execution readiness. Defined authorized local action with sufficient verification needs no search absent specialized result. Generic routes retain applicable prerequisites.
++Read [Task index](workflow/tasks.md) fully to find execution or lookup contracts. Match output, claim, scope, consumer and basis regardless of order/directory. Check known opening conditions before execution. Read current contract fully before resolving requirements. Keep future contracts closed. Requested lookup ignores execution readiness. Defined authorized local action with sufficient verification needs no search absent specialized result. Generic routes retain applicable prerequisites.
+
+-Apply equally to UI, code, research and documentation. Isolated edits may end at checked correction. Larger UI changes require identifying missing behavior, state coverage, timing, priorities, attention, visual decisions and evidence. Reuse equivalents. Add only necessities including operator input for unresolved intent. Recheck affected dependencies each iteration. Assess final UI impact on shared decisions. If material offer new system/variant. Record only with explicit matching approval and write authority. Distinguish local decisions, preferences and shared approval. Participant comparisons require participant observations. Supplied visuals alone can support factual comparison. Obtain only requested missing drafts first. Separate edits, repeated comparison and decision. For missing facts consult available sources before asking. Interview for understanding, request decisions for consent.
+-Respect applicable formal visual stage inputs and participant decisions. Before seeking visual approval confirm exact-revision UI evidence, obtaining only missing required checks first. Request only outstanding decisions. Require reconciliation of affected canonical guarantees and proof before dependent implementation.
++Cover UI, code, research and docs equally. Isolated edits may end at checked correction. For larger UI changes identify missing behavior, state coverage, timing, priorities, attention, visual decisions and evidence. Reuse equivalents. Add only necessities including operator input for unresolved intent. Recheck affected dependencies each iteration. Assess final UI impact on shared decisions. If material offer new system/variant. Record only with explicit matching approval and write authority. Distinguish local decisions, preferences and shared approval. Participant comparisons require participant observations. Supplied visuals can suffice for factual comparison. Obtain only requested missing drafts first. Separate edits, repeated comparison and decision. Consult sources before asking for facts. Interview for understanding, request decisions for consent.
++Respect applicable formal visual stage inputs and participant decisions. Before visual approval requests confirm exact-revision UI evidence, obtaining only missing required checks first. Request only outstanding decisions. Reconcile affected canonical guarantees and proof before dependent implementation.
+
+ For consequential design alternatives sharing approved basis obtain independent proposals against common criteria before shared comparison. Preserve applicable Product stages and approval boundaries through business, architecture, cross-cutting coverage, implementation and change review. Confirm independent reviewer availability before dependent review. Packet-only requests end at delivery. If required reviewer unavailable prepare transferable packet, register outstanding review and continue eligible work. Evidence assessment can expose gaps without enabling dependent action. Reconcile unknown effects before retrying.
+
+@@ -34,12 +34,12 @@
+
+ Beyond lookup read [Principles](principles.md) before applying engineering policy. Use [Context Map](context-map.md) for complete applicable owners before children. Apply project precedence. Reassess new consequences at nearest owner. Reserve comprehensive traversal for explicit Setup.
+
+-Read applicable procedures fully.
++Read applicable procedures fully. Reuse own complete current texts.
+
+ - [Execution](workflow/coordinator/execution.md) before preparing local/delegated action including [executor selection](workflow/coordinator/execution.md#select-an-executor), registering waits or [accepting results](workflow/coordinator/execution.md#accept-results-and-resume).
+-- [Resumption](workflow/coordinator/resumption.md) before waits/deferred-return dispatch, for event reconciliation or invocation recovery. Duplicate check alone needs only this and record.
+-- Parent reads [Isolated rounds](workflow/coordinator/isolated-rounds.md) after identifying prerequisites before starting/continuing **The Sharpening Loop**. Pass order's stream requirement. For all results including local/nested, trigger on new open-choice recommendations, criteria-based reviews or separate evidence assessments required for material readiness of identified dependent actions. Use exact guarantee, proof criterion and dependency condition. Possible action mentions, ordinary verification, factual comparison, producing variants, drafts, participant choices or packets alone need no loop. Review includes its evidence assessment. Reuse sufficient accepted assessments. Branches never organize loops.
++- [Resumption](workflow/coordinator/resumption.md) before waits/deferred-return dispatch, for events or invocation recovery. Duplicate checks need only this and record.
++- Once prerequisites identified parent reads [Isolated rounds](workflow/coordinator/isolated-rounds.md) before starting/resuming **The Sharpening Loop**. Pass order’s stream requirement. Trigger even locally or nested for new open-choice recommendations, criteria-based reviews or separate evidence assessments required for material readiness of identified dependent actions. Use exact guarantee, proof criterion and dependency condition. Action mentions, ordinary verification, factual comparison, producing variants, drafts, participant choices or packets alone need no loop. Reviews include their evidence assessments. Reuse sufficient accepted assessments. Branches never organize loops.
+
+ ## Present the route
+
+-Apply project format. Before first component read [operator interface](workflow/ui.md) fully then selected component. Show progress graph once ready before continuing for multi-step/branched work, transitions, blocked requested actions and graph requests. Use scenario comparison when a verdict depends on varying the same input. Use applicable interview, decision, wait, revision, handoff or result component. Narrow status, lookup or fixed comparison may use plain text.
++Apply project format. Before first component fully read [operator interface](workflow/ui.md) then selected component. Show progress graph once ready before continuing for multi-step/branched work, transitions, blocked requested actions and graph requests. Use scenario comparison for verdicts depending on varying one input. Use applicable interview, decision, wait, revision, handoff or result component. Allow plain text for narrow status, lookup or fixed comparison.
+--- verified/rules/testing.md
++++ r6/rules/testing.md
+@@ -1,28 +1,28 @@
+ # Testing rules
+
+-Plan sufficient proof and limits by guarantee and distinguishing defect. Test counts alone cannot establish sufficiency.
++Plan sufficient proof and limits per guarantee and distinguishing defect. Test counts alone cannot suffice.
+
+ ## Select complete owners
+
+-Read all applicable owners fully. Refine Testing only. Keep local and other applicable rules. Resolve unknowns at narrow owner before skipping. Reclassify new consequences.
+-Plans needing observations, production boundaries or environments require Proof and environments. Select other Testing routes for current decisions only. Name later Test authoring and evidence maintenance as prerequisites.
++Fully read all applicable owners. Retain local and other rules. Resolve unknowns at narrow owner before skipping. Reclassify new consequences.
++Plans needing observations, production boundaries or environments require Proof and environments. Select other rows for current decisions only. Name later Test authoring and evidence maintenance as prerequisites.
+
+ |Owner|Trigger|Alone insufficient|
+ |---|---|---|
+ |[Test intent](testing/test-intent.md)|Author/change any Test, even title. Defines five dimensions and recovery from existing facts|Plan names proof, defers authoring|
+-|[Test identity](testing/identity.md)|Test marker, title, ID block, grouping reference or full Test identity recovery|Body edit preserving identity|
+-|[Declaration discovery](testing/declaration-discovery.md)|Test placement, declaration hierarchy, source/native collection or filtering, title edit affecting native lookup, Test declaration recovery|Content edit preserving organization and selection|
+-|[Proof and environments](testing/proof-environments.md)|Standalone/integrated proof plans, separating guarantees, seam, oracle, assertions, observations, interaction proof, Test preparation sufficiency or evaluating evidence sufficiency, environment/support claims|Human-only title with five dimensions unchanged. Locator replacement preserving semantic observation, readiness and proof sufficiency|
++|[Test identity](testing/identity.md)|Test marker, title, ID block, grouping reference, full identity recovery|Body edit preserving identity|
++|[Declaration discovery](testing/declaration-discovery.md)|Test placement, declaration hierarchy, Test declaration recovery, source/native collection/filtering, titles affecting native lookup|Content edits preserving organization/selection|
++|[Proof and environments](testing/proof-environments.md)|Standalone/integrated proof plans, guarantee separation, seams, oracles, assertions, observations, interaction proof, sufficiency of Test preparation or evidence, environment/support claims|Human-only title preserving five dimensions. Locator replacement preserving semantic observation, readiness and proof sufficiency|
+ |[State preparation](testing/state-preparation.md)|Design Test entry/observation for materialized or internally traversed State/path|Unchanged preparation with known sufficient witness|
+ |[Cases](testing/cases.md)|Scenario Case inputs, controlled outcomes, independent expected data, representation, ownership|Native declaration shape alone|
+ |[Resources](testing/resources.md)|Test/fixture resources, lifecycle, isolation, support duties|Borrowed resource unchanged within contract|
+ |[Case declarations](testing/case-declarations.md)|Independent native declarations, authored case tables, bounded generation|Ordinary preparation preserving declaration structure|
+-|[Declaration evidence](testing/declarations-artifacts.md)|Propose/assess special type evidence or consumer type usability. Packed-entry claims also require Tooling’s Entries and delivery artifacts|Unchanged build or ordinary generated declarations present|
+-|[Representations](testing/representations.md)|Author/evaluate evidence for exact bytes/forms/identities, vector data/lists/loaders/expectations, visual snapshot baselines|Plan preservation of established fields, deferring exact expected representations and Test data to implementation|
+-|[Evidence lifecycle](testing/lifecycle.md)|Carrying out direct/causal Test changes, Scenario-tree changes, evidence replacement/removal or Todo/skip/gap decisions, or evaluating actual required-proof completeness|Transition plan identifying proof to supply or update later|
+-|[Budgets and delivery](testing/budgets.md)|Measurement method, threshold, outcome, accepted budget, budgeted delivery|Timing unrelated unchanged command outside evidence/budget work|
++|[Declaration evidence](testing/declarations-artifacts.md)|Special type evidence or consumer type usability proposals/assessments. Packed-entry claims also require Tooling’s Entries and delivery artifacts|Ordinary build or generated declarations alone|
++|[Representations](testing/representations.md)|Author/evaluate exact byte/form/identity evidence, vector data/lists/loaders/expectations or visual snapshot baselines|Plan preserving established fields, deferring exact expectations and Test data|
++|[Evidence lifecycle](testing/lifecycle.md)|Carrying out direct/causal Test changes, Scenario-tree changes, evidence replacement/removal, Todo/skip/gap decisions, assessing actual required-proof completeness|Transition plan identifying later proof work|
++|[Budgets and delivery](testing/budgets.md)|Measurement method/threshold, measurement outcome, accepted budget, budgeted delivery|Timing unrelated unchanged command outside evidence/budget work|
+ |[Selectors and Page Objects](testing/selectors-and-page-objects.md)|Selectors, test IDs, Page Object ownership or interaction interface|Unrelated UI consumer|
+ |[Stories and rendering](testing/stories-and-rendering.md)|Story responsibilities, projecting Cases into Stories, rendering configuration/support|Selector alone preserving Story and rendering|
+ |[Shared UI support boundaries](testing/ui-support.md)|UI support placement, import boundaries, entry exposure, separate builds/environments, native discovery|Internal locator/Story content preserving known shared boundaries|
+
+-Follow all consequences. New vector Tests need identity, authored inputs, independent proof and lifecycle. Changed state preparation needs proof sufficiency. Stories are not automatically evidence. Changing selectors used by Tests requires lifecycle. Add applicable proof/preparation for changed observation/readiness.
++Follow consequences. New vector Tests need identity, authored inputs, independent proof and lifecycle. Check proof sufficiency for changed state preparation. Stories aren't automatically evidence. Test selector changes require lifecycle plus applicable proof/preparation for changed observation/readiness.
+--- verified/rules/testing/proof-environments.md
++++ r6/rules/testing/proof-environments.md
+@@ -1,31 +1,31 @@
+ # Proof and environments
+
+-Classify changed/evaluated interaction, external effect and resource lifetime guarantees alongside required observations and environments. For each guarantee identify practical boundary, independent oracle, defect distinguished by observation and method/environment capable of producing it. Apply UI and Integration rules for specialized observations.
++Per guarantee identify practical boundary, independent oracle, defect, distinguishing observation and capable method/environment. Classify changed/evaluated interaction, external effect and resource lifetime guarantees alongside these. Apply UI/Integration rules for specialized observations.
+
+ ## Test boundary and seam
+
+ **Default:** one independently nameable guarantee per Test. Assertions may cover facets of one outcome, transition or inseparable causal sequence.
+-**Invariant:** independent failure reporting, filtering, retry, cleanup or state requires separate Tests despite setup cost. Another native Test is never a prerequisite. Organize files/nesting by responsibility regardless of assertion count.
++**Invariant:** separate Tests for independent failure reporting, filtering, retry, cleanup or state despite setup cost. Never depend on another native Test. Organize files/nesting by responsibility regardless of assertion count.
+
+-**Default:** choose highest sufficient practical production interface, possibly below application level. Inadequate higher seams or disproportionate cases justify focused seams. Caller-facing is module-relative, possibly private. Decompose real responsibilities regardless of consumer count.
++**Default:** choose highest sufficient practical production interface. Insufficient higher seams or disproportionate cases justify focused seams. Caller-facing is module-relative, possibly private. Decompose real responsibilities regardless of consumer count.
+ **Invariant:** forbid public exports, private field access, testing handles or injection solely for internal visibility. Public-package claims require supported specifiers and exclude source aliases. Remove lower evidence only if replacement preserves all relevant guarantees, conditions, environments and distinguishing regressions. Matching IDs, longer paths and passing runs cannot suffice.
+
+ ## Oracles and interactions
+
+-**Invariant:** author expected values, relations and thresholds independently of the subject's algorithm, serializer or predicate. An oracle repeating business logic needs authored cases/Vectors or justified independent property. Public semantic guards may classify actual data. Expectations remain independent. Test guards with independent positive and negative expectations. Reject private tags as semantic observations, round trips as canonical byte proof and overwrites as approval.
+-**Default:** minimize distinguishing observations. Assert locally with native assertions on results, responses, public state or locators. Probes, witnesses, Spies and Page Objects observe without deciding pass/fail. Normalize only noncontractual instability. Reusable oracles need independent responsibility.
++**Invariant:** derive expectations (values, relations, thresholds) independently of subject algorithm, serializer or predicate. Oracles repeating business logic need authored cases/Vectors or justified independent property. Public semantic guards may classify actuals. Test guards with independent positives and negatives. Reject private tags as semantic observations, round trips as canonical byte proof and overwrites as approval.
++**Default:** use local native assertions on minimal distinguishing observations of results, responses, public state or locators. Probes, witnesses, Spies and Page Objects observe without judging. Normalize only noncontractual instability. Reusable oracles need independent responsibility.
+
+-**Invariant:** dependency evidence detects a concrete defect in our transformation, configuration, composition or use. Provider implementation is not our responsibility. Assess observations at the provider's public interface before adding resources and explain each resource's distinguishing contribution. Use a real environment when an imitation cannot prove our claim.
+-**Contextual choice:** after target proof add interaction proof only for required observable effects or necessary distinctions. Prepare stubs/Spies before action. A throwing stub is insufficient if swallowed failure leaves assertions passing. Avoid duplicate target/interaction proof. Require contracts for call counts. Observing `abort()` proves no cancellation effect.
++**Invariant:** dependency evidence detects concrete defects in our transformation, configuration, composition or use. Provider implementation lies outside our responsibility. Before adding resources assess public provider interface observations. Justify each resource’s distinguishing value. Use real environments where imitations cannot suffice.
++**Contextual choice:** after target proof add interaction proof only for required observable effects or necessary distinctions. Prepare stubs/Spies before action. Passing assertions miss swallowed stub exceptions. Avoid duplicate target/interaction proof. Call counts require contracts. Observed `abort()` cannot prove cancellation.
+
+-When generating inputs exercise defect-distinguishing relationships. For stable ordering, equal priorities with distinct descending IDs expose ascending-ID tiebreakers. Verify preserved relative order independently of sorter. Filtering ties leaves stability open.
++When generating inputs exercise distinguishing relationships. For stable ordering, equal priorities with distinct descending IDs expose ascending ID tie breaks. Check preserved relative order independently of sorter. Filtering ties leaves stability open.
+
+ ## Environments
+
+ **Default:** smallest real environment capable of falsification.
+-**Invariant:** require actual platform evidence per supported-platform claim. Fakes, project names, skips and typechecks cannot suffice. Minimum one real end-to-end example per claim, without implying complete feature coverage. Use a requirement/capability matrix with justified combinations. Avoid Cartesian products. Shared data adds no Check IDs. Unrun required environments remain gaps. CI can cover local unavailability for matching exact candidate, supported environment and affected execution scope. Product owns support, Tooling actual jobs/native selection. Accidental execution creates no support promise.
++**Invariant:** per supported-platform claim require actual platform evidence (≥1 real end-to-end example without implying full coverage). Fakes, project names, skips and typechecks cannot suffice. Justify requirement/capability matrix combinations. Avoid Cartesian products. Shared data adds no Check IDs. Unrun required environments remain gaps. CI may cover local unavailability matching candidate, supported environment and affected execution exactly. Product owns support, Tooling jobs/native selection. Accidental execution promises no support.
+
+-For agent workflow reproducibility use fresh sessions with fixed skill revision, scenarios, model, permissions and settings. Apply independent criteria and predefined technical rerun rules. Keep all attempts. Over identical complete groups report fractions with any success and with success on every attempt (`+++`, `+-+`, `-+-` give 3/3 and 1/3). Separate incomplete groups, technical failures and limited traces from behavioral failures.
++For agent workflow reproducibility fix skill revision, scenarios, model, permissions and settings across fresh sessions. Apply independent criteria and predefined technical rerun rules. Keep every attempt. Report any-success and all-success fractions over identical complete groups (`+++`, `+-+`, `-+-` give 3/3 and 1/3). Separate incomplete groups, technical failures and limited traces from behavioral failures.
+
+ ## Proof plans
+
+--- verified/context-map.md
++++ r6/context-map.md
+@@ -2,15 +2,15 @@
+
+ ## Navigate the rule tree
+
+-1. Read this map fully. Match owners to current questions, actions and known consequences.
+-2. At every level reuse this executor's full current texts, even on sibling expansion. Batch only missing/stale selections. Await complete output.
+-3. From complete owners select only applicable children. Repeat step 2 in a later call excluding available owners. Stop branches without matches.
++1. Read fully. Match owners to current questions, actions and known consequences.
++2. At every level including new siblings reuse own current full texts. Batch only missing/stale selections. Await full output.
++3. From complete owners select only applicable children. Repeat 2 in later call excluding available owners. Stop unmatched branches.
+
+-Supply applicable rules as configuration alongside inputs. Route by content and consequences including evidence and external effects regardless of contract name/group. Resolve missing/conflicting mandatory configuration before affected decisions. Keep other work open.
++Supply applicable rules with inputs as configuration. Route by content/consequences including evidence and external effects regardless of contract name/group. Resolve mandatory gaps/conflicts before affected decisions. Continue other work.
+
+ Traverse everything for explicit Setup audit.
+
+-In isolated rounds select rules for result and each delegated assessment. Testing owns evidence sufficiency including separate prerequisite assessments. Product owns review validity and Product prerequisites. Select Integrations for external effects and owning conditions.
++In isolated rounds select rules per result and delegated assessment. Testing owns evidence sufficiency including separate prerequisite assessments. Product owns review validity and Product prerequisites. Select Integrations for external effects and owning conditions.
+
+ ## Rule entry points
+
+--- verified/rules/operations.md
++++ r6/rules/operations.md
+@@ -2,7 +2,7 @@
+
+ Cover risky release recovery/containment proof, operational alert delivery and aggregate operating metrics.
+
+-- Read [Recovery](operations/recovery.md) for restoration/containment required by release plan including post-rollback assessment even without new release decision.
++- Read [Recovery](operations/recovery.md) for release-plan restoration/containment including post-rollback assessment even without new release decision.
+ - Read [Observability](operations/observability.md) for actionable alert delivery or aggregate operating metric dimensions/cost.
+
+-Also apply relevant owners. Release policy owns release decisions. Integrations owns external effect/compensation contracts. Diagnostics owns individual event content/transport. Testing owns proof sufficiency.
++Apply relevant owners. Release policy governs release decisions, Integrations external effect/compensation contracts, Diagnostics individual event content/transport, Testing proof sufficiency.
+--- verified/rules/operations/observability.md
++++ r6/rules/operations/observability.md
+@@ -4,10 +4,10 @@
+
+ **Default:** page for sustained user symptoms or predictable material impact requiring immediate action. Specify scope, threshold, duration, receiver, delivery window and decision-relevant sparse/missing data behavior. Give receiver first check and escalation path. Observe test threshold crossing reach receiver on time. Contrast threshold behavior with timely receipt using brief spike, blocked route and late delivery. Exercise promised escalation without acknowledgement.
+
+-Late export can cross symptom threshold despite unknown effect. Separate symptom, confirmed failure count and any configured unknown-state signal.
++Late export may cross symptom threshold despite unknown effect. Separate symptom, confirmed failure count and configured unknown-state signals.
+
+ ## Aggregate metrics
+
+-**Default:** keep dimensions bounded and useful for required operating questions. Agree series budget/window/owner. Prefer dimensions like route template, status class or known provider. Correlate request IDs in logs/traces. Observe distribution for tail latency.
++**Default:** keep dimensions bounded and useful for required operating questions. Agree series budget/window/owner. Prefer dimensions like route template, status class or known provider. Correlate request IDs in logs/traces. Observe distribution when tail latency matters.
+
+ Exercise varied traffic and unexpected dimension values. Verify agreed-window series count and required queries at metrics store after grouping, dropping or rejecting values. State policy impact on operating question.
+--- verified/rules/code.md
++++ r6/rules/code.md
+@@ -1,25 +1,25 @@
+ # Code rules
+
+-Clarify responsibilities through interfaces/structure. Establish guarantees at boundary owners. Account for initiated effects.
++Show responsibilities via interfaces/structure. Boundary owners establish guarantees. Account for initiated effects.
+
+ **Invariant:** comments alone never justify function extraction.
+
+ ## Select complete owners
+
+-Scope Code by responsibilities and effects. Reclassify new consequences. Apply local rules. Read all applicable owners fully. Known unchanged facts may exclude rows. Resolve unknowns at narrow owner before dependent work.
++Apply local rules. Fully read relevant responsibility/effect owners. Reclassify emerging consequences. Known unchanged facts may exclude rows. Resolve unknowns at narrow owner before dependent work.
+
+ |Owner|Read for|Alone insufficient|
+ |---|---|---|
+-|[Modules](code/modules.md)|Choose/change/evaluate implementation or consumer access including private code. Module relationships/impact, responsibility/interface/decomposition, changed file exports/exported entities, implementation form, file ownership, dependency direction, composition|Wording only including comments without proposed extraction and with known unchanged responsibility, interface and exported entity|
++|[Modules](code/modules.md)|Choose/change/evaluate implementation or consumer access (even private code), module relationships/impact, responsibilities/interfaces/decomposition, file export/exported entity changes, implementation form, file ownership, dependency direction, composition|Wording/comments alone without proposed extraction, preserving established responsibility, interface and exported entity|
+ |[Frontend structure](code/frontend-structure.md)|Frontend file structure/layout, framework entry placement/discovery/delegation|Headless code UI consumer or presentation with known unchanged structure and entry contract|
+ |[State and values](code/state-values.md)|State/resource ownership, inputs/outputs, validation, normalization, value/type/guard guarantees, schema exposure|Unchanged value as fact|
+-|[Failures and effects](code/failures-effects.md)|Outcome/absence channels, suspension, cancellation, effect confirmation, commit, atomic publication, simultaneous external primary and cleanup failure|Unchanged invocation or retry/diagnostic-only edit with established unchanged failure/effect semantics|
+-|[Retries](code/retries.md)|Operation retry ownership, eligibility, budget, identity, reconciliation, required events|Established unchanged retry contract as fact|
+-|[Diagnostics](code/diagnostics.md)|Typed observations, passive reporter/fallback boundaries, changes to event fields, normalized reason or other diagnostic content even with unchanged transport|Unchanged diagnostic observations as facts|
++|[Failures and effects](code/failures-effects.md)|Outcome/absence channels, suspension, cancellation, effect confirmation, commit, atomic publication, joint external primary/cleanup failure|Unchanged invocation or retry/diagnostic-only edit preserving established failure/effect semantics|
++|[Retries](code/retries.md)|Retry ownership, eligibility, budget, identity, reconciliation, required events|Known unchanged retry contract as fact|
++|[Diagnostics](code/diagnostics.md)|Typed observations, passive reporter/fallback boundaries, diagnostic content changes including fields/normalized reason even with unchanged transport|Unchanged diagnostic observations as facts|
+ |[Groups and ordering](code/groups-ordering.md)|Independent/dependent groups, order, concurrency, correlated results, atomic/reporting group contracts|Unrelated async use|
+-|[Code naming](code/naming.md)|Choose/change semantic code names including interface qualifiers, code filenames, authored protocol/persistence names|Descriptive draft label leaving names open or spelling preserving meaning|
++|[Code naming](code/naming.md)|Semantic naming in code including interface qualifiers, code filenames, authored protocol/persistence names|Provisional labels leaving names open or spelling preserving meaning|
+ |[Dependency decisions](code/dependencies.md)|Dependency choice, role, exposure, approval|Unchanged accepted provider or deferred decision|
+-|[Performance](code/performance.md)|Algorithms, passes, working set, invalidation, performance claims|Unchanged algorithm and cost as facts|
++|[Performance](code/performance.md)|Algorithms, passes, working set, invalidation, performance claims|Unchanged algorithm and cost facts|
+
+ ## Completion
+
+--- verified/rules/code/failures-effects.md
++++ r6/rules/code/failures-effects.md
+@@ -2,11 +2,11 @@
+
+ **Contextual choice:** throw synchronously on invalid program configuration/static composition/lifecycle. Return semantic results for post-start expected negatives, validation failure for invalid untrusted data. Route defects and broken invariants including invalid promised output as exceptions to terminal/global boundary.
+ **Default:** owner-specific results with needed guards. Avoid wrappers for unambiguous returns. Keep generic machinery/tags/dependency types/combinators private. Needed semantic construction may be public. No universal `Result<T, E>` required.
+-**Contextual choice:** `undefined` for omitted optional input/property, `null` for one narrow absence. Reasons affecting recovery/observability/protocol mapping need semantic outcomes. Invalid present data is failure. Map external meanings explicitly. Select [Integration boundary](../integrations.md) for required provider format/translation/failure facts.
++**Contextual choice:** `undefined` for omitted optional input/property, `null` for one narrow absence. Reasons affecting recovery/observability/protocol mapping need semantic outcomes. Invalid present data fails. Map external meanings explicitly. For needed provider format/translation/failure facts select [Integration boundary](../integrations.md).
+
+-**Invariant:** infrastructure recognizes SDK/platform facts and records causes once. Narrow semantic owner assigns operation meaning. HTTP/CLI/UI adapters map without reclassifying exceptions. Keep raw causes/classes out of public results. No duplicate recording above or implied diagnostics framework.
++**Invariant:** infrastructure recognizes SDK/platform facts and alone records causes once. Narrow semantic owner assigns operation meaning. HTTP/CLI/UI adapters map without reclassifying exceptions. No raw causes/classes in public results. No implied diagnostics framework.
+
+-**Default:** use `Promise` for suspendable I/O, lazy loading, retry, acquisition/coordination. Keep pure parsing/validation/classification/transformation/encoding synchronous.
++**Default:** `Promise` for suspendable I/O, lazy loading, retry, acquisition/coordination. Pure parsing/validation/classification/transformation/encoding stays synchronous.
+ **Invariant:** one mode per operation across implementations including cache hits/doubles, `T` or `Promise<T>`, never `Awaitable<T>`, `MaybePromise<T>` or `T | PromiseLike<T>`. Suspension changes sync public contracts. Supported suspension normally requires all async. Distinct lifecycles may justify separate operations. Count concrete plans, exclude speculation.
+
+ **Contextual choice:** accept `AbortSignal` only for owned cancellable waits/retry/queueing/acquisition/staging, never pure work. Distinguish caller cancellation, timeout, invalidation and supersession. Commit means effect takes force, not necessarily at last await.
+@@ -16,4 +16,4 @@
+
+ ## External operation and cleanup
+
+-**Invariant:** when primary work and cleanup both fail in an external operation, prevent accidental exception precedence from determining semantics. Retain caller-actionable and recovery facts and defect channels. Keep raw causes private. Classify affected external resource ownership, cleanup and completion.
++**Invariant:** on joint primary and cleanup failure in external operations, exclude accidental exception precedence from semantics. Preserve caller-actionable and recovery facts and defect channels. Keep raw causes private. Classify affected external resource ownership, cleanup and completion.
+--- verified/rules/integrations.md
++++ r6/rules/integrations.md
+@@ -1,19 +1,19 @@
+ # Integrations
+
+-Own consumer requirements at its boundary, provider mechanics at adapter. Define guarantees by outcomes the owning contract can establish, including uncertainty ownership.
++Consumer boundary owns requirements, adapter owns provider mechanics. Define guarantees through outcomes the owning contract can establish. Assign uncertainty ownership.
+
+-Read all applicable owners fully. Classify affected code contracts and shared operation semantics as revealed.
++Fully read applicable owners. Classify affected code contracts and shared operation semantics as revealed.
+
+-In architecture plans select current integration decisions. Record remaining provider decisions and their proof as prerequisites. Uncertain writes select Effects, conditional replay Retries. Include representation, failure mapping or diagnostic delivery when part of plan.
++Architecture plans select current integration decisions. Record remaining provider decisions and proof as prerequisites. Uncertain writes require Effects, conditional replay Retries. Include applicable representation, failure mapping or diagnostic delivery.
+
+ |Owner|Read when affected|
+ |---|---|
+-|[Boundaries](integrations/boundaries.md)|Capability ownership, adapter seams, provider wiring/composition. Add Resources for acquisition, receipt or transfer of a resource|
++|[Boundaries](integrations/boundaries.md)|Capability ownership, adapter seams, provider wiring/composition. Add Resources for resource acquisition/receipt/transfer|
+ |[Representations](integrations/representations.md)|Incoming/outgoing data, translation, validation, wire guarantees|
+-|[Failures](integrations/failures.md)|Provider failure classification, semantic outcomes, diagnostic causes, distinguishing defects from expected failures|
++|[Failures](integrations/failures.md)|Provider failure classification, semantic outcomes, diagnostic causes, defects versus expected failures|
+ |[Resources](integrations/resources.md)|Resource acquisition, borrowing, transfer, lifetime, cleanup|
+ |[Effects](integrations/effects.md)|External confirmation, cancellation, uncertain outcomes, writes, commit semantics|
+-|[Retries](integrations/retries.md)|Repeating external operations, evaluating retry safety/budgets. Add Effects for unknown attempted external outcomes|
++|[Retries](integrations/retries.md)|External repeats, retry safety/budgets. Add Effects for unknown attempted external outcomes|
+ |[Batch processing](integrations/batch-processing.md)|External groups, concurrency limits, prerequisite order, correlated outcomes|
+ |[Diagnostics](integrations/diagnostics.md)|Diagnostic delivery, receipts, retry events|
+ |[Verification](integrations/verification.md)|Integration proof including planning, changing, evaluating or reporting evidence|
+--- verified/rules/integrations/effects.md
++++ r6/rules/integrations/effects.md
+@@ -2,6 +2,6 @@
+
+ ## Confirmation, cancellation, and writes
+
+-**Invariant:** define promised effect, when it takes force and sufficient confirmation including promised visibility/durability. Distinguish Promise settlement, queue acceptance and confirmed change unless contract equates them. When external effects can be attempted classify cancellation, supersession, commit and reconciliation. Abort/timeout after remote request cannot prove stoppage. Reconcile uncertainty through owning contract. Readback must identify this operation despite newer revisions by others. Confirmation preserves cleanup/resource duties. No universal status endpoint, timeout or physical interruption required.
++**Invariant:** define promised effect, effective moment and sufficient confirmation including promised visibility/durability. Distinguish Promise settlement, queue acceptance and confirmed change unless contractually equivalent. For possible external attempts classify cancellation, supersession, commit and reconciliation. Abort/timeout after remote request cannot prove stoppage. Reconcile via owning contract. Readback must identify this operation despite later writers. Cleanup/resource duties survive confirmation. No universal status endpoint, timeout or physical interruption required.
+
+-For promised atomic state or concurrent writers classify staging, commit and conflicts. For concurrent external writers, provider must enforce base revision/precondition atomically with write at owning boundary. Adapter passes condition and distinguishes owned resulting state, conflict and unknown effect. Read-then-unconditional-write is insufficient. Continuation after conflict requires contractual support and reevaluation of original intent. Never invent merging. Sequential external actions form no implicit transaction. Compensation/rollback requires its own actual contract.
++For atomic state promises or concurrent writers classify staging, commit and conflicts. Concurrent external writers require atomic provider enforcement of base revision/precondition with write at owning boundary. Adapter passes condition and distinguishes owned resulting state, conflict and unknown effect. Read-then-unconditional-write cannot suffice. Conflict continuation requires contractual support and reassessment of original intent. Never invent merging. Sequential external actions imply no transaction. Compensation/rollback needs its own contract.

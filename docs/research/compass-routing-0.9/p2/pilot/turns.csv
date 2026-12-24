@@ -1,0 +1,421 @@
+﻿series,pair,item,rep,arm,mode,stage,ix,complete,answer,valid,expected,matches,bits,nbits,measured,actual,output,cached,fresh,available,reused,entry,order,reads,commands,calls,sec,chain,chain_without_flag,coordinator_files,read_files,target_count,file_tokens,shell_errors,tool_bytes,document_tokens
+series1,10h1,10,1,A,hint,cold,0,True,10100,True,10100,True,5,5,True,12719,6,4864,False,False,False,False,0,0,0,1,6.434,False,False,False,,0,0,0,0,0
+series1,10h1,10,1,A,hint,next,1,True,1010,True,1010,True,4,4,True,14140,6,12716,False,False,False,False,0,0,0,1,2.222,False,False,False,,0,0,0,0,0
+series1,10h1,10,1,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13149,6,0,False,False,False,False,0,0,0,1,3.15,False,False,False,,0,0,0,0,0
+series1,10h1,10,1,B,hint,cold,0,True,10100,True,10100,True,5,5,True,12775,6,4864,False,False,False,False,0,0,0,1,4.286,False,False,False,,0,0,0,0,0
+series1,10h1,10,1,B,hint,next,1,True,1010,True,1010,True,4,4,True,14130,6,12772,False,False,False,False,0,0,0,1,1.938,False,False,False,,0,0,0,0,0
+series1,10h1,10,1,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13149,6,0,False,False,False,False,0,0,0,1,2.734,False,False,False,,0,0,0,0,0
+series1,10f1,10,1,B,force,cold,0,True,10100,True,10100,True,5,5,True,91943,216,84421,True,True,False,True,0,5,5,6,20.652,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series1,10f1,10,1,B,force,next,1,True,1010,True,1010,True,4,4,True,18844,6,17488,False,True,True,True,0,0,0,1,2.142,True,True,False,,0,0,0,0,0
+series1,10f1,10,1,B,force,handoff,2,True,0110,True,0110,True,4,4,True,77623,177,59808,True,True,False,True,1,5,4,5,12.89,False,False,False,SKILL.md | rules/code/groups-ordering.md | workflow.md | context-map.md | rules/code.md,1,334,0,23425,4403
+series1,10f1,10,1,A,force,cold,0,True,10100,True,10100,True,5,5,True,91923,202,74409,True,True,False,True,0,5,5,6,18.84,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series1,10f1,10,1,A,force,next,1,True,1010,True,1010,True,4,4,True,18852,6,17496,False,True,True,True,0,0,0,1,1.665,True,True,False,,0,0,0,0,0
+series1,10f1,10,1,A,force,handoff,2,True,0110,True,0110,True,4,4,True,77743,185,64762,True,True,False,True,1,5,4,5,15.832,False,False,False,SKILL.md | rules/code/groups-ordering.md | workflow.md | context-map.md | rules/code.md,1,356,0,23524,4425
+series1,32f1,32,1,A,force,cold,0,True,01101,True,01101,True,5,5,True,90863,190,78835,True,True,False,True,0,5,5,6,21.28,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,262,0,20196,3792
+series1,32f1,32,1,A,force,next,1,True,01101,True,01101,True,5,5,True,18272,6,16874,False,True,True,True,0,0,0,1,1.731,True,True,False,,0,0,0,0,0
+series1,32f1,32,1,A,force,handoff,2,True,1001,True,1001,True,4,4,True,76979,181,64601,True,True,False,True,1,5,4,5,16.685,False,False,False,SKILL.md | rules/operations/observability.md | workflow.md | context-map.md | rules/operations.md,1,262,0,20196,3792
+series1,32f1,32,1,B,force,cold,0,True,01101,True,01101,True,5,5,True,90875,211,74014,True,True,False,True,0,5,5,6,20.76,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,210,0,19935,3740
+series1,32f1,32,1,B,force,next,1,True,01101,True,01101,True,5,5,True,18241,6,16843,False,True,True,True,0,0,0,1,1.842,True,True,False,,0,0,0,0,0
+series1,32f1,32,1,B,force,handoff,2,True,1001,True,1001,True,4,4,True,76803,189,59605,True,True,False,True,1,5,4,5,16.569,False,False,False,SKILL.md | rules/operations/observability.md | workflow.md | context-map.md | rules/operations.md,1,210,0,19935,3740
+series1,32h1,32,1,B,hint,cold,0,True,01101,True,01101,True,5,5,True,12794,6,4864,False,False,False,False,0,0,0,1,5.642,False,False,False,,0,0,0,0,0
+series1,32h1,32,1,B,hint,next,1,True,01101,True,01101,True,5,5,True,14190,6,12791,False,False,False,False,0,0,0,1,1.836,False,False,False,,0,0,0,0,0
+series1,32h1,32,1,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,13179,6,9984,False,False,False,False,0,0,0,1,2.859,False,False,False,,0,0,0,0,0
+series1,32h1,32,1,A,hint,cold,0,True,01101,True,01101,True,5,5,True,12794,6,9984,False,False,False,False,0,0,0,1,5.017,False,False,False,,0,0,0,0,0
+series1,32h1,32,1,A,hint,next,1,True,01101,True,01101,True,5,5,True,14190,6,12791,False,False,False,False,0,0,0,1,2.109,False,False,False,,0,0,0,0,0
+series1,32h1,32,1,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,13179,16,4864,False,False,False,False,0,0,0,1,2.948,False,False,False,,0,0,0,0,0
+series1,59h1,59,1,A,hint,cold,0,True,00101,True,00101,True,5,5,True,12764,26,0,False,False,False,False,0,0,0,1,6.654,False,False,False,,0,0,0,0,0
+series1,59h1,59,1,A,hint,next,1,True,0101,True,0101,True,4,4,True,14133,6,12761,False,False,False,False,0,0,0,1,2.878,False,False,False,,0,0,0,0,0
+series1,59h1,59,1,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13176,21,4864,False,False,False,False,0,0,0,1,3.273,False,False,False,,0,0,0,0,0
+series1,59h1,59,1,B,hint,cold,0,True,00101,True,00101,True,5,5,True,12764,16,0,False,False,False,False,0,0,0,1,4.978,False,False,False,,0,0,0,0,0
+series1,59h1,59,1,B,hint,next,1,True,0101,True,0101,True,4,4,True,14123,6,12761,False,False,False,False,0,0,0,1,1.686,False,False,False,,0,0,0,0,0
+series1,59h1,59,1,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13176,23,9984,False,False,False,False,0,0,0,1,3.887,False,False,False,,0,0,0,0,0
+series1,59f1,59,1,B,force,cold,0,True,00101,True,00101,True,5,5,True,92134,198,79358,True,True,False,True,0,6,5,6,19.681,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,177,0,24320,4554
+series1,59f1,59,1,B,force,next,1,True,0101,True,0101,True,4,4,True,18975,6,17622,False,True,True,True,0,0,0,1,2.076,True,True,False,,0,0,0,0,0
+series1,59f1,59,1,B,force,handoff,2,True,0110,True,0110,True,4,4,True,95533,228,82138,True,True,False,True,1,7,5,6,19.562,False,False,False,SKILL.md | rules/tooling/ci-hooks.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,2,354,0,25342,4731
+series1,59f1,59,1,A,force,cold,0,True,00101,True,00101,True,5,5,True,92394,231,74688,True,True,False,True,200,6,5,6,20.884,True,False,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,184,0,24459,4561
+series1,59f1,59,1,A,force,next,1,True,0101,True,0101,True,4,4,True,19041,6,17688,False,True,True,True,0,0,0,1,2.247,True,False,False,,0,0,0,0,0
+series1,59f1,59,1,A,force,handoff,2,True,0110,True,0110,True,4,4,True,105022,303,93575,True,True,False,True,1,8,6,7,25.528,False,False,False,SKILL.md | rules/tooling/ci-hooks.md | workflow.md | workflow.md | workflow/coordinator/execution.md | principles.md | context-map.md | rules/tooling.md,1,184,0,45831,8584
+series1,70f1,70,1,A,force,cold,0,True,01010,True,01010,True,5,5,True,103150,319,96986,True,True,False,True,0,6,6,7,24.255,True,True,False,SKILL.md | workflow.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,863,0,35319,6679
+series1,70f1,70,1,A,force,next,1,True,10101,True,10101,True,5,5,True,17513,16,16127,False,True,True,True,0,0,0,1,3.531,True,True,False,,0,0,0,0,0
+series1,70f1,70,1,A,force,handoff,2,True,0101,True,0101,True,4,4,True,79761,178,66402,True,True,False,True,1,5,4,5,14.535,False,False,False,SKILL.md | rules/ui/composition.md | workflow.md | context-map.md | rules/ui.md,1,863,0,25445,4775
+series1,70f1,70,1,B,force,cold,0,True,01010,True,01010,True,5,5,True,92055,180,79120,True,True,False,True,0,5,5,6,24.797,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,813,0,25196,4725
+series1,70f1,70,1,B,force,next,1,True,10101,True,10101,True,5,5,True,19167,6,17781,False,True,True,True,0,0,0,1,3.049,True,True,False,,0,0,0,0,0
+series1,70f1,70,1,B,force,handoff,2,True,0101,True,0101,True,4,4,True,74543,229,63561,True,True,False,True,2,3,4,5,19.063,False,False,False,SKILL.md | rules/ui/composition.md | workflow.md,1,813,0,16884,2989
+series1,70h1,70,1,B,hint,cold,0,True,01010,True,01010,True,5,5,True,12718,6,9984,False,False,False,False,0,0,0,1,5.317,False,False,False,,0,0,0,0,0
+series1,70h1,70,1,B,hint,next,1,True,10101,True,10101,True,5,5,True,14167,6,12715,False,False,False,False,0,0,0,1,1.809,False,False,False,,0,0,0,0,0
+series1,70h1,70,1,B,hint,handoff,2,True,0101,True,0101,True,4,4,True,13176,6,4864,False,False,False,False,0,0,0,1,2.858,False,False,False,,0,0,0,0,0
+series1,70h1,70,1,A,hint,cold,0,True,01010,True,01010,True,5,5,True,12774,6,4864,False,False,False,False,0,0,0,1,4.88,False,False,False,,0,0,0,0,0
+series1,70h1,70,1,A,hint,next,1,True,10101,True,10101,True,5,5,True,14157,6,12771,False,False,False,False,0,0,0,1,1.687,False,False,False,,0,0,0,0,0
+series1,70h1,70,1,A,hint,handoff,2,True,0101,True,0101,True,4,4,True,13176,16,4864,False,False,False,False,0,0,0,1,4.178,False,False,False,,0,0,0,0,0
+series1,02h1,02,1,A,hint,cold,0,True,10101,True,10101,True,5,5,True,12702,20,0,False,False,False,False,0,0,0,1,5.385,False,False,False,,0,0,0,0,0
+series1,02h1,02,1,A,hint,next,1,True,0010,True,0010,True,4,4,True,14111,6,12699,False,False,False,False,0,0,0,1,3.436,False,False,False,,0,0,0,0,0
+series1,02h1,02,1,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,27175,82,13144,True,True,False,False,1,1,1,2,6.986,False,False,False,rules/behavior/checks.md,1,782,0,3904,782
+series1,02h1,02,1,B,hint,cold,0,True,10101,True,10101,True,5,5,True,12758,6,0,False,False,False,False,0,0,0,1,4.098,False,False,False,,0,0,0,0,0
+series1,02h1,02,1,B,hint,next,1,True,0010,True,0010,True,4,4,True,14087,6,12755,False,False,False,False,0,0,0,1,2.955,False,False,False,,0,0,0,0,0
+series1,02h1,02,1,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,27420,79,18008,True,True,False,True,1,2,1,2,7.038,False,False,False,SKILL.md | rules/behavior/checks.md,1,758,0,5318,1030
+series1,02f1,02,1,B,force,cold,0,True,10101,True,10101,True,5,5,True,91430,193,78843,True,True,False,True,0,5,5,6,21.496,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,758,0,22955,4368
+series1,02f1,02,1,B,force,next,1,True,0010,True,0010,True,4,4,True,18768,6,17433,False,True,True,True,0,0,0,1,2.319,True,True,False,,0,0,0,0,0
+series1,02f1,02,1,B,force,handoff,2,True,1001,True,1001,True,4,4,True,78987,187,66043,True,True,False,True,1,5,4,5,17.702,False,False,False,SKILL.md | rules/behavior/checks.md | workflow.md | context-map.md | rules/behavior.md,1,758,0,22955,4368
+series1,02f1,02,1,A,force,cold,0,True,10101,True,10101,True,5,5,True,88573,286,72268,True,True,False,True,0,8,5,6,20.914,True,True,True,SKILL.md | workflow.md | context-map.md | principles.md | workflow/coordinator/execution.md | workflow/tasks.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,42348,8060
+series1,02f1,02,1,A,force,next,1,True,0010,True,0010,True,4,4,True,17622,6,16287,False,True,True,True,0,0,0,1,1.791,True,True,True,,0,0,0,0,0
+series1,02f1,02,1,A,force,handoff,2,True,1001,True,1001,True,4,4,True,79047,178,66088,True,True,False,True,1,5,4,5,15.509,False,False,False,SKILL.md | rules/behavior/checks.md | workflow.md | context-map.md | rules/behavior.md,1,782,0,23068,4392
+series1,32f2,32,2,B,force,cold,0,True,01101,True,01101,True,5,5,True,90862,193,74015,True,True,False,True,0,5,5,6,17.396,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,210,0,19935,3740
+series1,32f2,32,2,B,force,next,1,True,01101,True,01101,True,5,5,True,18228,6,16829,False,True,True,True,0,0,0,1,1.859,True,True,False,,0,0,0,0,0
+series1,32f2,32,2,B,force,handoff,2,True,1001,True,1001,True,4,4,True,76842,193,64500,True,True,False,True,1,5,4,5,18.229,False,False,False,SKILL.md | rules/operations/observability.md | workflow.md | context-map.md | rules/operations.md,1,210,0,19935,3740
+series1,32f2,32,2,A,force,cold,0,True,01101,True,01101,True,5,5,True,90914,193,74015,True,True,False,True,0,5,5,6,16.524,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,262,0,20196,3792
+series1,32f2,32,2,A,force,next,1,True,01101,True,01101,True,5,5,True,18280,6,16881,False,True,True,True,0,0,0,1,2.505,True,True,False,,0,0,0,0,0
+series1,32f2,32,2,A,force,handoff,2,True,1001,True,1001,True,4,4,True,77063,200,64662,True,True,False,True,1,5,4,5,15.849,False,False,False,SKILL.md | rules/operations/observability.md | workflow.md | context-map.md | rules/operations.md,1,262,0,20196,3792
+series1,32h2,32,2,A,hint,cold,0,True,01101,True,01101,True,5,5,True,12790,6,4864,False,False,False,False,0,0,0,1,4.977,False,False,False,,0,0,0,0,0
+series1,32h2,32,2,A,hint,next,1,True,01101,True,01101,True,5,5,True,14185,6,12787,False,False,False,False,0,0,0,1,1.944,False,False,False,,0,0,0,0,0
+series1,32h2,32,2,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,13175,6,0,False,False,False,False,0,0,0,1,2.746,False,False,False,,0,0,0,0,0
+series1,32h2,32,2,B,hint,cold,0,True,01101,True,01101,True,5,5,True,12790,6,4864,False,False,False,False,0,0,0,1,4.626,False,False,False,,0,0,0,0,0
+series1,32h2,32,2,B,hint,next,1,True,01101,True,01101,True,5,5,True,14185,6,12787,False,False,False,False,0,0,0,1,3.045,False,False,False,,0,0,0,0,0
+series1,32h2,32,2,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,13175,6,9984,False,False,False,False,0,0,0,1,3.897,False,False,False,,0,0,0,0,0
+series1,59h2,59,2,B,hint,cold,0,True,00101,True,00101,True,5,5,True,12776,6,9984,False,False,False,False,0,0,0,1,4.407,False,False,False,,0,0,0,0,0
+series1,59h2,59,2,B,hint,next,1,True,0101,True,0101,True,4,4,True,14128,6,12773,False,False,False,False,0,0,0,1,1.844,False,False,False,,0,0,0,0,0
+series1,59h2,59,2,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,26638,68,23169,True,True,False,False,1,1,1,2,5.936,False,False,False,rules/tooling/ci-hooks.md,1,177,0,1022,177
+series1,59h2,59,2,A,hint,cold,0,True,00101,True,00101,True,5,5,True,12776,6,4864,False,False,False,False,0,0,0,1,4.302,False,False,False,,0,0,0,0,0
+series1,59h2,59,2,A,hint,next,1,True,0101,True,0101,True,4,4,True,14128,6,12773,False,False,False,False,0,0,0,1,2.022,False,False,False,,0,0,0,0,0
+series1,59h2,59,2,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13188,20,0,False,False,False,False,0,0,0,1,4.042,False,False,False,,0,0,0,0,0
+series1,59f2,59,2,A,force,cold,0,True,00101,True,00101,True,5,5,True,92182,197,84516,True,True,False,True,0,6,5,6,20.329,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,184,0,24343,4561
+series1,59f2,59,2,A,force,next,1,True,0101,True,0101,True,4,4,True,18986,6,17632,False,True,True,True,0,0,0,1,4.028,True,True,False,,0,0,0,0,0
+series1,59f2,59,2,A,force,handoff,2,True,0110,True,0110,True,4,4,True,77337,181,69523,True,True,False,True,1,5,4,5,17.503,False,False,False,SKILL.md | rules/tooling/ci-hooks.md | workflow.md | context-map.md | rules/tooling.md,1,184,0,23085,4339
+series1,59f2,59,2,B,force,cold,0,True,00101,True,00101,True,5,5,True,92212,217,79413,True,True,False,True,0,6,5,6,17.45,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,177,0,24320,4554
+series1,59f2,59,2,B,force,next,1,True,0101,True,0101,True,4,4,True,18999,6,17645,False,True,True,True,0,0,0,1,1.553,True,True,False,,0,0,0,0,0
+series1,59f2,59,2,B,force,handoff,2,True,0110,True,0110,True,4,4,True,41768,122,36884,True,True,False,True,1,3,2,3,12.934,False,False,False,SKILL.md | rules/tooling/ci-hooks.md | workflow.md,1,177,0,12423,2353
+series1,70f2,70,2,B,force,cold,0,True,01010,True,01010,True,5,5,True,92169,210,79200,True,True,False,True,0,5,5,6,19.168,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,813,0,25196,4725
+series1,70f2,70,2,B,force,next,1,True,10101,True,10101,True,5,5,True,19202,6,17815,False,True,True,True,0,0,0,1,2.124,True,True,False,,0,0,0,0,0
+series1,70f2,70,2,B,force,handoff,2,True,0101,True,0101,True,4,4,True,79622,175,66312,True,True,False,True,1,5,4,5,15.048,False,False,False,SKILL.md | rules/ui/composition.md | workflow.md | context-map.md | rules/ui.md,1,813,0,25196,4725
+series1,70f2,70,2,A,force,cold,0,True,01010,True,01010,True,5,5,True,92179,190,84300,True,True,False,True,0,5,5,6,20.528,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,863,0,25445,4775
+series1,70f2,70,2,A,force,next,1,True,10101,True,10101,True,5,5,True,19232,6,17845,False,True,True,True,0,0,0,1,1.938,True,True,False,,0,0,0,0,0
+series1,70f2,70,2,A,force,handoff,2,True,0101,True,0101,True,4,4,True,79773,176,71532,True,True,False,True,1,5,4,5,15.39,False,False,False,SKILL.md | rules/ui/composition.md | workflow.md | context-map.md | rules/ui.md,1,863,0,25445,4775
+series1,70h2,70,2,A,hint,cold,0,True,01010,True,01010,True,5,5,True,12774,6,4864,False,False,False,False,0,0,0,1,4.33,False,False,False,,0,0,0,0,0
+series1,70h2,70,2,A,hint,next,1,True,10101,True,10101,True,5,5,True,14157,6,12771,False,False,False,False,0,0,0,1,2.362,False,False,False,,0,0,0,0,0
+series1,70h2,70,2,A,hint,handoff,2,True,0101,True,0101,True,4,4,True,13176,6,9984,False,False,False,False,0,0,0,1,3.65,False,False,False,,0,0,0,0,0
+series1,70h2,70,2,B,hint,cold,0,True,01010,True,01010,True,5,5,True,12774,6,0,False,False,False,False,0,0,0,1,3.942,False,False,False,,0,0,0,0,0
+series1,70h2,70,2,B,hint,next,1,True,10101,True,10101,True,5,5,True,14157,6,12771,False,False,False,False,0,0,0,1,1.632,False,False,False,,0,0,0,0,0
+series1,70h2,70,2,B,hint,handoff,2,True,0101,True,0101,True,4,4,True,13176,16,9984,False,False,False,False,0,0,0,1,4.436,False,False,False,,0,0,0,0,0
+series1,02h2,02,2,B,hint,cold,0,True,10101,True,10101,True,5,5,True,12762,19,9984,False,False,False,False,0,0,0,1,4.582,False,False,False,,0,0,0,0,0
+series1,02h2,02,2,B,hint,next,1,True,0010,True,0010,True,4,4,True,14105,6,12759,False,False,False,False,0,0,0,1,3.179,False,False,False,,0,0,0,0,0
+series1,02h2,02,2,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,27164,87,18012,True,True,False,False,1,1,1,2,6.02,False,False,False,rules/behavior/checks.md,1,758,0,3791,758
+series1,02h2,02,2,A,hint,cold,0,True,10101,True,10101,True,5,5,True,12762,20,0,False,False,False,False,0,0,0,1,4.569,False,False,False,,0,0,0,0,0
+series1,02h2,02,2,A,hint,next,1,True,0010,True,0010,True,4,4,True,14106,6,12759,False,False,False,False,0,0,0,1,1.816,False,False,False,,0,0,0,0,0
+series1,02h2,02,2,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,27170,69,23132,True,True,False,False,1,1,1,2,5.871,False,False,False,rules/behavior/checks.md,1,782,0,3904,782
+series1,02f2,02,2,A,force,cold,0,True,10101,True,10101,True,5,5,True,91391,188,78793,True,True,False,True,0,5,5,6,18.465,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series1,02f2,02,2,A,force,next,1,True,0010,True,0010,True,4,4,True,18777,6,17444,False,True,True,True,0,0,0,1,1.751,True,True,False,,0,0,0,0,0
+series1,02f2,02,2,A,force,handoff,2,True,1001,True,1001,True,4,4,True,79015,180,71182,True,True,False,True,1,5,4,5,17.611,False,False,False,SKILL.md | rules/behavior/checks.md | workflow.md | context-map.md | rules/behavior.md,1,782,0,23068,4392
+series1,02f2,02,2,B,force,cold,0,True,10101,True,10101,True,5,5,True,91367,188,73929,True,True,False,True,0,5,5,6,21.096,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,758,0,22955,4368
+series1,02f2,02,2,B,force,next,1,True,0010,True,0010,True,4,4,True,18753,6,17420,False,True,True,True,0,0,0,1,1.801,True,True,False,,0,0,0,0,0
+series1,02f2,02,2,B,force,handoff,2,True,1001,True,1001,True,4,4,True,78974,193,66032,True,True,False,True,1,5,4,5,16.636,False,False,False,SKILL.md | rules/behavior/checks.md | workflow.md | context-map.md | rules/behavior.md,1,758,0,22955,4368
+series1,10f2,10,2,A,force,cold,0,True,10100,True,10100,True,5,5,True,91968,198,79318,True,True,False,True,0,5,5,6,19.812,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series1,10f2,10,2,A,force,next,1,True,1010,True,1010,True,4,4,True,18853,6,17496,False,True,True,True,0,0,0,1,1.897,True,True,False,,0,0,0,0,0
+series1,10f2,10,2,A,force,handoff,2,True,0110,True,0110,True,4,4,True,77766,185,59917,True,True,False,True,1,5,4,5,16.344,False,False,False,SKILL.md | rules/code/groups-ordering.md | workflow.md | context-map.md | rules/code.md,1,356,0,23524,4425
+series1,10f2,10,2,B,force,cold,0,True,10100,True,10100,True,5,5,True,91986,218,79338,True,True,False,True,0,5,5,6,19.563,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series1,10f2,10,2,B,force,next,1,True,1010,True,1010,True,4,4,True,18851,6,17494,False,True,True,True,0,0,0,1,2.342,True,True,False,,0,0,0,0,0
+series1,10f2,10,2,B,force,handoff,2,True,0110,True,0110,True,4,4,True,77686,187,69841,True,True,False,True,1,5,4,5,15.11,False,False,False,SKILL.md | rules/code/groups-ordering.md | workflow.md | context-map.md | rules/code.md,1,334,0,23425,4403
+series1,10h2,10,2,B,hint,cold,0,True,10100,True,10100,True,5,5,True,12771,6,4864,False,False,False,False,0,0,0,1,8.126,False,False,False,,0,0,0,0,0
+series1,10h2,10,2,B,hint,next,1,True,1010,True,1010,True,4,4,True,14125,6,12768,False,False,False,False,0,0,0,1,1.886,False,False,False,,0,0,0,0,0
+series1,10h2,10,2,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13145,6,4864,False,False,False,False,0,0,0,1,2.976,False,False,False,,0,0,0,0,0
+series1,10h2,10,2,A,hint,cold,0,True,10100,True,10100,True,5,5,True,12771,6,4864,False,False,False,False,0,0,0,1,4.407,False,False,False,,0,0,0,0,0
+series1,10h2,10,2,A,hint,next,1,True,1010,True,1010,True,4,4,True,14125,6,12768,False,False,False,False,0,0,0,1,1.714,False,False,False,,0,0,0,0,0
+series1,10h2,10,2,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13145,6,4864,False,False,False,False,0,0,0,1,3.026,False,False,False,,0,0,0,0,0
+series1,59h3,59,3,A,hint,cold,0,True,00101,True,00101,True,5,5,True,12768,6,0,False,False,False,False,0,0,0,1,3.929,False,False,False,,0,0,0,0,0
+series1,59h3,59,3,A,hint,next,1,True,0101,True,0101,True,4,4,True,14118,6,12765,False,False,False,False,0,0,0,1,2.081,False,False,False,,0,0,0,0,0
+series1,59h3,59,3,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13180,6,4864,False,False,False,False,0,0,0,1,3.47,False,False,False,,0,0,0,0,0
+series1,59h3,59,3,B,hint,cold,0,True,00101,True,00101,True,5,5,True,25919,78,22749,False,False,False,False,200,0,1,2,8.006,False,False,False,,0,0,0,1423,0
+series1,59h3,59,3,B,hint,next,1,True,0101,True,0101,True,4,4,True,14501,6,13148,False,False,False,False,0,0,0,1,1.746,False,False,False,,0,0,0,0,0
+series1,59h3,59,3,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13180,6,4864,False,False,False,False,0,0,0,1,3.015,False,False,False,,0,0,0,0,0
+series1,59f3,59,3,B,force,cold,0,True,00101,True,00101,True,5,5,True,92567,223,79697,True,True,False,True,200,6,5,6,21.838,True,False,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,177,0,24682,4554
+series1,59f3,59,3,B,force,next,1,True,0101,True,0101,True,4,4,True,19070,6,17716,False,True,True,True,0,0,0,1,3.07,True,False,False,,0,0,0,0,0
+series1,59f3,59,3,B,force,handoff,2,True,0110,True,0110,True,4,4,True,77309,181,64382,True,True,False,True,1,5,4,5,14.712,False,False,False,SKILL.md | rules/tooling/ci-hooks.md | workflow.md | context-map.md | rules/tooling.md,1,177,0,23062,4332
+series1,59f3,59,3,A,force,cold,0,True,00101,True,00101,True,5,5,True,53809,189,44515,True,True,False,True,201,3,3,4,15.695,False,False,False,SKILL.md | workflow.md | rules/tooling/ci-hooks.md,1,184,0,13433,2360
+series1,59f3,59,3,A,force,next,1,True,0101,True,0101,True,4,4,True,15500,6,14146,False,True,True,True,0,0,0,1,1.784,False,False,False,,0,0,0,0,0
+series1,59f3,59,3,A,force,handoff,2,True,0110,True,0110,True,4,4,True,77337,181,59539,True,True,False,True,1,5,4,5,14.594,False,False,False,SKILL.md | rules/tooling/ci-hooks.md | workflow.md | context-map.md | rules/tooling.md,1,184,0,23085,4339
+series1,70f3,70,3,A,force,cold,0,True,01010,True,01010,True,5,5,True,92162,189,84284,True,True,False,True,0,5,5,6,19.628,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,863,0,25445,4775
+series1,70f3,70,3,A,force,next,1,True,10101,True,10101,True,5,5,True,19231,6,17844,False,True,True,True,0,0,0,1,1.72,True,True,False,,0,0,0,0,0
+series1,70f3,70,3,A,force,handoff,2,True,0101,True,0101,True,4,4,True,79808,184,66439,True,True,False,True,1,5,4,5,14.954,False,False,False,SKILL.md | rules/ui/composition.md | workflow.md | context-map.md | rules/ui.md,1,863,0,25445,4775
+series1,70f3,70,3,B,force,cold,0,True,01010,True,01010,True,5,5,True,92129,190,74316,True,True,False,True,0,5,5,6,18.676,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,813,0,25196,4725
+series1,70f3,70,3,B,force,next,1,True,10101,True,10101,True,5,5,True,19182,6,17795,False,True,True,True,0,0,0,1,1.709,True,True,False,,0,0,0,0,0
+series1,70f3,70,3,B,force,handoff,2,True,0101,True,0101,True,4,4,True,79632,190,66307,True,True,False,True,1,5,4,5,12.817,False,False,False,SKILL.md | rules/ui/composition.md | workflow.md | context-map.md | rules/ui.md,1,813,0,25196,4725
+series1,70h3,70,3,B,hint,cold,0,True,01010,True,01010,True,5,5,True,12782,6,9984,False,False,False,False,0,0,0,1,4.19,False,False,False,,0,0,0,0,0
+series1,70h3,70,3,B,hint,next,1,True,10101,True,10101,True,5,5,True,14167,6,12779,False,False,False,False,0,0,0,1,1.83,False,False,False,,0,0,0,0,0
+series1,70h3,70,3,B,hint,handoff,2,True,0101,True,0101,True,4,4,True,13184,6,9984,False,False,False,False,0,0,0,1,2.778,False,False,False,,0,0,0,0,0
+series1,70h3,70,3,A,hint,cold,0,True,01010,True,01010,True,5,5,True,12782,6,4864,False,False,False,False,0,0,0,1,4.342,False,False,False,,0,0,0,0,0
+series1,70h3,70,3,A,hint,next,1,True,10101,True,10101,True,5,5,True,14167,6,12779,False,False,False,False,0,0,0,1,1.746,False,False,False,,0,0,0,0,0
+series1,70h3,70,3,A,hint,handoff,2,True,0101,True,0101,True,4,4,True,13184,6,4864,False,False,False,False,0,0,0,1,2.654,False,False,False,,0,0,0,0,0
+series1,02h3,02,3,A,hint,cold,0,True,10101,True,10101,True,5,5,True,12762,19,9984,False,False,False,False,0,0,0,1,4.89,False,False,False,,0,0,0,0,0
+series1,02h3,02,3,A,hint,next,1,True,0010,True,0010,True,4,4,True,14105,6,12759,False,False,False,False,0,0,0,1,1.863,False,False,False,,0,0,0,0,0
+series1,02h3,02,3,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,27166,65,23132,True,True,False,False,1,1,1,2,7.869,False,False,False,rules/behavior/checks.md,1,782,0,3904,782
+series1,02h3,02,3,B,hint,cold,0,True,10101,True,10101,True,5,5,True,12762,16,9984,False,False,False,False,0,0,0,1,4.222,False,False,False,,0,0,0,0,0
+series1,02h3,02,3,B,hint,next,1,True,0010,True,0010,True,4,4,True,14102,6,12759,False,False,False,False,0,0,0,1,1.688,False,False,False,,0,0,0,0,0
+series1,02h3,02,3,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,27432,83,23132,True,True,False,True,1,2,1,2,6.931,False,False,False,SKILL.md | rules/behavior/checks.md,1,758,0,5318,1030
+series1,02f3,02,3,B,force,cold,0,True,10101,True,10101,True,5,5,True,91435,218,83951,True,True,False,True,0,5,5,6,19.584,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,758,0,22955,4368
+series1,02f3,02,3,B,force,next,1,True,0010,True,0010,True,4,4,True,18783,6,17450,False,True,True,True,0,0,0,1,1.864,True,True,False,,0,0,0,0,0
+series1,02f3,02,3,B,force,handoff,2,True,1001,True,1001,True,4,4,True,78950,187,71134,True,True,False,True,1,5,4,5,16.255,False,False,False,SKILL.md | rules/behavior/checks.md | workflow.md | context-map.md | rules/behavior.md,1,758,0,22955,4368
+series1,02f3,02,3,A,force,cold,0,True,10101,True,10101,True,5,5,True,91361,184,78767,True,True,False,True,0,5,5,6,17.573,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series1,02f3,02,3,A,force,next,1,True,0010,True,0010,True,4,4,True,18773,6,17440,False,True,True,True,0,0,0,1,1.619,True,True,False,,0,0,0,0,0
+series1,02f3,02,3,A,force,handoff,2,True,1001,True,1001,True,4,4,True,94638,239,76756,True,True,False,True,1,5,5,6,18.245,False,False,False,SKILL.md | rules/behavior/checks.md | workflow.md | context-map.md | rules/behavior.md,1,782,0,27353,4392
+series1,10f3,10,3,B,force,cold,0,True,10100,True,10100,True,5,5,True,91915,200,84405,True,True,False,True,0,5,5,6,22.404,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series1,10f3,10,3,B,force,next,1,True,1010,True,1010,True,4,4,True,18833,6,17476,False,True,True,True,0,0,0,1,1.996,True,True,False,,0,0,0,0,0
+series1,10f3,10,3,B,force,handoff,2,True,0110,True,0110,True,4,4,True,77651,179,69814,True,True,False,True,1,5,4,5,13.986,False,False,False,SKILL.md | rules/code/groups-ordering.md | workflow.md | context-map.md | rules/code.md,1,334,0,23425,4403
+series1,10f3,10,3,A,force,cold,0,True,10100,True,10100,True,5,5,True,91978,212,79314,True,True,False,True,0,5,5,6,19.093,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series1,10f3,10,3,A,force,next,1,True,1010,True,1010,True,4,4,True,18867,6,17510,False,True,True,True,0,0,0,1,1.808,True,True,False,,0,0,0,0,0
+series1,10f3,10,3,A,force,handoff,2,True,0110,True,0110,True,4,4,True,77766,185,64781,True,True,False,True,1,5,4,5,14.873,False,False,False,SKILL.md | rules/code/groups-ordering.md | workflow.md | context-map.md | rules/code.md,1,356,0,23524,4425
+series1,10h3,10,3,A,hint,cold,0,True,10100,True,10100,True,5,5,True,12771,6,9984,False,False,False,False,0,0,0,1,4.06,False,False,False,,0,0,0,0,0
+series1,10h3,10,3,A,hint,next,1,True,1010,True,1010,True,4,4,True,14125,6,12768,False,False,False,False,0,0,0,1,1.956,False,False,False,,0,0,0,0,0
+series1,10h3,10,3,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13145,6,9984,False,False,False,False,0,0,0,1,2.888,False,False,False,,0,0,0,0,0
+series1,10h3,10,3,B,hint,cold,0,True,10100,True,10100,True,5,5,True,12771,6,9984,False,False,False,False,0,0,0,1,4.358,False,False,False,,0,0,0,0,0
+series1,10h3,10,3,B,hint,next,1,True,1010,True,1010,True,4,4,True,14125,6,12768,False,False,False,False,0,0,0,1,1.84,False,False,False,,0,0,0,0,0
+series1,10h3,10,3,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13145,6,0,False,False,False,False,0,0,0,1,3.245,False,False,False,,0,0,0,0,0
+series1,32h3,32,3,B,hint,cold,0,True,01101,True,01101,True,5,5,True,12794,6,4864,False,False,False,False,0,0,0,1,3.906,False,False,False,,0,0,0,0,0
+series1,32h3,32,3,B,hint,next,1,True,01101,True,01101,True,5,5,True,14190,6,12791,False,False,False,False,0,0,0,1,2.464,False,False,False,,0,0,0,0,0
+series1,32h3,32,3,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,13179,6,9984,False,False,False,False,0,0,0,1,3.171,False,False,False,,0,0,0,0,0
+series1,32h3,32,3,A,hint,cold,0,True,01101,True,01101,True,5,5,True,12794,6,9984,False,False,False,False,0,0,0,1,4.204,False,False,False,,0,0,0,0,0
+series1,32h3,32,3,A,hint,next,1,True,01101,True,01101,True,5,5,True,14190,6,12791,False,False,False,False,0,0,0,1,2.498,False,False,False,,0,0,0,0,0
+series1,32h3,32,3,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,13179,6,9984,False,False,False,False,0,0,0,1,3.251,False,False,False,,0,0,0,0,0
+series1,32f3,32,3,A,force,cold,0,True,01101,True,01101,True,5,5,True,90929,194,74029,True,True,False,True,0,5,5,6,18.879,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,262,0,20196,3792
+series1,32f3,32,3,A,force,next,1,True,01101,True,01101,True,5,5,True,18281,6,16882,False,True,True,True,0,0,0,1,2.69,True,True,False,,0,0,0,0,0
+series1,32f3,32,3,A,force,handoff,2,True,1001,True,1001,True,4,4,True,77019,186,59768,True,True,False,True,1,5,4,5,15.05,False,False,False,SKILL.md | rules/operations/observability.md | workflow.md | context-map.md | rules/operations.md,1,262,0,20196,3792
+series1,32f3,32,3,B,force,cold,0,True,01101,True,01101,True,5,5,True,53802,177,44628,False,False,False,True,201,2,3,4,13.15,False,False,False,SKILL.md | workflow.md,0,0,0,12126,2176
+series1,32f3,32,3,B,force,next,1,True,01101,True,01101,True,5,5,True,15425,6,14026,False,False,False,True,0,0,0,1,1.65,False,False,False,,0,0,0,0,0
+series1,32f3,32,3,B,force,handoff,2,True,1001,True,1001,True,4,4,True,76874,201,59660,True,True,False,True,1,5,4,5,13.806,False,False,False,SKILL.md | rules/operations/observability.md | workflow.md | context-map.md | rules/operations.md,1,210,0,19935,3740
+series2,10h1,10,1,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,12756,6,9984,False,False,False,False,0,0,0,1,8.812,False,False,False,,0,0,0,0,0
+series2,10h1,10,1,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,12756,6,0,False,False,False,False,0,0,0,1,5.686,False,False,False,,0,0,0,0,0
+series2,10f1,10,1,B,force,handoff,2,True,0110,True,0110,True,4,4,True,106200,212,94097,True,True,False,True,0,9,5,6,20.989,True,True,True,SKILL.md | workflow.md | workflow/coordinator/execution.md | principles.md | context-map.md | workflow/tasks.md | rules/code.md | workflow/tasks/discovery/investigate-and-compare-options.md | rules/code/groups-ordering.md,1,334,0,45846,8631
+series2,10f1,10,1,A,force,handoff,2,True,0110,True,0110,True,4,4,True,91897,197,84379,True,True,False,True,0,5,5,6,20.006,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series2,32f1,32,1,A,force,handoff,2,True,1001,True,1001,True,4,4,True,103058,217,91896,True,True,False,True,0,9,5,6,21.905,True,True,True,SKILL.md | workflow.md | workflow/coordinator/execution.md | principles.md | context-map.md | workflow/tasks.md | rules/operations.md | workflow/tasks/discovery/investigate-and-compare-options.md | rules/operations/observability.md,1,262,0,42617,8020
+series2,32f1,32,1,B,force,handoff,2,True,1001,True,1001,True,4,4,True,90822,189,78848,True,True,False,True,0,5,5,6,17.396,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,210,0,19935,3740
+series2,32h1,32,1,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,12793,6,4864,False,False,False,False,0,0,0,1,8.114,False,False,False,,0,0,0,0,0
+series2,32h1,32,1,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,12793,6,0,False,False,False,False,0,0,0,1,5.711,False,False,False,,0,0,0,0,0
+series2,59h1,59,1,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13154,6,4864,False,False,False,False,0,0,0,1,7.935,False,False,False,,0,0,0,0,0
+series2,59h1,59,1,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,12790,6,4864,False,False,False,False,0,0,0,1,6.12,False,False,False,,0,0,0,0,0
+series2,59f1,59,1,B,force,handoff,2,True,0110,True,0110,True,4,4,True,92273,195,84598,True,True,False,True,0,6,5,6,20.347,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,177,0,24320,4554
+series2,59f1,59,1,A,force,handoff,2,True,0110,True,0110,True,4,4,True,92355,224,84644,True,True,False,True,200,6,5,6,18.681,True,False,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,184,1,24343,4561
+series2,70f1,70,1,A,force,handoff,2,True,0101,True,0101,True,4,4,True,94290,173,79852,True,True,False,True,0,7,5,6,18.318,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/code.md | rules/ui/composition.md | rules/ui/state-transition-maps.md,1,863,0,33162,6221
+series2,70f1,70,1,B,force,handoff,2,True,0101,True,0101,True,4,4,True,92172,189,84334,True,True,False,True,0,5,5,6,18.901,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,813,0,25196,4725
+series2,70h1,70,1,B,hint,handoff,2,True,0101,True,0101,True,4,4,True,12796,6,4864,False,False,False,False,0,0,0,1,5.451,False,False,False,,0,0,0,0,0
+series2,70h1,70,1,A,hint,handoff,2,True,0101,True,0101,True,4,4,True,12796,6,9984,False,False,False,False,0,0,0,1,5.138,False,False,False,,0,0,0,0,0
+series2,02h1,02,1,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,12766,39,0,False,False,False,False,0,0,0,1,6.221,False,False,False,,0,0,0,0,0
+series2,02h1,02,1,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,96882,345,86598,False,False,False,True,2,2,6,7,23.618,False,False,False,SKILL.md | workflow.md,0,0,0,17991,2176
+series2,02f1,02,1,B,force,handoff,2,True,1001,True,1001,True,4,4,True,91348,177,83901,True,True,False,True,0,5,5,6,22.233,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,758,0,22955,4368
+series2,02f1,02,1,A,force,handoff,2,True,1001,True,1001,True,4,4,True,91367,172,83901,True,True,False,True,0,5,5,6,23.394,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series2,32f2,32,2,B,force,handoff,2,True,1001,True,1001,True,4,4,True,90739,166,73924,True,True,False,True,0,5,5,6,19.836,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,210,0,19935,3740
+series2,32f2,32,2,A,force,handoff,2,True,1001,True,1001,True,4,4,True,90834,183,78814,True,True,False,True,0,5,5,6,24.306,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,262,0,20196,3792
+series2,32h2,32,2,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,13153,6,9984,False,False,False,False,0,0,0,1,4.926,False,False,False,,0,0,0,0,0
+series2,32h2,32,2,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,12789,6,4864,False,False,False,False,0,0,0,1,4.611,False,False,False,,0,0,0,0,0
+series2,59h2,59,2,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,12794,6,9984,False,False,False,False,0,0,0,1,4.764,False,False,False,,0,0,0,0,0
+series2,59h2,59,2,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,12794,20,4864,False,False,False,False,0,0,0,1,6.709,False,False,False,,0,0,0,0,0
+series2,59f2,59,2,A,force,handoff,2,True,0110,True,0110,True,4,4,True,92197,172,74554,True,True,False,True,0,6,5,6,25.577,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,184,0,24343,4561
+series2,59f2,59,2,B,force,handoff,2,True,0110,True,0110,True,4,4,True,92494,197,84585,True,True,False,True,0,7,5,6,24.092,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md | rules/tooling/configuration.md,1,177,0,25618,4786
+series2,70f2,70,2,B,force,handoff,2,True,0101,True,0101,True,4,4,True,93588,200,75070,True,True,False,True,0,6,5,6,24.347,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/code.md | rules/ui/composition.md,1,813,0,28852,5410
+series2,70f2,70,2,A,force,handoff,2,True,0101,True,0101,True,4,4,True,95382,176,84973,True,True,False,True,0,8,5,6,21.763,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/code.md | rules/ui/composition.md | rules/ui/state-transition-maps.md | rules/code/modules.md,1,863,0,39099,7309
+series2,70h2,70,2,A,hint,handoff,2,True,0101,True,0101,True,4,4,True,12792,6,0,False,False,False,False,0,0,0,1,5.992,False,False,False,,0,0,0,0,0
+series2,70h2,70,2,B,hint,handoff,2,True,0101,True,0101,True,4,4,True,12736,6,9984,False,False,False,False,0,0,0,1,6.085,False,False,False,,0,0,0,0,0
+series2,02h2,02,2,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,105504,271,87827,True,True,False,True,0,5,6,7,29.915,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,758,0,23632,4368
+series2,02h2,02,2,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,39441,154,35746,False,False,False,False,200,0,2,3,11.026,False,False,False,,0,0,0,3409,0
+series2,02f2,02,2,A,force,handoff,2,True,1001,True,1001,True,4,4,True,91323,170,78743,True,True,False,True,0,5,5,6,23.756,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series2,02f2,02,2,B,force,handoff,2,True,1001,True,1001,True,4,4,True,91395,198,83931,True,True,False,True,0,5,5,6,24.395,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,758,0,22955,4368
+series2,10f2,10,2,A,force,handoff,2,True,0110,True,0110,True,4,4,True,104021,193,82291,True,True,False,True,0,9,5,6,22.508,True,True,True,SKILL.md | workflow.md | workflow/coordinator/execution.md | principles.md | context-map.md | workflow/tasks.md | rules/code.md | workflow/tasks/discovery/investigate-and-compare-options.md | rules/code/groups-ordering.md,1,356,0,45945,8653
+series2,10f2,10,2,B,force,handoff,2,True,0110,True,0110,True,4,4,True,91906,196,74423,True,True,False,True,0,5,5,6,19.38,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series2,10h2,10,2,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,12768,6,9984,False,False,False,False,0,0,0,1,4.659,False,False,False,,0,0,0,0,0
+series2,10h2,10,2,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,12768,6,0,False,False,False,False,0,0,0,1,4.597,False,False,False,,0,0,0,0,0
+series2,59h3,59,3,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,12786,17,4864,False,False,False,False,0,0,0,1,5.893,False,False,False,,0,0,0,0,0
+series2,59h3,59,3,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,12786,6,9984,False,False,False,False,0,0,0,1,5.344,False,False,False,,0,0,0,0,0
+series2,59f3,59,3,B,force,handoff,2,True,0110,True,0110,True,4,4,True,92483,181,84586,True,True,False,True,0,7,5,6,17.68,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md | rules/tooling/configuration.md,1,177,0,25618,4786
+series2,59f3,59,3,A,force,handoff,2,True,0110,True,0110,True,4,4,True,92566,207,79516,True,True,False,True,0,7,5,6,19.151,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md | rules/tooling/configuration.md,1,184,0,25641,4793
+series2,70f3,70,3,A,force,handoff,2,True,0101,True,0101,True,4,4,True,95421,182,79882,True,True,False,True,0,8,5,6,20.199,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/code.md | rules/ui/composition.md | rules/ui/state-transition-maps.md | rules/code/modules.md,1,863,0,39099,7309
+series2,70f3,70,3,B,force,handoff,2,True,0101,True,0101,True,4,4,True,92120,163,74320,True,True,False,True,0,5,5,6,16.484,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,813,0,25196,4725
+series2,70h3,70,3,B,hint,handoff,2,True,0101,True,0101,True,4,4,True,12792,6,0,False,False,False,False,0,0,0,1,4.158,False,False,False,,0,0,0,0,0
+series2,70h3,70,3,A,hint,handoff,2,True,0101,True,0101,True,4,4,True,12792,6,4864,False,False,False,False,0,0,0,1,4.887,False,False,False,,0,0,0,0,0
+series2,02h3,02,3,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,97719,354,92497,False,False,False,True,0,6,6,7,22.983,False,False,False,SKILL.md | workflow.md | workflow/coordinator/execution.md | principles.md | context-map.md | rules/behavior.md,0,0,0,33597,5951
+series2,02h3,02,3,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,12766,40,9984,False,False,False,False,0,0,0,1,5.165,False,False,False,,0,0,0,0,0
+series2,02f3,02,3,B,force,handoff,2,True,1001,True,1001,True,4,4,True,91356,181,78785,True,True,False,True,0,5,5,6,16.881,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,758,0,22955,4368
+series2,02f3,02,3,A,force,handoff,2,True,1001,True,1001,True,4,4,True,91382,179,73925,True,True,False,True,0,5,5,6,22.643,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series2,10f3,10,3,B,force,handoff,2,True,0110,True,0110,True,4,4,True,91875,197,84379,True,True,False,True,0,5,5,6,18.709,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series2,10f3,10,3,A,force,handoff,2,True,0110,True,0110,True,4,4,True,91786,166,84299,True,True,False,True,0,5,5,6,15.666,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series2,10h3,10,3,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,12760,6,9984,False,False,False,False,0,0,0,1,5.468,False,False,False,,0,0,0,0,0
+series2,10h3,10,3,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,12760,6,9984,False,False,False,False,0,0,0,1,4.703,False,False,False,,0,0,0,0,0
+series2,32h3,32,3,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,12781,6,9984,False,False,False,False,0,0,0,1,4.54,False,False,False,,0,0,0,0,0
+series2,32h3,32,3,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,12781,6,9984,False,False,False,False,0,0,0,1,4.74,False,False,False,,0,0,0,0,0
+series2,32f3,32,3,A,force,handoff,2,True,1001,True,1001,True,4,4,True,88554,231,72436,True,True,False,True,1,4,5,6,22.24,False,False,False,SKILL.md | workflow.md | rules/operations.md | rules/operations/observability.md,1,262,0,15713,2584
+series2,32f3,32,3,B,force,handoff,2,True,1001,True,1001,True,4,4,True,90850,199,83986,True,True,False,True,0,5,5,6,17.573,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,210,0,19935,3740
+series4,10h1,10,1,A,hint,cold,0,True,10100,True,10100,True,5,5,True,12787,6,9984,False,False,False,False,0,0,0,1,5.457,False,False,False,,0,0,0,0,0
+series4,10h1,10,1,A,hint,next,1,True,1010,True,1010,True,4,4,True,14145,6,12784,False,False,False,False,0,0,0,1,2.48,False,False,False,,0,0,0,0,0
+series4,10h1,10,1,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13136,6,0,False,False,False,False,0,0,0,1,2.892,False,False,False,,0,0,0,0,0
+series4,10h1,10,1,B,hint,cold,0,True,10100,True,10100,True,5,5,True,12787,6,0,False,False,False,False,0,0,0,1,5.485,False,False,False,,0,0,0,0,0
+series4,10h1,10,1,B,hint,next,1,True,1010,True,1010,True,4,4,True,14145,6,12784,False,False,False,False,0,0,0,1,1.865,False,False,False,,0,0,0,0,0
+series4,10h1,10,1,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13136,6,4864,False,False,False,False,0,0,0,1,3.219,False,False,False,,0,0,0,0,0
+series4,10f1,10,1,B,force,cold,0,True,10100,True,10100,True,5,5,True,92086,202,74570,True,True,False,True,0,5,5,6,19.346,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series4,10f1,10,1,B,force,next,1,True,1010,True,1010,True,4,4,True,18860,6,17498,False,True,True,True,0,0,0,1,2.191,True,True,False,,0,0,0,0,0
+series4,10f1,10,1,B,force,handoff,2,True,0110,True,0110,True,4,4,True,108810,194,95853,True,True,False,True,0,10,5,6,18.26,True,True,True,SKILL.md | workflow.md | workflow/coordinator/work-orders.md | workflow/coordinator/execution.md | principles.md | context-map.md | workflow/tasks.md | rules/code.md | workflow/tasks/discovery/investigate-and-compare-options.md | rules/code/groups-ordering.md,1,334,0,50377,9487
+series4,10f1,10,1,A,force,cold,0,True,10100,True,10100,True,5,5,True,92033,187,84494,True,True,False,True,0,5,5,6,23.92,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series4,10f1,10,1,A,force,next,1,True,1010,True,1010,True,4,4,True,18867,6,17505,False,True,True,True,0,0,0,1,3.784,True,True,False,,0,0,0,0,0
+series4,10f1,10,1,A,force,handoff,2,True,0110,True,0110,True,4,4,True,94162,194,76283,True,True,False,True,0,5,5,6,18.444,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series4,32f1,32,1,A,force,cold,0,True,01101,True,01101,True,5,5,True,91004,199,78951,True,True,False,True,0,5,5,6,23.039,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,262,0,20196,3792
+series4,32f1,32,1,A,force,next,1,True,01101,True,01101,True,5,5,True,18301,6,16899,False,True,True,True,0,0,0,1,2.514,True,True,False,,0,0,0,0,0
+series4,32f1,32,1,A,force,handoff,2,True,1001,True,1001,True,4,4,True,93160,195,85872,True,True,False,True,0,5,5,6,18.129,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,262,0,20196,3792
+series4,32f1,32,1,B,force,cold,0,True,01101,True,01101,True,5,5,True,90898,182,74041,True,True,False,True,0,5,5,6,18.072,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,219,0,20017,3749
+series4,32f1,32,1,B,force,next,1,True,01101,True,01101,True,5,5,True,18241,6,16839,False,True,True,True,0,0,0,1,1.766,True,True,False,,0,0,0,0,0
+series4,32f1,32,1,B,force,handoff,2,True,1001,True,1001,True,4,4,True,93125,201,75890,True,True,False,True,0,5,5,6,17.793,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,219,0,20017,3749
+series4,32h1,32,1,B,hint,cold,0,True,01101,True,01101,True,5,5,True,12810,6,9984,False,False,False,False,0,0,0,1,5.247,False,False,False,,0,0,0,0,0
+series4,32h1,32,1,B,hint,next,1,True,01101,True,01101,True,5,5,True,14210,6,12807,False,False,False,False,0,0,0,1,1.721,False,False,False,,0,0,0,0,0
+series4,32h1,32,1,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,13169,6,9984,False,False,False,False,0,0,0,1,2.75,False,False,False,,0,0,0,0,0
+series4,32h1,32,1,A,hint,cold,0,True,01101,True,01101,True,5,5,True,12810,6,9984,False,False,False,False,0,0,0,1,4.169,False,False,False,,0,0,0,0,0
+series4,32h1,32,1,A,hint,next,1,True,01101,True,01101,True,5,5,True,14210,6,12807,False,False,False,False,0,0,0,1,2.17,False,False,False,,0,0,0,0,0
+series4,32h1,32,1,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,13169,6,4864,False,False,False,False,0,0,0,1,3.114,False,False,False,,0,0,0,0,0
+series4,59h1,59,1,A,hint,cold,0,True,00101,True,00101,True,5,5,True,12780,17,4864,False,False,False,False,0,0,0,1,6.438,False,False,False,,0,0,0,0,0
+series4,59h1,59,1,A,hint,next,1,True,0101,True,0101,True,4,4,True,14144,6,12777,False,False,False,False,0,0,0,1,2.395,False,False,False,,0,0,0,0,0
+series4,59h1,59,1,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13166,16,9984,False,False,False,False,0,0,0,1,3.453,False,False,False,,0,0,0,0,0
+series4,59h1,59,1,B,hint,cold,0,True,00101,True,00101,True,5,5,True,12780,6,4864,False,False,False,False,0,0,0,1,4.805,False,False,False,,0,0,0,0,0
+series4,59h1,59,1,B,hint,next,1,True,0101,True,0101,True,4,4,True,14133,6,12777,False,False,False,False,0,0,0,1,1.924,False,False,False,,0,0,0,0,0
+series4,59h1,59,1,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13166,16,9984,False,False,False,False,0,0,0,1,3.558,False,False,False,,0,0,0,0,0
+series4,59f1,59,1,B,force,cold,0,True,00101,True,00101,True,5,5,True,92222,203,84550,True,True,False,True,0,6,5,6,22.788,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,180,0,24324,4557
+series4,59f1,59,1,B,force,next,1,True,0101,True,0101,True,4,4,True,18993,6,17638,False,True,True,True,0,0,0,1,2.094,True,True,False,,0,0,0,0,0
+series4,59f1,59,1,B,force,handoff,2,True,0110,True,0110,True,4,4,True,94546,207,86484,True,True,False,True,0,6,5,6,17.845,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,180,0,24324,4557
+series4,59f1,59,1,A,force,cold,0,True,00101,True,00101,True,5,5,True,92189,198,74534,True,True,False,True,0,6,5,6,18.827,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,184,0,24343,4561
+series4,59f1,59,1,A,force,next,1,True,0101,True,0101,True,4,4,True,18992,6,17637,False,True,True,True,0,0,0,1,1.982,True,True,False,,0,0,0,0,0
+series4,59f1,59,1,A,force,handoff,2,True,0110,True,0110,True,4,4,True,94527,200,86468,True,True,False,True,0,6,5,6,18.483,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,184,0,24343,4561
+series4,70f1,70,1,A,force,cold,0,True,01010,True,01010,True,5,5,True,91648,248,84380,True,True,False,True,0,7,5,6,23.598,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md | rules/ui/state-transition-maps.md | rules/ui/platform-interaction.md,1,863,0,32849,6162
+series4,70f1,70,1,A,force,next,1,True,10101,True,10101,True,5,5,True,18624,6,17234,False,True,True,True,0,0,0,1,1.904,True,True,False,,0,0,0,0,0
+series4,70f1,70,1,A,force,handoff,2,True,0101,True,0101,True,4,4,True,97222,209,86942,True,True,False,True,0,8,5,6,16.456,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/code.md | rules/ui/composition.md | rules/ui/state-transition-maps.md | rules/code/state-values.md,1,863,0,36157,6767
+series4,70f1,70,1,B,force,cold,0,True,01010,True,01010,True,5,5,True,92175,179,74342,True,True,False,True,0,5,5,6,18.908,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,832,0,25317,4744
+series4,70f1,70,1,B,force,next,1,True,10101,True,10101,True,5,5,True,19205,6,17815,False,True,True,True,0,0,0,1,1.934,True,True,False,,0,0,0,0,0
+series4,70f1,70,1,B,force,handoff,2,True,0101,True,0101,True,4,4,True,96549,175,76896,True,True,False,True,0,7,5,6,16.101,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/code.md | rules/ui/composition.md | rules/ui/state-transition-maps.md,1,832,0,33034,6190
+series4,70h1,70,1,B,hint,cold,0,True,01010,True,01010,True,5,5,True,12790,6,9984,False,False,False,False,0,0,0,1,5.118,False,False,False,,0,0,0,0,0
+series4,70h1,70,1,B,hint,next,1,True,10101,True,10101,True,5,5,True,14177,6,12787,False,False,False,False,0,0,0,1,2.005,False,False,False,,0,0,0,0,0
+series4,70h1,70,1,B,hint,handoff,2,True,0101,True,0101,True,4,4,True,13168,6,9984,False,False,False,False,0,0,0,1,3.103,False,False,False,,0,0,0,0,0
+series4,70h1,70,1,A,hint,cold,0,True,01010,True,01010,True,5,5,True,12790,6,9984,False,False,False,False,0,0,0,1,5.713,False,False,False,,0,0,0,0,0
+series4,70h1,70,1,A,hint,next,1,True,10101,True,10101,True,5,5,True,14177,6,12787,False,False,False,False,0,0,0,1,2.287,False,False,False,,0,0,0,0,0
+series4,70h1,70,1,A,hint,handoff,2,True,0101,True,0101,True,4,4,True,13168,6,0,False,False,False,False,0,0,0,1,3.722,False,False,False,,0,0,0,0,0
+series4,02h1,02,1,A,hint,cold,0,True,10101,True,10101,True,5,5,True,12778,19,9984,False,False,False,False,0,0,0,1,4.836,False,False,False,,0,0,0,0,0
+series4,02h1,02,1,A,hint,next,1,True,0010,True,0010,True,4,4,True,14125,6,12775,False,False,False,False,0,0,0,1,1.997,False,False,False,,0,0,0,0,0
+series4,02h1,02,1,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,69908,236,54946,False,False,False,False,202,0,4,5,15.322,False,False,False,,0,0,0,7072,0
+series4,02h1,02,1,B,hint,cold,0,True,10101,True,10101,True,5,5,True,12778,6,0,False,False,False,False,0,0,0,1,3.835,False,False,False,,0,0,0,0,0
+series4,02h1,02,1,B,hint,next,1,True,0010,True,0010,True,4,4,True,14112,6,12775,False,False,False,False,0,0,0,1,1.74,False,False,False,,0,0,0,0,0
+series4,02h1,02,1,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,105611,392,93597,True,True,False,True,0,9,6,7,24.786,True,True,True,SKILL.md | workflow.md | context-map.md | workflow/tasks.md | principles.md | workflow/coordinator/execution.md | workflow/coordinator/work-orders.md | rules/behavior.md | rules/behavior/checks.md,1,769,0,47506,8903
+series4,02f1,02,1,B,force,cold,0,True,10101,True,10101,True,5,5,True,91503,214,84000,True,True,False,True,0,5,5,6,19.731,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,769,0,23018,4379
+series4,02f1,02,1,B,force,next,1,True,0010,True,0010,True,4,4,True,18805,6,17469,False,True,True,True,0,0,0,1,2.122,True,True,False,,0,0,0,0,0
+series4,02f1,02,1,B,force,handoff,2,True,1001,True,1001,True,4,4,True,93566,170,85743,True,True,False,True,0,5,5,6,17.448,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,769,0,23018,4379
+series4,02f1,02,1,A,force,cold,0,True,10101,True,10101,True,5,5,True,121056,304,113046,True,True,False,True,200,5,7,8,25.38,True,False,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,32166,4392
+series4,02f1,02,1,A,force,next,1,True,0010,True,0010,True,4,4,True,19306,6,17970,False,True,True,True,0,0,0,1,1.791,True,False,False,,0,0,0,0,0
+series4,02f1,02,1,A,force,handoff,2,True,1001,True,1001,True,4,4,True,93640,191,85783,True,True,False,True,0,5,5,6,17.027,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series4,32f2,32,2,B,force,cold,0,True,01101,True,01101,True,5,5,True,90947,201,78939,True,True,False,True,0,5,5,6,20.965,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,219,0,20017,3749
+series4,32f2,32,2,B,force,next,1,True,01101,True,01101,True,5,5,True,18255,6,16854,False,True,True,True,0,0,0,1,2.541,True,True,False,,0,0,0,0,0
+series4,32f2,32,2,B,force,handoff,2,True,1001,True,1001,True,4,4,True,93068,190,85832,True,True,False,True,0,5,5,6,15.418,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,219,0,20017,3749
+series4,32f2,32,2,A,force,cold,0,True,01101,True,01101,True,5,5,True,90889,170,83989,True,True,False,True,0,5,5,6,17.948,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,262,0,20196,3792
+series4,32f2,32,2,A,force,next,1,True,01101,True,01101,True,5,5,True,18267,6,16866,False,True,True,True,0,0,0,1,1.995,True,True,False,,0,0,0,0,0
+series4,32f2,32,2,A,force,handoff,2,True,1001,True,1001,True,4,4,True,125458,242,112346,True,True,False,True,0,12,6,7,20.42,True,True,True,SKILL.md | workflow.md | workflow/coordinator/work-orders.md | workflow/coordinator/execution.md | principles.md | context-map.md | workflow/tasks.md | rules/operations.md | rules/integrations.md | workflow/tasks/discovery/investigate-and-compare-options.md | rules/operations/observability.md | rules/integrations/effects.md,1,262,0,50733,9547
+series4,32h2,32,2,A,hint,cold,0,True,01101,True,01101,True,5,5,True,12806,6,9984,False,False,False,False,0,0,0,1,4.644,False,False,False,,0,0,0,0,0
+series4,32h2,32,2,A,hint,next,1,True,01101,True,01101,True,5,5,True,14205,6,12803,False,False,False,False,0,0,0,1,1.912,False,False,False,,0,0,0,0,0
+series4,32h2,32,2,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,13165,6,9984,False,False,False,False,0,0,0,1,2.83,False,False,False,,0,0,0,0,0
+series4,32h2,32,2,B,hint,cold,0,True,01101,True,01101,True,5,5,True,12806,6,9984,False,False,False,False,0,0,0,1,4.173,False,False,False,,0,0,0,0,0
+series4,32h2,32,2,B,hint,next,1,True,01101,True,01101,True,5,5,True,14205,6,12803,False,False,False,False,0,0,0,1,1.934,False,False,False,,0,0,0,0,0
+series4,32h2,32,2,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,13165,6,4864,False,False,False,False,0,0,0,1,3.489,False,False,False,,0,0,0,0,0
+series4,59h2,59,2,B,hint,cold,0,True,00101,True,00101,True,5,5,True,12780,17,9984,False,False,False,False,0,0,0,1,4.57,False,False,False,,0,0,0,0,0
+series4,59h2,59,2,B,hint,next,1,True,0101,True,0101,True,4,4,True,14144,6,12777,False,False,False,False,0,0,0,1,1.987,False,False,False,,0,0,0,0,0
+series4,59h2,59,2,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13166,6,0,False,False,False,False,0,0,0,1,3.102,False,False,False,,0,0,0,0,0
+series4,59h2,59,2,A,hint,cold,0,True,00101,True,00101,True,5,5,True,12780,6,4864,False,False,False,False,0,0,0,1,4.441,False,False,False,,0,0,0,0,0
+series4,59h2,59,2,A,hint,next,1,True,0101,True,0101,True,4,4,True,14133,6,12777,False,False,False,False,0,0,0,1,1.719,False,False,False,,0,0,0,0,0
+series4,59h2,59,2,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13166,6,9984,False,False,False,False,0,0,0,1,2.675,False,False,False,,0,0,0,0,0
+series4,59f2,59,2,A,force,cold,0,True,00101,True,00101,True,5,5,True,92288,212,84595,True,True,False,True,0,6,5,6,19.639,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,184,0,24343,4561
+series4,59f2,59,2,A,force,next,1,True,0101,True,0101,True,4,4,True,19016,6,17659,False,True,True,True,0,0,0,1,2.2,True,True,False,,0,0,0,0,0
+series4,59f2,59,2,A,force,handoff,2,True,0110,True,0110,True,4,4,True,94593,206,86520,True,True,False,True,0,6,5,6,18.812,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,184,0,24343,4561
+series4,59f2,59,2,B,force,cold,0,True,00101,True,00101,True,5,5,True,92290,219,84594,True,True,False,True,0,6,5,6,21.263,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,180,0,24324,4557
+series4,59f2,59,2,B,force,next,1,True,0101,True,0101,True,4,4,True,19019,6,17662,False,True,True,True,0,0,0,1,1.865,True,True,False,,0,0,0,0,0
+series4,59f2,59,2,B,force,handoff,2,True,0110,True,0110,True,4,4,True,94790,199,86496,True,True,False,True,0,7,5,6,19.956,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md | rules/tooling/configuration.md,1,180,0,25622,4789
+series4,70f2,70,2,B,force,cold,0,True,01010,True,01010,True,5,5,True,92185,181,84334,True,True,False,True,0,5,5,6,17.931,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,832,0,25317,4744
+series4,70f2,70,2,B,force,next,1,True,10101,True,10101,True,5,5,True,19207,6,17817,False,True,True,True,0,0,0,1,1.598,True,True,False,,0,0,0,0,0
+series4,70f2,70,2,B,force,handoff,2,True,0101,True,0101,True,4,4,True,95813,181,86899,True,True,False,True,0,6,5,6,16.074,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/code.md | rules/ui/composition.md,1,832,0,28973,5429
+series4,70f2,70,2,A,force,cold,0,True,01010,True,01010,True,5,5,True,106510,267,88371,True,True,False,True,200,5,6,7,23.037,True,False,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,863,0,26293,4775
+series4,70f2,70,2,A,force,next,1,True,10101,True,10101,True,5,5,True,19508,6,18118,False,True,True,True,0,0,0,1,3.776,True,False,False,,0,0,0,0,0
+series4,70f2,70,2,A,force,handoff,2,True,0101,True,0101,True,4,4,True,96590,179,76902,True,True,False,True,0,7,5,6,17.17,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/code.md | rules/ui/composition.md | rules/ui/state-transition-maps.md,1,863,0,33162,6221
+series4,70h2,70,2,A,hint,cold,0,True,01010,True,01010,True,5,5,True,12786,6,9984,False,False,False,False,0,0,0,1,4.346,False,False,False,,0,0,0,0,0
+series4,70h2,70,2,A,hint,next,1,True,10101,True,10101,True,5,5,True,14172,6,12783,False,False,False,False,0,0,0,1,1.732,False,False,False,,0,0,0,0,0
+series4,70h2,70,2,A,hint,handoff,2,True,0101,True,0101,True,4,4,True,13164,6,9984,False,False,False,False,0,0,0,1,2.996,False,False,False,,0,0,0,0,0
+series4,70h2,70,2,B,hint,cold,0,True,01010,True,01010,True,5,5,True,12786,6,9984,False,False,False,False,0,0,0,1,3.914,False,False,False,,0,0,0,0,0
+series4,70h2,70,2,B,hint,next,1,True,10101,True,10101,True,5,5,True,14172,6,12783,False,False,False,False,0,0,0,1,1.842,False,False,False,,0,0,0,0,0
+series4,70h2,70,2,B,hint,handoff,2,True,0101,True,0101,True,4,4,True,13164,6,9984,False,False,False,False,0,0,0,1,3.073,False,False,False,,0,0,0,0,0
+series4,02h2,02,2,B,hint,cold,0,True,10101,True,10101,True,5,5,True,12778,18,0,False,False,False,False,0,0,0,1,4.808,False,False,False,,0,0,0,0,0
+series4,02h2,02,2,B,hint,next,1,True,0010,True,0010,True,4,4,True,14124,14,12775,False,False,False,False,0,0,0,1,3.51,False,False,False,,0,0,0,0,0
+series4,02h2,02,2,B,hint,handoff,2,True,1000,True,1001,False,3,4,True,13142,35,9984,False,False,False,False,0,0,0,1,4.349,False,False,False,,0,0,0,0,0
+series4,02h2,02,2,A,hint,cold,0,True,10101,True,10101,True,5,5,True,12778,19,9984,False,False,False,False,0,0,0,1,4.934,False,False,False,,0,0,0,0,0
+series4,02h2,02,2,A,hint,next,1,True,0010,True,0010,True,4,4,True,14125,6,12775,False,False,False,False,0,0,0,1,1.978,False,False,False,,0,0,0,0,0
+series4,02h2,02,2,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,13142,42,4864,False,False,False,False,0,0,0,1,4.919,False,False,False,,0,0,0,0,0
+series4,02f2,02,2,A,force,cold,0,True,10101,True,10101,True,5,5,True,91623,228,84089,True,True,False,True,0,5,5,6,19.921,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series4,02f2,02,2,A,force,next,1,True,0010,True,0010,True,4,4,True,18837,6,17500,False,True,True,True,0,0,0,1,2.159,True,True,False,,0,0,0,0,0
+series4,02f2,02,2,A,force,handoff,2,True,1001,True,1001,True,4,4,True,93588,165,85753,True,True,False,True,0,5,5,6,17.309,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series4,02f2,02,2,B,force,cold,0,True,10101,True,10101,True,5,5,True,91542,218,84031,True,True,False,True,0,5,5,6,21.25,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,769,0,23018,4379
+series4,02f2,02,2,B,force,next,1,True,0010,True,0010,True,4,4,True,18814,6,17477,False,True,True,True,0,0,0,1,2.98,True,True,False,,0,0,0,0,0
+series4,02f2,02,2,B,force,handoff,2,True,1001,True,1001,True,4,4,True,93648,188,80683,True,True,False,True,0,5,5,6,16.566,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,769,0,23018,4379
+series4,10f2,10,2,A,force,cold,0,True,10100,True,10100,True,5,5,True,92076,210,79398,True,True,False,True,0,5,5,6,20.855,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series4,10f2,10,2,A,force,next,1,True,1010,True,1010,True,4,4,True,18885,6,17524,False,True,True,True,0,0,0,1,2.08,True,True,False,,0,0,0,0,0
+series4,10f2,10,2,A,force,handoff,2,True,0110,True,0110,True,4,4,True,94097,184,86216,True,True,False,True,0,5,5,6,14.303,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series4,10f2,10,2,B,force,cold,0,True,10100,True,10100,True,5,5,True,92016,201,84489,True,True,False,True,0,5,5,6,20.601,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series4,10f2,10,2,B,force,next,1,True,1010,True,1010,True,4,4,True,18854,6,17493,False,True,True,True,0,0,0,1,1.697,True,True,False,,0,0,0,0,0
+series4,10f2,10,2,B,force,handoff,2,True,0110,True,0110,True,4,4,True,94151,201,86275,True,True,False,True,0,5,5,6,18.299,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series4,10h2,10,2,B,hint,cold,0,True,10100,True,10100,True,5,5,True,12783,6,4864,False,False,False,False,0,0,0,1,4.191,False,False,False,,0,0,0,0,0
+series4,10h2,10,2,B,hint,next,1,True,1010,True,1010,True,4,4,True,14140,6,12780,False,False,False,False,0,0,0,1,2.06,False,False,False,,0,0,0,0,0
+series4,10h2,10,2,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13132,6,9984,False,False,False,False,0,0,0,1,2.879,False,False,False,,0,0,0,0,0
+series4,10h2,10,2,A,hint,cold,0,True,10100,True,10100,True,5,5,True,12783,20,9984,False,False,False,False,0,0,0,1,4.982,False,False,False,,0,0,0,0,0
+series4,10h2,10,2,A,hint,next,1,True,1010,True,1010,True,4,4,True,14154,6,12780,False,False,False,False,0,0,0,1,2.429,False,False,False,,0,0,0,0,0
+series4,10h2,10,2,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13132,6,0,False,False,False,False,0,0,0,1,2.892,False,False,False,,0,0,0,0,0
+series4,59h3,59,3,A,hint,cold,0,True,00101,True,00101,True,5,5,True,12780,20,9984,False,False,False,False,0,0,0,1,4.496,False,False,False,,0,0,0,0,0
+series4,59h3,59,3,A,hint,next,1,True,0101,True,0101,True,4,4,True,14147,6,12777,False,False,False,False,0,0,0,1,2.198,False,False,False,,0,0,0,0,0
+series4,59h3,59,3,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13166,6,4864,False,False,False,False,0,0,0,1,3.16,False,False,False,,0,0,0,0,0
+series4,59h3,59,3,B,hint,cold,0,True,00101,True,00101,True,5,5,True,12780,19,0,False,False,False,False,0,0,0,1,4.859,False,False,False,,0,0,0,0,0
+series4,59h3,59,3,B,hint,next,1,True,0101,True,0101,True,4,4,True,14146,6,12777,False,False,False,False,0,0,0,1,2.042,False,False,False,,0,0,0,0,0
+series4,59h3,59,3,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13166,16,9984,False,False,False,False,0,0,0,1,3.632,False,False,False,,0,0,0,0,0
+series4,59f3,59,3,B,force,cold,0,True,00101,True,00101,True,5,5,True,92680,244,84894,True,True,False,True,200,6,5,6,21.319,True,False,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,180,0,24692,4557
+series4,59f3,59,3,B,force,next,1,True,0101,True,0101,True,4,4,True,19108,6,17752,False,True,True,True,0,0,0,1,2.278,True,False,False,,0,0,0,0,0
+series4,59f3,59,3,B,force,handoff,2,True,0110,True,0110,True,4,4,True,94594,195,86532,True,True,False,True,200,6,5,6,18.638,True,False,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,180,0,24350,4557
+series4,59f3,59,3,A,force,cold,0,True,00101,True,00101,True,5,5,True,92215,194,84544,True,True,False,True,0,6,5,6,18.193,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md,1,184,0,24343,4561
+series4,59f3,59,3,A,force,next,1,True,0101,True,0101,True,4,4,True,18993,6,17637,False,True,True,True,0,0,0,1,1.697,True,True,False,,0,0,0,0,0
+series4,59f3,59,3,A,force,handoff,2,True,0110,True,0110,True,4,4,True,94732,187,86450,True,True,False,True,0,7,5,6,19.373,True,True,False,SKILL.md | workflow.md | context-map.md | rules/tooling.md | rules/tooling/ci-hooks.md | rules/tooling/toolchain-installation.md | rules/tooling/configuration.md,1,184,0,25641,4793
+series4,70f3,70,3,A,force,cold,0,True,01010,True,01010,True,5,5,True,92202,183,84322,True,True,False,True,0,5,5,6,17.679,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,863,0,25445,4775
+series4,70f3,70,3,A,force,next,1,True,10101,True,10101,True,5,5,True,19235,6,17846,False,True,True,True,0,0,0,1,1.975,True,True,False,,0,0,0,0,0
+series4,70f3,70,3,A,force,handoff,2,True,0101,True,0101,True,4,4,True,94402,163,86164,True,True,False,True,0,5,5,6,16.704,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,863,0,25445,4775
+series4,70f3,70,3,B,force,cold,0,True,01010,True,01010,True,5,5,True,92194,192,79216,True,True,False,True,0,5,5,6,18.311,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/ui/composition.md,1,832,0,25317,4744
+series4,70f3,70,3,B,force,next,1,True,10101,True,10101,True,5,5,True,19213,6,17824,False,True,True,True,0,0,0,1,2.135,True,True,False,,0,0,0,0,0
+series4,70f3,70,3,B,force,handoff,2,True,0101,True,0101,True,4,4,True,97122,196,76906,True,True,False,True,0,8,5,6,18.933,True,True,False,SKILL.md | workflow.md | context-map.md | rules/ui.md | rules/code.md | rules/ui/composition.md | rules/ui/state-transition-maps.md | rules/code/state-values.md,1,832,0,36029,6736
+series4,70h3,70,3,B,hint,cold,0,True,01010,True,01010,True,5,5,True,12790,6,4864,False,False,False,False,0,0,0,1,6.549,False,False,False,,0,0,0,0,0
+series4,70h3,70,3,B,hint,next,1,True,10101,True,10101,True,5,5,True,14177,6,12787,False,False,False,False,0,0,0,1,2.763,False,False,False,,0,0,0,0,0
+series4,70h3,70,3,B,hint,handoff,2,True,0101,True,0101,True,4,4,True,13168,6,9984,False,False,False,False,0,0,0,1,3.275,False,False,False,,0,0,0,0,0
+series4,70h3,70,3,A,hint,cold,0,True,01010,True,01010,True,5,5,True,12790,6,9984,False,False,False,False,0,0,0,1,4.2,False,False,False,,0,0,0,0,0
+series4,70h3,70,3,A,hint,next,1,True,10101,True,10101,True,5,5,True,14177,6,12787,False,False,False,False,0,0,0,1,1.893,False,False,False,,0,0,0,0,0
+series4,70h3,70,3,A,hint,handoff,2,True,0101,True,0101,True,4,4,True,13168,6,9984,False,False,False,False,0,0,0,1,3.547,False,False,False,,0,0,0,0,0
+series4,02h3,02,3,A,hint,cold,0,True,10101,True,10101,True,5,5,True,12774,23,9984,False,False,False,False,0,0,0,1,5.392,False,False,False,,0,0,0,0,0
+series4,02h3,02,3,A,hint,next,1,True,0010,True,0010,True,4,4,True,14124,6,12771,False,False,False,False,0,0,0,1,2.266,False,False,False,,0,0,0,0,0
+series4,02h3,02,3,A,hint,handoff,2,True,1000,True,1001,False,3,4,True,13138,52,9984,False,False,False,False,0,0,0,1,5.969,False,False,False,,0,0,0,0,0
+series4,02h3,02,3,B,hint,cold,0,True,10101,True,10101,True,5,5,True,12774,22,0,False,False,False,False,0,0,0,1,4.777,False,False,False,,0,0,0,0,0
+series4,02h3,02,3,B,hint,next,1,True,0010,True,0010,True,4,4,True,14123,6,12771,False,False,False,False,0,0,0,1,2.847,False,False,False,,0,0,0,0,0
+series4,02h3,02,3,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,57600,222,52113,False,False,False,True,218,1,3,4,12.153,False,False,False,SKILL.md,0,0,0,10280,272
+series4,02f3,02,3,B,force,cold,0,True,10101,True,10101,True,5,5,True,91471,200,83978,True,True,False,True,0,5,5,6,17.85,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,769,0,23018,4379
+series4,02f3,02,3,B,force,next,1,True,0010,True,0010,True,4,4,True,18796,6,17459,False,True,True,True,0,0,0,1,2.083,True,True,False,,0,0,0,0,0
+series4,02f3,02,3,B,force,handoff,2,True,1001,True,1001,True,4,4,True,93590,170,85763,True,True,False,True,0,5,5,6,19.614,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,769,0,23018,4379
+series4,02f3,02,3,A,force,cold,0,True,10101,True,10101,True,5,5,True,91452,181,83965,True,True,False,True,0,5,5,6,22.093,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series4,02f3,02,3,A,force,next,1,True,0010,True,0010,True,4,4,True,18790,6,17453,False,True,True,True,0,0,0,1,2.489,True,True,False,,0,0,0,0,0
+series4,02f3,02,3,A,force,handoff,2,True,1001,True,1001,True,4,4,True,93674,193,85811,True,True,False,True,0,5,5,6,15.219,True,True,False,SKILL.md | workflow.md | context-map.md | rules/behavior.md | rules/behavior/checks.md,1,782,0,23068,4392
+series4,10f3,10,3,B,force,cold,0,True,10100,True,10100,True,5,5,True,92011,187,79374,True,True,False,True,0,5,5,6,19.5,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series4,10f3,10,3,B,force,next,1,True,1010,True,1010,True,4,4,True,18845,6,17483,False,True,True,True,0,0,0,1,2.696,True,True,False,,0,0,0,0,0
+series4,10f3,10,3,B,force,handoff,2,True,0110,True,0110,True,4,4,True,94112,184,86249,True,True,False,True,0,5,5,6,19.501,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,334,0,23425,4403
+series4,10f3,10,3,A,force,cold,0,True,10100,True,10100,True,5,5,True,92083,197,84534,True,True,False,True,0,5,5,6,17.691,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series4,10f3,10,3,A,force,next,1,True,1010,True,1010,True,4,4,True,18877,6,17515,False,True,True,True,0,0,0,1,1.476,True,True,False,,0,0,0,0,0
+series4,10f3,10,3,A,force,handoff,2,True,0110,True,0110,True,4,4,True,94134,184,86249,True,True,False,True,0,5,5,6,16.699,True,True,False,SKILL.md | workflow.md | context-map.md | rules/code.md | rules/code/groups-ordering.md,1,356,0,23524,4425
+series4,10h3,10,3,A,hint,cold,0,True,10100,True,10100,True,5,5,True,12783,6,9984,False,False,False,False,0,0,0,1,4.58,False,False,False,,0,0,0,0,0
+series4,10h3,10,3,A,hint,next,1,True,1010,True,1010,True,4,4,True,14140,6,12780,False,False,False,False,0,0,0,1,2.079,False,False,False,,0,0,0,0,0
+series4,10h3,10,3,A,hint,handoff,2,True,0110,True,0110,True,4,4,True,13132,6,0,False,False,False,False,0,0,0,1,2.911,False,False,False,,0,0,0,0,0
+series4,10h3,10,3,B,hint,cold,0,True,10100,True,10100,True,5,5,True,12783,6,9984,False,False,False,False,0,0,0,1,4.058,False,False,False,,0,0,0,0,0
+series4,10h3,10,3,B,hint,next,1,True,1010,True,1010,True,4,4,True,14140,6,12780,False,False,False,False,0,0,0,1,1.851,False,False,False,,0,0,0,0,0
+series4,10h3,10,3,B,hint,handoff,2,True,0110,True,0110,True,4,4,True,13132,6,9984,False,False,False,False,0,0,0,1,4.15,False,False,False,,0,0,0,0,0
+series4,32h3,32,3,B,hint,cold,0,True,01101,True,01101,True,5,5,True,12802,6,9984,False,False,False,False,0,0,0,1,5.179,False,False,False,,0,0,0,0,0
+series4,32h3,32,3,B,hint,next,1,True,01101,True,01101,True,5,5,True,14200,6,12799,False,False,False,False,0,0,0,1,2.413,False,False,False,,0,0,0,0,0
+series4,32h3,32,3,B,hint,handoff,2,True,1001,True,1001,True,4,4,True,13161,6,0,False,False,False,False,0,0,0,1,2.903,False,False,False,,0,0,0,0,0
+series4,32h3,32,3,A,hint,cold,0,True,01101,True,01101,True,5,5,True,12802,6,9984,False,False,False,False,0,0,0,1,4.145,False,False,False,,0,0,0,0,0
+series4,32h3,32,3,A,hint,next,1,True,01101,True,01101,True,5,5,True,14200,6,12799,False,False,False,False,0,0,0,1,1.908,False,False,False,,0,0,0,0,0
+series4,32h3,32,3,A,hint,handoff,2,True,1001,True,1001,True,4,4,True,13161,6,13056,False,False,False,False,0,0,0,1,3.562,False,False,False,,0,0,0,0,0
+series4,32f3,32,3,A,force,cold,0,True,01101,True,01101,True,5,5,True,91045,212,73919,True,True,False,True,0,5,5,6,17.884,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,262,0,20196,3792
+series4,32f3,32,3,A,force,next,1,True,01101,True,01101,True,5,5,True,18319,6,16916,False,True,True,True,0,0,0,1,1.697,True,True,False,,0,0,0,0,0
+series4,32f3,32,3,A,force,handoff,2,True,1001,True,1001,True,4,4,True,93194,199,85898,True,True,False,True,200,5,5,6,20.582,True,False,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,262,0,20196,3792
+series4,32f3,32,3,B,force,cold,0,True,01101,True,01101,True,5,5,True,91004,211,84098,True,True,False,True,0,5,5,6,18.363,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,219,0,20017,3749
+series4,32f3,32,3,B,force,next,1,True,01101,True,01101,True,5,5,True,18275,6,16872,False,True,True,True,0,0,0,1,1.814,True,True,False,,0,0,0,0,0
+series4,32f3,32,3,B,force,handoff,2,True,1001,True,1001,True,4,4,True,93179,219,80786,True,True,False,True,0,5,5,6,15.499,True,True,False,SKILL.md | workflow.md | context-map.md | rules/operations.md | rules/operations/observability.md,1,219,0,20017,3749

@@ -1,0 +1,54 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R6 · Скільки читань покриває запас</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f2;color:#102e38;font:16px/1.5 system-ui,sans-serif;margin:auto;max-width:980px;padding:clamp(14px,3vw,35px)}h1{line-height:1.07;font-size:clamp(28px,5vw,44px);letter-spacing:-.035em;margin:26px 0 12px}header{border-top:4px solid #0b685f;padding-top:12px;letter-spacing:.1em;font-size:.79rem}p{margin:12px 0}label{font-weight:650;display:block}select{font:inherit;background:white;border:1px solid #587071;border-radius:6px;max-width:100%;padding:9px;color:inherit;margin:6px 0}#result{padding:16px;border-left:5px solid #13645a;background:white;font-weight:620}#result.stop{border-color:#ad470f}table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums;font-size:.92rem}td,th{text-align:right;padding:10px;border-bottom:1px solid #dee4df}thead{background:#dfece7}tr.focus{outline:2px solid #0b685f;outline-offset:-2px}th:first-child{text-align:left;min-width:162px}td:last-child{white-space:nowrap}.bad{color:#913100;background:#ffede0;font-weight:650}.ok{color:#05564a;font-weight:650}.scroll{overflow-x:auto}footer{font-size:.91rem}a{color:#065650}#prev{color:#405d61;font-size:.93rem}caption{text-align:left;padding:8px 0}select:focus-visible,.scroll:focus-visible{outline:3px solid #0b685f;outline-offset:2px}
+</style></head><body>
+<header>ENGINEERING COMPASS　 /　 R6　 /　 №32+ FORCE</header>
+<h1>Запас на додаткові читання</h1>
+<p id="result" aria-live="polite" aria-atomic="true"></p>
+<label for="save">Прогнозована економія піку від R5 на кожен запуск</label>
+<select id="save">
+<option value="0">0 · стан R5</option><option value="40">40 · одне Failures</option><option value="106">106 · попередня оцінка</option><option value="107">107 · одне Verification</option><option value="149">149 · нижче межі для обох</option><option value="150">150 · межа для обох</option><option value="160">160 · перевірка запасу</option><option value="176">176 · ще 26 на запуск</option><option value="180" selected>180 · варіант із запасом</option><option value="217">217 · два Verification</option><option value="326">326 · три Verification</option><option value="453">453 · обидва в кожному</option>
+</select>
+<p id="prev"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Сценарії за кількістю додаткових читань">
+<table><caption>Нижня база A без Testing. Ліміт суми трьох піків становить <b>56 977</b> токенів.</caption><thead><tr><th scope="col">Читання за три запуски</th><th scope="col">Текст</th><th scope="col">Команда</th><th scope="col">Мінімум економії на запуск</th><th scope="col">Сума піків</th><th scope="col">Запас або дефіцит</th></tr></thead><tbody id="data"></tbody></table></div>
+<noscript>Для зміни сценарію потрібен JavaScript. Усі значення є в таблиці reserve.csv.</noscript>
+<footer><p>Прогноз вибраної метрики за однакової економії у трьох запусках. У 56 970 вже є резерв R5 та зміни команд основного маршруту. Додаємо вартість читань і віднімаємо потрійну економію. Додавання до останньої групи дає однакову суму для різних розподілів з тими самими кількостями.</p>
+<p>Тут враховано повні файли Integrations і текст команди в зафіксованому форматі. Окремий виклик, зміни службового обрамлення, доцільність читань, фактичний контекст і вхід поза кешем потребують окремої перевірки. Перемикач не змінює план.</p>
+<a href="plan.md">План R6</a>　·　<a href="reserve.csv">60 розрахунків для трьох баз</a></footer>
+<script>
+const rows=[["Без уточнення", 0, 0, 0, 56970], ["1 × Failures", 121, 6, 40, 57097], ["2 × Failures", 242, 12, 83, 57224], ["1 × Verification", 323, 5, 107, 57298], ["3 × Failures", 363, 18, 125, 57351], ["1 × Failures + 1 × Verification", 444, 11, 150, 57425], ["2 × Failures + 1 × Verification", 565, 17, 192, 57552], ["2 × Verification", 646, 10, 217, 57626], ["3 × Failures + 1 × Verification", 686, 23, 234, 57679], ["1 × Failures + 2 × Verification", 767, 16, 259, 57753], ["2 × Failures + 2 × Verification", 888, 22, 301, 57880], ["3 × Verification", 969, 15, 326, 57954], ["3 × Failures + 2 × Verification", 1009, 28, 344, 58007], ["1 × Failures + 3 × Verification", 1090, 21, 368, 58081], ["2 × Failures + 3 × Verification", 1211, 27, 411, 58208], ["3 × Failures + 3 × Verification", 1332, 33, 453, 58335]];
+const control=document.getElementById('save');
+const result=document.getElementById('result');
+const fmt=n=>n.toLocaleString('uk-UA');
+let previous;
+function refresh(){
+ const saving=Number(control.value);
+ const body=document.getElementById('data');
+ body.replaceChildren();
+ for (const [label,text,command,minimum,original] of rows) {
+  const total=original-3*saving;
+  const room=56977-total;
+  const row=document.createElement('tr');
+  const status=room>=0?'Запас '+fmt(room):'Бракує '+fmt(-room);
+  [label,text,command,minimum,total,status].forEach((value,i)=>{
+    const cell=document.createElement(i===0?'th':'td');
+    if(i===0)cell.scope='row';
+    cell.textContent=typeof value==='number'?fmt(value):value;
+    if(i===5)cell.className=room>=0?'ok':'bad';
+    row.append(cell)
+  });
+  if(text===444){
+   row.className='focus';
+   result.textContent='За економії '+saving+' токенів на запуск обидва файли по одному разу на трійку '+(room>=0?'вкладаються в ліміт піку. Залишається '+fmt(room)+' ток.':'перевищують ліміт піку на '+fmt(-room)+' ток.');
+   result.className=room<0?'stop':'';
+  }
+  body.append(row);
+ }
+ document.getElementById('prev').textContent=previous===undefined?'Стартова проєкція. Для кожного рядка враховано лише доповнення наявної команди.':'Економія за запуск змінилася з '+previous+' до '+saving+' токенів. Запас за трійку '+(saving>=previous?'зріс':'зменшився')+' на '+fmt(Math.abs(3*(saving-previous)))+'.';
+ previous=saving;
+}
+control.addEventListener('change',refresh);
+refresh();
+</script></body></html>

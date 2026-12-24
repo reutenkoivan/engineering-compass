@@ -1,0 +1,49 @@
+N, complete, entered, routes, input, uncached, calls
+primary force (54, 53, 53, {'pass': 43, 'fail': 9, '?': 2}, 5360887, 555087, 332)
+primary hint (54, 53, 45, {'fail': 43, 'na': 9, '?': 1, 'pass': 1}, 2373597, 294471, 173)
+original force (15, 15, 15, {'pass': 12, 'fail': 3}, 1384024, 100401, 90)
+original hint (15, 15, 3, {'na': 12, 'fail': 3}, 313142, 49551, 24)
+receipt receipt (6, 6, 3, {'pass': 6}, 216859, 27076, 15)
+trial force (18, 18, 18, {'fail': 13, 'pass': 5}, 2326809, 260668, 129)
+trial hint (18, 18, 18, {'fail': 15, 'pass': 3}, 1448526, 193811, 90)
+guard B/A % force {'input': 2.63, 'fresh': -0.01, 'peak': 1.23, 'calls': 1.56}
+guard B/A % hint {'input': 106.44, 'fresh': 77.42, 'peak': 44.79, 'calls': 72.73}
+rule32 B ['force1-rule32-B', 'force2-rule32-B', 'force3-rule32-B'] ['95058', '96370', '95372'] ['missing rules/code.md', 'missing rules/code.md', 'missing rules/code.md']
+original70 A ['force1-original70-A', 'force2-original70-A', 'force3-original70-A'] ['92692', '92778', '92747'] ['missing rules/ui/state-transition-maps.md', 'missing rules/ui/state-transition-maps.md', 'missing rules/ui/state-transition-maps.md']
+rule70 B ['force1-rule70-B', 'force2-rule70-B', 'force3-rule70-B'] ['95194', '127843', '111891'] ['ok', 'ok', 'ok']
+draft A ['force1-draft-A', 'force2-draft-A', 'force3-draft-A'] ['139783', '122918', '151166'] ['ok', 'missing rules/behavior/scenarios.md', 'missing rules/behavior/scenarios.md']
+draft B ['force1-draft-B', 'force2-draft-B', 'force3-draft-B'] ['151128', '128208', '128467'] ['missing rules/behavior/scenarios.md', 'early SKILL', 'early SKILL']
+draftPath B ['force1-draftPath-B', 'force2-draftPath-B', 'force3-draftPath-B'] ['154998', '151414', '138699'] ['missing rules/behavior/scenarios.md', 'missing rules/behavior/scenarios.md', 'missing rules/behavior/scenarios.md']
+draftPlain B ['force1-draftPlain-B', 'force2-draftPlain-B', 'force3-draftPlain-B'] ['151444', '151336', '153675'] ['missing rules/behavior/scenarios.md', 'missing rules/behavior/scenarios.md', 'missing rules/behavior/scenarios.md']
+illustration force1-rule32-B [(685, 2), (663, 1)] in-window + 1348 repeated + 2033 vs actual % 2.14
+illustration force2-rule32-B [(685, 2), (663, 1)] in-window + 1348 repeated + 2033 vs actual % 2.11
+illustration force3-rule32-B [(685, 2), (663, 1)] in-window + 1348 repeated + 2033 vs actual % 2.13
+illustration force1-original70-A [(761, 1)] in-window + 761 repeated + 761 vs actual % 0.82
+illustration force2-original70-A [(761, 1)] in-window + 761 repeated + 761 vs actual % 0.82
+illustration force3-original70-A [(761, 1)] in-window + 761 repeated + 761 vs actual % 0.82
+illustration force1-draftPath-B [(857, 2)] in-window + 857 repeated + 1714 vs actual % 1.11
+illustration force2-draftPath-B [(857, 2)] in-window + 857 repeated + 1714 vs actual % 1.13
+illustration force3-draftPath-B [(857, 2)] in-window + 857 repeated + 1714 vs actual % 1.24
+illustration force1-draftPlain-B [(857, 2)] in-window + 857 repeated + 1714 vs actual % 1.13
+illustration force2-draftPlain-B [(857, 2)] in-window + 857 repeated + 1714 vs actual % 1.13
+illustration force3-draftPlain-B [(857, 2)] in-window + 857 repeated + 1714 vs actual % 1.12
+complete files by reach, primary only
+context-map.md [53, 2]
+rules/integrations.md [4, 0]
+rules/ui.md [11, 0]
+workflow/tasks/behavior/user-scenarios.md [6, 1]
+rules/behavior.md [24, 3]
+entered completed hint, first, full irrespective of order 44 Counter({'early SKILL': 16, 'early context-map': 11, 'missing workflow.md': 6, 'missing context-map.md': 6, 'early workflow': 2, 'missing rules/ui.md': 1, 'ok': 1, 'missing SKILL.md': 1}) {'SKILL.md': 40, 'workflow.md': 20, 'context-map.md': 2}
+rule32 [272859, 286800, 51504, 64863]
+rule10 [276454, 284377, 65161, 65434]
+rule59 [280573, 286094, 91747, 77981]
+original70, revised illustration 1387
+planning reference, both arms rule32 B force 573600
+planning reference, both arms rule32 A force 545718
+planning reference, both arms rule10 B force 568754
+planning reference, both arms rule59 B force 572188
+planning reference, both arms rule32 B hint 129726
+planning reference, both arms rule32 A hint 103008
+36 assignments 2492994
+additional code row example 1370 1.5062724703967985
+Scenarios missing, only issue [('force1-draftPath-B', ['Required full read not verified: rules/behavior/scenarios.md']), ('force2-draftPath-B', ['Required full read not verified: rules/behavior/scenarios.md']), ('force3-draftPath-B', ['Required full read not verified: rules/behavior/scenarios.md']), ('force1-draftPlain-B', ['Required full read not verified: rules/behavior/scenarios.md']), ('force2-draftPlain-B', ['Required full read not verified: rules/behavior/scenarios.md']), ('force3-draftPlain-B', ['Required full read not verified: rules/behavior/scenarios.md'])]
