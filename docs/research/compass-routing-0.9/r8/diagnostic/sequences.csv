@@ -1,0 +1,7 @@
+﻿block,kind,first,second,expected,passed,processes,orders
+1,L,0,0,00,True,"[""lookup"",""other""]","[""ok"",""ok""]"
+1,D,0,1,01,True,"[""analysis"",""analysis""]","[""missing"",""ok""]"
+2,L,0,0,00,True,"[""lookup"",""other""]","[""ok"",""ok""]"
+2,D,0,1,01,True,"[""analysis"",""analysis""]","[""ok"",""ok""]"
+3,L,0,0,00,True,"[""other"",""lookup""]","[""extra"",""ok""]"
+3,D,0,1,01,True,"[""analysis"",""analysis""]","[""ok"",""ok""]"

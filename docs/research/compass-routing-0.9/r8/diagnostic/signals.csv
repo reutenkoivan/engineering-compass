@@ -1,0 +1,13 @@
+﻿case,metric,values,signal
+L0,process_error,"[null,null,""partial:workflow/coordinator/execution.md,principles.md,workflow/tasks.md""]",no
+L0,orders,"[null,null,""extra""]",no
+L0,index_error,"[null,null,""extra""]",no
+L1,process_error,"[""index-only"",""index-only"",null]",index-only
+L1,orders,"[null,null,null]",no
+L1,index_error,"[""isolated"",""isolated"",null]",isolated
+D0,process_error,"[null,null,null]",no
+D0,orders,"[""missing"",null,null]",no
+D0,index_error,"[null,null,null]",no
+D1,process_error,"[null,null,null]",no
+D1,orders,"[null,null,null]",no
+D1,index_error,"[null,null,null]",no

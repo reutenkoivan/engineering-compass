@@ -1,0 +1,6 @@
+wave 0 2 complete, input 128539 gate calibration
+wave 1 6 complete, input 552725 gate False
+wave 2 not started per gate
+offline verified 8 unique threads; 30 unstarted; 20 + 16 controls
+6 traces OK
+Archive validation OK, CSV and direct evidence match after unpacking.

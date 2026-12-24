@@ -1,0 +1,25 @@
+﻿slot,role,condition,joint,first_extra
+R7-04,K,strict,False,extra workflow/coordinator/execution.md
+R7-04,K,verification,False,extra workflow/coordinator/execution.md
+R7-04,K,verification and classification,False,extra workflow/coordinator/execution.md
+R7-05,F,strict,False,extra workflow/coordinator/execution.md
+R7-05,F,verification,False,extra workflow/coordinator/execution.md
+R7-05,F,verification and classification,False,extra workflow/coordinator/execution.md
+R7-03,A,strict,False,extra rules/integrations/verification.md
+R7-03,A,verification,True,
+R7-03,A,verification and classification,True,
+R7-08,F,strict,False,extra workflow/coordinator/execution.md
+R7-08,F,verification,False,extra workflow/coordinator/execution.md
+R7-08,F,verification and classification,False,extra workflow/coordinator/execution.md
+R7-07,K,strict,False,extra workflow/coordinator/work-orders.md
+R7-07,K,verification,False,extra workflow/coordinator/work-orders.md
+R7-07,K,verification and classification,False,extra workflow/coordinator/work-orders.md
+R7-09,A,strict,False,extra rules/integrations/verification.md
+R7-09,A,verification,True,
+R7-09,A,verification and classification,True,
+R7-10,K,strict,False,extra workflow/tasks.md
+R7-10,K,verification,False,extra workflow/tasks.md
+R7-10,K,verification and classification,False,extra workflow/tasks.md
+R7-11,F,strict,True,
+R7-11,F,verification,True,
+R7-11,F,verification and classification,True,

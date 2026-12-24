@@ -1,0 +1,13 @@
+﻿metric,full,incomplete,any3,all3
+entered,8,1,8,8
+process_ok,8,1,6,2
+proper_orders,8,1,8,4
+index_ok,8,1,6,2
+domains_ok,8,1,4,3
+complete,8,1,8,6
+route,8,1,0,0
+content,8,1,8,8
+fmt,8,1,8,8
+joint,8,1,0,0
+verification_route,4,1,1,0
+analysis_route,4,1,0,0

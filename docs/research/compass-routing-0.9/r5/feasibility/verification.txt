@@ -1,0 +1,62 @@
+Frozen reader manifests OK
+R3 6 answers 1 complete routes
+base structure / links / order / archived tests OK
+r4 structure / links / order / archived tests OK
+trial structure / links / order / archived tests OK
+trial 1/3 none 273037 56858 -0.04064 5.92224 -1.61245 -0.03017
+trial 1/3 margin 273355 56936 0.07578 6.06755 -1.50927 0.07558
+trial 0/3 none 273037 56858 0.98531 9.74965 -1.39049 0.60818
+trial 0/3 margin 273355 56936 1.10292 9.90021 -1.28708 0.7146
+trial 0/3-low none 273037 56858 1.02043 9.76872 -1.38295 0.61127
+trial 0/3-low margin 273355 56936 1.13808 9.9193 -1.27954 0.71769
+route savings {'32+': (1881, 865), '32': (1277, 483), '10+': (1435, 566), '10+old': (1670, 717), '59+': (1066, 335)} total ['total', 7411, 6720, 5855, 865, 1881, ''] K map 950
+revised structure / links / order / archived tests OK
+revised 1/3 none 273043 56879 -0.03844 5.96136 -1.61375 -0.02068
+revised 1/3 margin 273361 56957 0.07798 6.10667 -1.51057 0.08507
+revised 0/3 none 273043 56879 0.98752 9.79018 -1.39179 0.61773
+revised 0/3 margin 273361 56957 1.10514 9.94074 -1.28838 0.72415
+revised 0/3-low none 273043 56879 1.02265 9.80926 -1.38425 0.62082
+revised 0/3-low margin 273361 56957 1.1403 9.95984 -1.28084 0.72725
+route savings {'32+': (1879, 858), '32': (1288, 489), '10+': (1434, 562), '10+old': (1658, 703), '59+': (1067, 334)} total ['total', 7411, 6720, 5862, 858, 1879, ''] K map 955
+final structure / links / order / archived tests OK
+final 1/3 none 272953 56876 -0.07139 5.95577 -1.6496 -0.04982
+final 1/3 margin 273271 56954 0.04503 6.10108 -1.54642 0.05592
+final 0/3 none 272953 56876 0.95424 9.78439 -1.42772 0.5884
+final 0/3 margin 273271 56954 1.07185 9.93495 -1.32431 0.69482
+final 0/3-low none 272953 56876 0.98935 9.80347 -1.42019 0.59148
+final 0/3-low margin 273271 56954 1.107 9.95405 -1.31677 0.69791
+route savings {'32+': (1909, 859), '32': (1319, 493), '10+': (1478, 573), '10+old': (1700, 713), '59+': (1110, 347)} total ['total', 7411, 6720, 5861, 859, 1909, ''] K map 946
+mapping final 121 map without trigger edits 929 deltas [859, 1909, 1319, 1478, 1110]
+checked structure / links / order / archived tests OK
+checked 1/3 none 273007 56903 -0.05162 6.00607 -1.635 -0.02542
+checked 1/3 margin 273325 56981 0.0648 6.15138 -1.53182 0.08033
+checked 0/3 none 273007 56903 0.97421 9.83651 -1.41309 0.61295
+checked 0/3 margin 273325 56981 1.09182 9.98707 -1.30968 0.71938
+checked 0/3-low none 273007 56903 1.00933 9.85559 -1.40556 0.61604
+checked 0/3-low margin 273325 56981 1.12698 10.00618 -1.30214 0.72247
+route savings {'32+': (1891, 850), '32': (1301, 484), '10+': (1466, 570), '10+old': (1688, 710), '59+': (1098, 344)} total ['total', 7411, 6720, 5870, 850, 1891, ''] K map 946
+mapping checked 121 map without trigger edits 929 deltas [850, 1891, 1301, 1466, 1098]
+r5 structure / links / order / archived tests OK
+r5 1/3 none 273001 56897 -0.05382 5.9949 -1.63597 -0.02949
+r5 1/3 margin 273319 56975 0.0626 6.1402 -1.5328 0.07626
+r5 0/3 none 273001 56897 0.97199 9.82493 -1.41407 0.60886
+r5 0/3 margin 273319 56975 1.08961 9.97549 -1.31066 0.71528
+r5 0/3-low none 273001 56897 1.00711 9.84401 -1.40653 0.61195
+r5 0/3-low margin 273319 56975 1.12476 9.99459 -1.30311 0.71838
+route savings {'32+': (1893, 852), '32': (1303, 486), '10+': (1466, 570), '10+old': (1688, 710), '59+': (1098, 344)} total ['total', 7411, 6720, 5868, 852, 1893, ''] K map 946
+mapping r5 121 map without trigger edits 929 deltas [852, 1893, 1303, 1466, 1098]
+command text False [273001, 56897] margin peak 56975 pct 9.994594
+command text True [273021, 56913] margin peak 56991 pct 10.025484
+verified structure / links / order / archived tests OK
+verified 1/3 none 272971 56876 -0.0648 5.95577 -1.64279 -0.04576
+verified 1/3 margin 273289 56954 0.05162 6.10108 -1.53961 0.05999
+verified 0/3 none 272971 56876 0.96089 9.78439 -1.42089 0.59249
+verified 0/3 margin 273289 56954 1.07851 9.93495 -1.31749 0.69891
+verified 0/3-low none 272971 56876 0.99601 9.80347 -1.41336 0.59558
+verified 0/3-low margin 273289 56954 1.11366 9.95405 -1.30994 0.702
+route savings {'32+': (1903, 859), '32': (1313, 493), '10+': (1470, 571), '10+old': (1692, 711), '59+': (1102, 345)} total ['total', 7411, 6720, 5861, 859, 1903, ''] K map 946
+mapping verified 121 map without trigger edits 929 deltas [859, 1903, 1313, 1470, 1102]
+command text False [272971, 56876] margin peak 56954 pct 9.954052
+command text True [272991, 56892] margin peak 56970 pct 9.984942
+Verified tokens and projections
+Counter, wrong arm, truncation, integer and aggregate cutoffs OK. Uncached is unobserved.

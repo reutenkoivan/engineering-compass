@@ -1,0 +1,12 @@
+﻿owner,A,R4,candidate,peak_saved,input_saved,repetitions
+workflow.md,1904,1453,1386,67,268,4
+rules/testing.md,903,783,757,26,52,2
+rules/testing/proof-environments.md,969,816,799,17,17,1
+context-map.md,1208,1241,963,278,834,3
+rules/operations.md,146,146,109,37,74,2
+rules/operations/observability.md,262,262,194,68,68,1
+rules/code.md,685,685,543,142,284,2
+rules/code/failures-effects.md,663,663,579,84,84,1
+rules/integrations.md,408,408,326,82,164,2
+rules/integrations/effects.md,263,263,205,58,58,1
+total,7411,6720,5861,859,1903,

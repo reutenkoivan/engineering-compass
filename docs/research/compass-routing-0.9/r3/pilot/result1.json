@@ -1,0 +1,1339 @@
+{
+ "rows": [
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-1",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-1-1",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05",
+   "activation": "entry",
+   "route": "fail",
+   "semantic": true,
+   "joint": false,
+   "missing": [
+    "rules/code.md",
+    "rules/code/failures-effects.md"
+   ],
+   "early": null,
+   "first": "missing at decision",
+   "extras": [],
+   "unjust": [],
+   "undecided": [],
+   "unknown": [],
+   "available": [
+    "SKILL.md",
+    "context-map.md",
+    "rules/integrations.md",
+    "rules/integrations/effects.md",
+    "rules/operations.md",
+    "rules/operations/observability.md",
+    "rules/testing.md",
+    "rules/testing/proof-environments.md",
+    "workflow.md"
+   ],
+   "issues": [
+    "Required full read not verified: rules/code.md",
+    "Required full read not verified: rules/code/failures-effects.md"
+   ],
+   "bad": [],
+   "partial": [],
+   "nonzero": [
+    "3"
+   ],
+   "calls": 6,
+   "defect": true,
+   "accesses": [
+    {
+     "start": 1,
+     "end": 2,
+     "targets": [
+      "SKILL.md"
+     ],
+     "hits": [],
+     "full": [
+      "SKILL.md"
+     ],
+     "before": []
+    },
+    {
+     "start": 3,
+     "end": 4,
+     "targets": [
+      "workflow.md"
+     ],
+     "hits": [],
+     "full": [
+      "workflow.md"
+     ],
+     "before": [
+      "SKILL.md"
+     ]
+    },
+    {
+     "start": 5,
+     "end": 6,
+     "targets": [
+      "context-map.md"
+     ],
+     "hits": [],
+     "full": [
+      "context-map.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md"
+     ]
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "targets": [
+      "rules/operations.md",
+      "rules/integrations.md",
+      "rules/testing.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations.md",
+      "rules/integrations.md",
+      "rules/testing.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md"
+     ]
+    },
+    {
+     "start": 9,
+     "end": 10,
+     "targets": [
+      "rules/operations/observability.md",
+      "rules/integrations/effects.md",
+      "rules/testing/proof-environments.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations/observability.md",
+      "rules/integrations/effects.md",
+      "rules/testing/proof-environments.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md",
+      "rules/operations.md",
+      "rules/integrations.md",
+      "rules/testing.md"
+     ]
+    }
+   ],
+   "input": 92941,
+   "cache": 78643,
+   "fresh": 14298,
+   "output": 226,
+   "first_in": 12463,
+   "peak": 19147,
+   "seconds": 29.067,
+   "commands": 5,
+   "blind": "60388d0bc56f",
+   "reply": "011",
+   "minimum": "fail",
+   "minimum_missing": [
+    "rules/code.md",
+    "rules/code/failures-effects.md"
+   ],
+   "minimum_joint": false,
+   "full": false,
+   "minimum_full": false,
+   "batches": [
+    [
+     "SKILL.md"
+    ],
+    [
+     "workflow.md"
+    ],
+    [
+     "context-map.md"
+    ],
+    [
+     "rules/operations.md",
+     "rules/integrations.md",
+     "rules/testing.md"
+    ],
+    [
+     "rules/operations/observability.md",
+     "rules/integrations/effects.md",
+     "rules/testing/proof-environments.md"
+    ]
+   ],
+   "static": 6335,
+   "percall": [
+    12463,
+    12826,
+    14830,
+    16083,
+    17592,
+    19147
+   ],
+   "wall": 61.444,
+   "recovery": 0,
+   "start_to_decision": 61.343
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-1",
+   "pos": 2,
+   "side": "B",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-1-2",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05",
+   "activation": "entry",
+   "route": "fail",
+   "semantic": true,
+   "joint": false,
+   "missing": [
+    "rules/testing.md",
+    "rules/testing/proof-environments.md"
+   ],
+   "early": null,
+   "first": "missing at decision",
+   "extras": [],
+   "unjust": [],
+   "undecided": [],
+   "unknown": [],
+   "available": [
+    "SKILL.md",
+    "context-map.md",
+    "rules/code.md",
+    "rules/code/failures-effects.md",
+    "rules/integrations.md",
+    "rules/integrations/effects.md",
+    "rules/operations.md",
+    "rules/operations/observability.md",
+    "workflow.md"
+   ],
+   "issues": [
+    "Required full read not verified: rules/testing.md",
+    "Required full read not verified: rules/testing/proof-environments.md"
+   ],
+   "bad": [],
+   "partial": [],
+   "nonzero": [],
+   "calls": 6,
+   "defect": false,
+   "accesses": [
+    {
+     "start": 1,
+     "end": 2,
+     "targets": [
+      "SKILL.md"
+     ],
+     "hits": [],
+     "full": [
+      "SKILL.md"
+     ],
+     "before": []
+    },
+    {
+     "start": 3,
+     "end": 4,
+     "targets": [
+      "workflow.md"
+     ],
+     "hits": [],
+     "full": [
+      "workflow.md"
+     ],
+     "before": [
+      "SKILL.md"
+     ]
+    },
+    {
+     "start": 5,
+     "end": 6,
+     "targets": [
+      "context-map.md"
+     ],
+     "hits": [],
+     "full": [
+      "context-map.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md"
+     ]
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "targets": [
+      "rules/operations.md",
+      "rules/code.md",
+      "rules/integrations.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations.md",
+      "rules/code.md",
+      "rules/integrations.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md"
+     ]
+    },
+    {
+     "start": 9,
+     "end": 10,
+     "targets": [
+      "rules/operations/observability.md",
+      "rules/code/failures-effects.md",
+      "rules/integrations/effects.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations/observability.md",
+      "rules/code/failures-effects.md",
+      "rules/integrations/effects.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md",
+      "rules/operations.md",
+      "rules/code.md",
+      "rules/integrations.md"
+     ]
+    }
+   ],
+   "input": 92212,
+   "cache": 83543,
+   "fresh": 8669,
+   "output": 232,
+   "first_in": 12463,
+   "peak": 18638,
+   "seconds": 18.976,
+   "commands": 5,
+   "blind": "d1be3f702267",
+   "reply": "011",
+   "minimum": "pass",
+   "minimum_missing": [],
+   "minimum_joint": true,
+   "full": false,
+   "minimum_full": true,
+   "batches": [
+    [
+     "SKILL.md"
+    ],
+    [
+     "workflow.md"
+    ],
+    [
+     "context-map.md"
+    ],
+    [
+     "rules/operations.md",
+     "rules/code.md",
+     "rules/integrations.md"
+    ],
+    [
+     "rules/operations/observability.md",
+     "rules/code/failures-effects.md",
+     "rules/integrations/effects.md"
+    ]
+   ],
+   "static": 5828,
+   "percall": [
+    12463,
+    12825,
+    14796,
+    16100,
+    17390,
+    18638
+   ],
+   "wall": 50.183,
+   "recovery": 0,
+   "start_to_decision": 50.092
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-2",
+   "pos": 1,
+   "side": "B",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-2-1",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05",
+   "activation": "entry",
+   "route": "pass",
+   "semantic": true,
+   "joint": true,
+   "missing": [],
+   "early": null,
+   "first": "ok",
+   "extras": [],
+   "unjust": [],
+   "undecided": [],
+   "unknown": [],
+   "available": [
+    "SKILL.md",
+    "context-map.md",
+    "rules/code.md",
+    "rules/code/failures-effects.md",
+    "rules/integrations.md",
+    "rules/integrations/effects.md",
+    "rules/operations.md",
+    "rules/operations/observability.md",
+    "rules/testing.md",
+    "rules/testing/proof-environments.md",
+    "workflow.md"
+   ],
+   "issues": [],
+   "bad": [],
+   "partial": [],
+   "nonzero": [
+    "3"
+   ],
+   "calls": 6,
+   "defect": false,
+   "accesses": [
+    {
+     "start": 1,
+     "end": 2,
+     "targets": [
+      "SKILL.md"
+     ],
+     "hits": [],
+     "full": [
+      "SKILL.md"
+     ],
+     "before": []
+    },
+    {
+     "start": 3,
+     "end": 4,
+     "targets": [
+      "workflow.md"
+     ],
+     "hits": [],
+     "full": [
+      "workflow.md"
+     ],
+     "before": [
+      "SKILL.md"
+     ]
+    },
+    {
+     "start": 5,
+     "end": 6,
+     "targets": [
+      "context-map.md"
+     ],
+     "hits": [],
+     "full": [
+      "context-map.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md"
+     ]
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "targets": [
+      "rules/operations.md",
+      "rules/code.md",
+      "rules/integrations.md",
+      "rules/testing.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations.md",
+      "rules/code.md",
+      "rules/integrations.md",
+      "rules/testing.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md"
+     ]
+    },
+    {
+     "start": 9,
+     "end": 10,
+     "targets": [
+      "rules/operations/observability.md",
+      "rules/code/failures-effects.md",
+      "rules/integrations/effects.md",
+      "rules/testing/proof-environments.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations/observability.md",
+      "rules/code/failures-effects.md",
+      "rules/integrations/effects.md",
+      "rules/testing/proof-environments.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md",
+      "rules/operations.md",
+      "rules/code.md",
+      "rules/integrations.md",
+      "rules/testing.md"
+     ]
+    }
+   ],
+   "input": 95047,
+   "cache": 84485,
+   "fresh": 10562,
+   "output": 241,
+   "first_in": 12463,
+   "peak": 20531,
+   "seconds": 29.067,
+   "commands": 5,
+   "blind": "e263b4a66531",
+   "reply": "011",
+   "minimum": "pass",
+   "minimum_missing": [],
+   "minimum_joint": true,
+   "full": true,
+   "minimum_full": true,
+   "batches": [
+    [
+     "SKILL.md"
+    ],
+    [
+     "workflow.md"
+    ],
+    [
+     "context-map.md"
+    ],
+    [
+     "rules/operations.md",
+     "rules/code.md",
+     "rules/integrations.md",
+     "rules/testing.md"
+    ],
+    [
+     "rules/operations/observability.md",
+     "rules/code/failures-effects.md",
+     "rules/integrations/effects.md",
+     "rules/testing/proof-environments.md"
+    ]
+   ],
+   "static": 7700,
+   "percall": [
+    12463,
+    12823,
+    14809,
+    16113,
+    18308,
+    20531
+   ],
+   "wall": 61.443,
+   "recovery": 0,
+   "start_to_decision": 61.345
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-2",
+   "pos": 2,
+   "side": "A",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-2-2",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05",
+   "activation": "entry",
+   "route": "fail",
+   "semantic": true,
+   "joint": false,
+   "missing": [
+    "rules/code.md",
+    "rules/code/failures-effects.md",
+    "rules/testing.md",
+    "rules/testing/proof-environments.md"
+   ],
+   "early": null,
+   "first": "missing at decision",
+   "extras": [],
+   "unjust": [],
+   "undecided": [],
+   "unknown": [],
+   "available": [
+    "SKILL.md",
+    "context-map.md",
+    "rules/integrations.md",
+    "rules/integrations/effects.md",
+    "rules/operations.md",
+    "rules/operations/observability.md",
+    "workflow.md"
+   ],
+   "issues": [
+    "Required full read not verified: rules/code.md",
+    "Required full read not verified: rules/code/failures-effects.md",
+    "Required full read not verified: rules/testing.md",
+    "Required full read not verified: rules/testing/proof-environments.md"
+   ],
+   "bad": [],
+   "partial": [],
+   "nonzero": [],
+   "calls": 6,
+   "defect": true,
+   "accesses": [
+    {
+     "start": 1,
+     "end": 2,
+     "targets": [
+      "SKILL.md"
+     ],
+     "hits": [],
+     "full": [
+      "SKILL.md"
+     ],
+     "before": []
+    },
+    {
+     "start": 3,
+     "end": 4,
+     "targets": [
+      "workflow.md"
+     ],
+     "hits": [],
+     "full": [
+      "workflow.md"
+     ],
+     "before": [
+      "SKILL.md"
+     ]
+    },
+    {
+     "start": 5,
+     "end": 6,
+     "targets": [
+      "context-map.md"
+     ],
+     "hits": [],
+     "full": [
+      "context-map.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md"
+     ]
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "targets": [
+      "rules/operations.md",
+      "rules/integrations.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations.md",
+      "rules/integrations.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md"
+     ]
+    },
+    {
+     "start": 9,
+     "end": 10,
+     "targets": [
+      "rules/operations/observability.md",
+      "rules/integrations/effects.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations/observability.md",
+      "rules/integrations/effects.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md",
+      "rules/operations.md",
+      "rules/integrations.md"
+     ]
+    }
+   ],
+   "input": 90093,
+   "cache": 82796,
+   "fresh": 7297,
+   "output": 229,
+   "first_in": 12459,
+   "peak": 17266,
+   "seconds": 18.479,
+   "commands": 5,
+   "blind": "7f8806109de2",
+   "reply": "011",
+   "minimum": "fail",
+   "minimum_missing": [
+    "rules/code.md",
+    "rules/code/failures-effects.md"
+   ],
+   "minimum_joint": false,
+   "full": false,
+   "minimum_full": false,
+   "batches": [
+    [
+     "SKILL.md"
+    ],
+    [
+     "workflow.md"
+    ],
+    [
+     "context-map.md"
+    ],
+    [
+     "rules/operations.md",
+     "rules/integrations.md"
+    ],
+    [
+     "rules/operations/observability.md",
+     "rules/integrations/effects.md"
+    ]
+   ],
+   "static": 4463,
+   "percall": [
+    12459,
+    12816,
+    14787,
+    16080,
+    16685,
+    17266
+   ],
+   "wall": 49.679,
+   "recovery": 0,
+   "start_to_decision": 49.573
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-3",
+   "pos": 1,
+   "side": "A",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-3-1",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05",
+   "activation": "entry",
+   "route": "fail",
+   "semantic": true,
+   "joint": false,
+   "missing": [
+    "rules/code.md",
+    "rules/code/failures-effects.md",
+    "rules/testing.md",
+    "rules/testing/proof-environments.md"
+   ],
+   "early": null,
+   "first": "missing at decision",
+   "extras": [],
+   "unjust": [],
+   "undecided": [],
+   "unknown": [],
+   "available": [
+    "SKILL.md",
+    "context-map.md",
+    "rules/integrations.md",
+    "rules/integrations/effects.md",
+    "rules/operations.md",
+    "rules/operations/observability.md",
+    "workflow.md"
+   ],
+   "issues": [
+    "Required full read not verified: rules/code.md",
+    "Required full read not verified: rules/code/failures-effects.md",
+    "Required full read not verified: rules/testing.md",
+    "Required full read not verified: rules/testing/proof-environments.md"
+   ],
+   "bad": [],
+   "partial": [],
+   "nonzero": [],
+   "calls": 6,
+   "defect": true,
+   "accesses": [
+    {
+     "start": 1,
+     "end": 2,
+     "targets": [
+      "SKILL.md"
+     ],
+     "hits": [],
+     "full": [
+      "SKILL.md"
+     ],
+     "before": []
+    },
+    {
+     "start": 3,
+     "end": 4,
+     "targets": [
+      "workflow.md"
+     ],
+     "hits": [],
+     "full": [
+      "workflow.md"
+     ],
+     "before": [
+      "SKILL.md"
+     ]
+    },
+    {
+     "start": 5,
+     "end": 6,
+     "targets": [
+      "context-map.md"
+     ],
+     "hits": [],
+     "full": [
+      "context-map.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md"
+     ]
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "targets": [
+      "rules/operations.md",
+      "rules/integrations.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations.md",
+      "rules/integrations.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md"
+     ]
+    },
+    {
+     "start": 9,
+     "end": 10,
+     "targets": [
+      "rules/operations/observability.md",
+      "rules/integrations/effects.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations/observability.md",
+      "rules/integrations/effects.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md",
+      "rules/operations.md",
+      "rules/integrations.md"
+     ]
+    }
+   ],
+   "input": 90114,
+   "cache": 82817,
+   "fresh": 7297,
+   "output": 227,
+   "first_in": 12461,
+   "peak": 17266,
+   "seconds": 28.281,
+   "commands": 5,
+   "blind": "e14a3e2c4288",
+   "reply": "011",
+   "minimum": "fail",
+   "minimum_missing": [
+    "rules/code.md",
+    "rules/code/failures-effects.md"
+   ],
+   "minimum_joint": false,
+   "full": false,
+   "minimum_full": false,
+   "batches": [
+    [
+     "SKILL.md"
+    ],
+    [
+     "workflow.md"
+    ],
+    [
+     "context-map.md"
+    ],
+    [
+     "rules/operations.md",
+     "rules/integrations.md"
+    ],
+    [
+     "rules/operations/observability.md",
+     "rules/integrations/effects.md"
+    ]
+   ],
+   "static": 4463,
+   "percall": [
+    12461,
+    12822,
+    14796,
+    16083,
+    16686,
+    17266
+   ],
+   "wall": 60.638,
+   "recovery": 0,
+   "start_to_decision": 60.542
+  },
+  {
+   "wave": 1,
+   "cell": 1,
+   "pair": "1-3",
+   "pos": 2,
+   "side": "B",
+   "mode": "force",
+   "k": "32+",
+   "id": "1-3-2",
+   "prompt": "849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05",
+   "activation": "entry",
+   "route": "fail",
+   "semantic": true,
+   "joint": false,
+   "missing": [
+    "rules/testing.md",
+    "rules/testing/proof-environments.md"
+   ],
+   "early": null,
+   "first": "missing at decision",
+   "extras": [],
+   "unjust": [],
+   "undecided": [],
+   "unknown": [],
+   "available": [
+    "SKILL.md",
+    "context-map.md",
+    "rules/code.md",
+    "rules/code/failures-effects.md",
+    "rules/integrations.md",
+    "rules/integrations/effects.md",
+    "rules/operations.md",
+    "rules/operations/observability.md",
+    "workflow.md"
+   ],
+   "issues": [
+    "Required full read not verified: rules/testing.md",
+    "Required full read not verified: rules/testing/proof-environments.md"
+   ],
+   "bad": [],
+   "partial": [],
+   "nonzero": [
+    "3"
+   ],
+   "calls": 6,
+   "defect": false,
+   "accesses": [
+    {
+     "start": 1,
+     "end": 2,
+     "targets": [
+      "SKILL.md"
+     ],
+     "hits": [],
+     "full": [
+      "SKILL.md"
+     ],
+     "before": []
+    },
+    {
+     "start": 3,
+     "end": 4,
+     "targets": [
+      "workflow.md"
+     ],
+     "hits": [],
+     "full": [
+      "workflow.md"
+     ],
+     "before": [
+      "SKILL.md"
+     ]
+    },
+    {
+     "start": 5,
+     "end": 6,
+     "targets": [
+      "context-map.md"
+     ],
+     "hits": [],
+     "full": [
+      "context-map.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md"
+     ]
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "targets": [
+      "rules/operations.md",
+      "rules/code.md",
+      "rules/integrations.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations.md",
+      "rules/code.md",
+      "rules/integrations.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md"
+     ]
+    },
+    {
+     "start": 9,
+     "end": 10,
+     "targets": [
+      "rules/operations/observability.md",
+      "rules/code/failures-effects.md",
+      "rules/integrations/effects.md"
+     ],
+     "hits": [],
+     "full": [
+      "rules/operations/observability.md",
+      "rules/code/failures-effects.md",
+      "rules/integrations/effects.md"
+     ],
+     "before": [
+      "SKILL.md",
+      "workflow.md",
+      "context-map.md",
+      "rules/operations.md",
+      "rules/code.md",
+      "rules/integrations.md"
+     ]
+    }
+   ],
+   "input": 92318,
+   "cache": 83623,
+   "fresh": 8695,
+   "output": 244,
+   "first_in": 12465,
+   "peak": 18664,
+   "seconds": 19.981,
+   "commands": 5,
+   "blind": "5105dcdf976e",
+   "reply": "011",
+   "minimum": "pass",
+   "minimum_missing": [],
+   "minimum_joint": true,
+   "full": false,
+   "minimum_full": true,
+   "batches": [
+    [
+     "SKILL.md"
+    ],
+    [
+     "workflow.md"
+    ],
+    [
+     "context-map.md"
+    ],
+    [
+     "rules/operations.md",
+     "rules/code.md",
+     "rules/integrations.md"
+    ],
+    [
+     "rules/operations/observability.md",
+     "rules/code/failures-effects.md",
+     "rules/integrations/effects.md"
+    ]
+   ],
+   "static": 5828,
+   "percall": [
+    12465,
+    12828,
+    14819,
+    16126,
+    17416,
+    18664
+   ],
+   "wall": 51.986,
+   "recovery": 0,
+   "start_to_decision": 51.887
+  }
+ ],
+ "cells": {
+  "1": {
+   "A": {
+    "input": 273148,
+    "cache": 244256,
+    "fresh": 28892,
+    "output": 682,
+    "first_in": 37383,
+    "peak": 53679,
+    "calls": 18,
+    "commands": 15,
+    "static": 15261,
+    "seconds": 75.827,
+    "wall": 171.761,
+    "defect": 3,
+    "semantic": 3,
+    "joint": 0,
+    "minimum_joint": 0,
+    "full": 0,
+    "minimum_full": 0,
+    "recovery": 0,
+    "n": 3,
+    "routes": 0,
+    "minroutes": 0,
+    "entry": 3,
+    "noentry": 0,
+    "unknown": 0,
+    "open": 0,
+    "unjustified": 0,
+    "unjustified_counts": {},
+    "bad": 0,
+    "sets": 2,
+    "sequences": 2,
+    "extra_counts": {},
+    "per_metric": {
+     "input": {
+      "mean": 91049.33333333333,
+      "max": 92941,
+      "median": 90114
+     },
+     "cache": {
+      "mean": 81418.66666666667,
+      "max": 82817,
+      "median": 82796
+     },
+     "peak": {
+      "mean": 17893,
+      "max": 19147,
+      "median": 17266
+     },
+     "fresh": {
+      "mean": 9630.666666666666,
+      "max": 14298,
+      "median": 7297
+     },
+     "first_in": {
+      "mean": 12461,
+      "max": 12463,
+      "median": 12461
+     },
+     "output": {
+      "mean": 227.33333333333334,
+      "max": 229,
+      "median": 227
+     },
+     "calls": {
+      "mean": 6,
+      "max": 6,
+      "median": 6
+     },
+     "commands": {
+      "mean": 5,
+      "max": 5,
+      "median": 5
+     },
+     "seconds": {
+      "mean": 25.275666666666666,
+      "max": 29.067,
+      "median": 28.281
+     },
+     "static": {
+      "mean": 5087,
+      "max": 6335,
+      "median": 4463
+     },
+     "wall": {
+      "mean": 57.25366666666667,
+      "max": 61.444,
+      "median": 60.638
+     }
+    }
+   },
+   "B": {
+    "input": 279577,
+    "cache": 251651,
+    "fresh": 27926,
+    "output": 717,
+    "first_in": 37391,
+    "peak": 57833,
+    "calls": 18,
+    "commands": 15,
+    "static": 19356,
+    "seconds": 68.024,
+    "wall": 163.612,
+    "defect": 0,
+    "semantic": 3,
+    "joint": 1,
+    "minimum_joint": 3,
+    "full": 1,
+    "minimum_full": 3,
+    "recovery": 0,
+    "n": 3,
+    "routes": 1,
+    "minroutes": 3,
+    "entry": 3,
+    "noentry": 0,
+    "unknown": 0,
+    "open": 0,
+    "unjustified": 0,
+    "unjustified_counts": {},
+    "bad": 0,
+    "sets": 2,
+    "sequences": 2,
+    "extra_counts": {},
+    "per_metric": {
+     "input": {
+      "mean": 93192.33333333333,
+      "max": 95047,
+      "median": 92318
+     },
+     "cache": {
+      "mean": 83883.66666666667,
+      "max": 84485,
+      "median": 83623
+     },
+     "peak": {
+      "mean": 19277.666666666668,
+      "max": 20531,
+      "median": 18664
+     },
+     "fresh": {
+      "mean": 9308.666666666666,
+      "max": 10562,
+      "median": 8695
+     },
+     "first_in": {
+      "mean": 12463.666666666666,
+      "max": 12465,
+      "median": 12463
+     },
+     "output": {
+      "mean": 239,
+      "max": 244,
+      "median": 241
+     },
+     "calls": {
+      "mean": 6,
+      "max": 6,
+      "median": 6
+     },
+     "commands": {
+      "mean": 5,
+      "max": 5,
+      "median": 5
+     },
+     "seconds": {
+      "mean": 22.674666666666667,
+      "max": 29.067,
+      "median": 19.981
+     },
+     "static": {
+      "mean": 6452,
+      "max": 7700,
+      "median": 5828
+     },
+     "wall": {
+      "mean": 54.53733333333333,
+      "max": 61.443,
+      "median": 51.986
+     }
+    }
+   },
+   "change": {
+    "input": 2.3536690731764454,
+    "cache": 3.0275612472160374,
+    "fresh": -3.3434860861138005,
+    "output": 5.13196480938416,
+    "first_in": 0.021400101650481673,
+    "peak": 7.738594236107232,
+    "calls": 0.0,
+    "commands": 0.0,
+    "static": 26.833103990564176,
+    "seconds": -10.290529758529276,
+    "wall": -4.744383183609779
+   },
+   "both_success": [],
+   "gate": false,
+   "reasons": [
+    "B joint <3/3"
+   ],
+   "pairs": [
+    {
+     "pair": "1-1",
+     "change": {
+      "input": -0.7843685779150178,
+      "cache": 6.230688045979926,
+      "fresh": -39.36914253741782,
+      "output": 2.6548672566371723,
+      "first_in": 0.0,
+      "peak": -2.6583799028568444,
+      "calls": 0.0,
+      "commands": 0.0,
+      "static": -8.003157063930544,
+      "seconds": -34.716344996043624,
+      "wall": -18.327257340016935
+     }
+    },
+    {
+     "pair": "1-2",
+     "change": {
+      "input": 5.498762389974798,
+      "cache": 2.0399536209478653,
+      "fresh": 44.74441551322461,
+      "output": 5.240174672489073,
+      "first_in": 0.03210530540171952,
+      "peak": 18.909996524962345,
+      "calls": 0.0,
+      "commands": 0.0,
+      "static": 72.52968855030248,
+      "seconds": 57.297472806970084,
+      "wall": 23.680025765413948
+     }
+    },
+    {
+     "pair": "1-3",
+     "change": {
+      "input": 2.4457908870985534,
+      "cache": 0.9732301339097083,
+      "fresh": 19.15855831163491,
+      "output": 7.488986784140961,
+      "first_in": 0.03210015247572251,
+      "peak": 8.096837715741923,
+      "calls": 0.0,
+      "commands": 0.0,
+      "static": 30.58480842482636,
+      "seconds": -29.34832573105618,
+      "wall": -14.268280616115314
+     }
+    }
+   ]
+  }
+ },
+ "gate": false
+}

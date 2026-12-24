@@ -1,0 +1,9 @@
+95 passed
+29 synthetic rows, paired & triple denominators, signals, intact + missing: OK
+disagreements []
+raw agreement 28 sessions 176 calls 407 complete texts 1 incomplete
+{'status': 'conditional', 'spent': [2, 3], 'eligible': ['R8-10', 'R8-14', 'R8-24'], 'remaining': [], 'placements': 1, 'worst': {'margin_input': 14957, 'margin_peak': 4465, 'stress_peak': 4387}}
+Confirmed {'missing': 3, 'process': 14, 'extra': 9} strict failure buckets. Independent comparison, pairs, transitions, delivery totals and reserve confirmed.
+Sensitivity only: R8-07, R8-22. Original grades retained.
+b9e2378dac04084a0caa05173f876cd723214ed8
+Git status and source + installed skill match starting state

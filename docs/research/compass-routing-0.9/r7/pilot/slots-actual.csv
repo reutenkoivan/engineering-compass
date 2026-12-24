@@ -1,0 +1,42 @@
+﻿slot,order,phase,block,mode,question,role,state,reason,prompt,design_budget,actual_budget
+R7-01,1,0,1,force,02,A,complete,completed once,f8a8d3a04d0abf62500cdcb5b759f820de7db3bf246f750da580a76b5483fb82,0,False
+R7-02,2,0,1,hint,02,A,complete,completed once,a8642ac9d8d959579c71a2dc4f4965a2ceb2ba1463051f0fffb43cdaea87b345,0,False
+R7-04,3,1,1,force,32+,K,complete,completed once,849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05,0,False
+R7-05,4,1,1,force,32+,F,complete,completed once,849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05,1,True
+R7-03,5,1,1,force,32+,A,complete,completed once,849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05,1,True
+R7-08,6,1,2,force,32+,F,complete,completed once,849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05,1,True
+R7-06,7,1,2,force,32+,A,stopped,technical loss • command missing,849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05,1,False
+R7-07,8,1,2,force,32+,K,complete,completed once,849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05,0,False
+R7-09,9,1,3,force,32+,A,complete,completed once,849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05,1,True
+R7-10,10,1,3,force,32+,K,complete,completed once,849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05,0,False
+R7-11,11,1,3,force,32+,F,complete,completed once,849d8ee9c7d10600ac5d8a07531018011cc40f1f2c206c1689c75aabbcc98a05,1,True
+R7-29,12,2,3,force,59+,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a,1,False
+R7-28,13,2,3,force,59+,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a,1,False
+R7-38,14,2,2,hint,32,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4,1,False
+R7-39,15,2,2,hint,32,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4,1,False
+R7-33,16,2,2,hint,32+,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151,1,False
+R7-32,17,2,2,hint,32+,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151,1,False
+R7-13,18,2,1,force,32,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e,1,False
+R7-12,19,2,1,force,32,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e,1,False
+R7-34,20,2,3,hint,32+,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151,1,False
+R7-35,21,2,3,hint,32+,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151,1,False
+R7-20,22,2,2,force,10+,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3,1,False
+R7-21,23,2,2,force,10+,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3,1,False
+R7-30,24,2,1,hint,32+,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151,1,False
+R7-31,25,2,1,hint,32+,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",7fb8e2c6a9705e55bf531d9c2071599c75fee34ea3fe8085591570256ce99151,1,False
+R7-19,26,2,1,force,10+,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3,1,False
+R7-18,27,2,1,force,10+,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3,1,False
+R7-17,28,2,3,force,32,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e,1,False
+R7-16,29,2,3,force,32,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e,1,False
+R7-24,30,2,1,force,59+,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a,1,False
+R7-25,31,2,1,force,59+,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a,1,False
+R7-22,32,2,3,force,10+,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3,1,False
+R7-23,33,2,3,force,10+,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",83df2616da0e79d66efc8321c961b38b07c600b9db5b8092df578862d201dcd3,1,False
+R7-41,34,2,3,hint,32,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4,1,False
+R7-40,35,2,3,hint,32,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4,1,False
+R7-14,36,2,2,force,32,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e,1,False
+R7-15,37,2,2,force,32,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",d236e49762b48a8ee3d1b2b7ad607d67922bd6d4c3264a2a0b729e7c76197c7e,1,False
+R7-37,38,2,1,hint,32,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4,1,False
+R7-36,39,2,1,hint,32,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",9788798d915c57b4e678cded4db8cd95711bf5bd3ffd2286b3139118ae0138f4,1,False
+R7-27,40,2,2,force,59+,F,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a,1,False
+R7-26,41,2,2,force,59+,A,not started,"R7 §3, prior wave failed / F 32+, technical loss R7-06, incomplete budget series",5147421452874f36c48a3cf48e34b3f9c45c99c53416cfb5c04daead2e4a132a,1,False

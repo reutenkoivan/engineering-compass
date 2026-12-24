@@ -1,0 +1,26 @@
+Map tokens A B C: [1208, 1225, 1241] ; T, P, peak, sum 903 969 1872 2775
+Candidate replacement: Select Testing when judging whether an observation proves a guarantee, even in a lookup. Also for standalone proof plans and evidence design, implementation, evaluation or maintenance,
+1-1-1 A Testing 1 order 1 Workflow rc 1 map output 246779c1a answer 011 sum,peak 92941 19147
+1-2-2 A Testing 0 order 2 Workflow rc 0 map output 246779c1a answer 011 sum,peak 90093 17266
+1-3-1 A Testing 0 order 1 Workflow rc 0 map output 246779c1a answer 011 sum,peak 90114 17266
+1-1-2 B Testing 0 order 2 Workflow rc 0 map output 895501dcd answer 011 sum,peak 92212 18638
+1-2-1 B Testing 1 order 1 Workflow rc 1 map output 895501dcd answer 011 sum,peak 95047 20531
+1-3-2 B Testing 0 order 2 Workflow rc 1 map output 895501dcd answer 011 sum,peak 92318 18664
+R3 (input, sum peaks) {'A': [273148, 53679], 'B': [279577, 57833]}
+B + 0 restored at d 16 [279721, 57881] vs B +0.052% / +0.083% vs A +2.406% / +7.828%
+B + 1 restored at d 16 [282496, 59753] vs B +1.044% / +3.320% vs A +3.422% / +11.315%
+B + 2 restored at d 16 [285271, 61625] vs B +2.037% / +6.557% vs A +4.438% / +14.803%
+per run savings required vs A +10% peak 860 d=0 844
+B full observed vs A mean +4.391% / +14.743%
+without Testing loss in fresh A, Code still absent: modeled fully Testing A [278698, 57423] +2.358% / +7.318%
+force 32 [272859, 50728] maps 3 Testing 0
+force 10+ [284377, 56796] maps 3 Testing 0
+force 59+ [286094, 55904] maps 3 Testing 0
+hint 32+ [64863, 39213] maps 0 Testing 0
+hint 32 [51504, 38722] maps 0 Testing 0
+R2+R3 mixed illustrative baseline [1232845, 295042]
+W,T,P cuts 0 0 0 32+ vs A [285271, 61625] +4.438% / +14.803% 32 vs R2 [281481, 56443] +3.160% / +11.266% all mixed [1254184, 308901] +1.731% / +4.697%
+W,T,P cuts 440 275 210 32+ vs A [277711, 58850] +1.671% / +9.633% 32 vs R2 [273921, 53668] +0.389% / +5.796% all mixed [1228504, 300711] -0.352% / +1.921%
+W,T,P cuts 500 275 210 32+ vs A [276991, 58670] +1.407% / +9.298% 32 vs R2 [273201, 53488] +0.125% / +5.441% all mixed [1225624, 299991] -0.586% / +1.677%
+32 control input savings required per run 1055
+R3 first-step position is not process slot. No output, timing or cache predictions.

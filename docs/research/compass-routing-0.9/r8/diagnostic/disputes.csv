@@ -1,0 +1,27 @@
+﻿slot,case,condition,predefined,sensitivity,changed
+R8-03,D0,permit Code and Failures and Budgets,False,False,False
+R8-05,L1,permit Code and Failures,False,False,False
+R8-06,L0,permit Code and Failures,False,False,False
+R8-07,D1,permit Code and Failures and Budgets,False,True,True
+R8-08,O10,permit Verification,False,False,False
+R8-09,O00,permit Verification,False,False,False
+R8-10,O11,permit Verification,False,False,False
+R8-11,O11,permit Verification,False,False,False
+R8-12,L0,permit Code and Failures,False,False,False
+R8-13,O11,permit Verification,False,False,False
+R8-14,O11,permit Verification,False,False,False
+R8-15,D0,permit Code and Failures and Budgets,False,False,False
+R8-16,D1,permit Code and Failures and Budgets,False,False,False
+R8-17,O00,permit Verification,False,False,False
+R8-18,L1,permit Code and Failures,False,False,False
+R8-19,O01,permit Verification,False,False,False
+R8-20,O10,permit Verification,False,False,False
+R8-21,O00,permit Verification,False,False,False
+R8-22,O10,permit Verification,False,True,True
+R8-23,D1,permit Code and Failures and Budgets,False,False,False
+R8-24,O11,permit Verification,False,False,False
+R8-25,O11,permit Verification,False,False,False
+R8-26,L0,permit Code and Failures,False,False,False
+R8-27,D0,permit Code and Failures and Budgets,False,False,False
+R8-28,O01,permit Verification,False,False,False
+R8-29,L1,permit Code and Failures,False,False,False

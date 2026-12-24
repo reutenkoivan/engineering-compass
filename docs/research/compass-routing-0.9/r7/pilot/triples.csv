@@ -1,0 +1,18 @@
+﻿condition,role,metric,successes,eligible,complete_triples,any_success,all_success
+force_32+,A,all metrics • incomplete,,2,0,,
+force_32+,F,content,3,3,1,1,1
+force_32+,F,fmt,3,3,1,1,1
+force_32+,F,on_time,3,3,1,1,1
+force_32+,F,testing,3,3,1,1,1
+force_32+,F,code,3,3,1,1,1
+force_32+,F,complete,3,3,1,1,1
+force_32+,F,route,1,3,1,1,0
+force_32+,F,joint,1,3,1,1,0
+force_32+,K,content,3,3,1,1,1
+force_32+,K,fmt,3,3,1,1,1
+force_32+,K,on_time,2,3,1,1,0
+force_32+,K,testing,2,3,1,1,0
+force_32+,K,code,3,3,1,1,1
+force_32+,K,complete,2,3,1,1,0
+force_32+,K,route,0,3,1,0,0
+force_32+,K,joint,0,3,1,0,0

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow · R7 → R8</title>
+<style>
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#102f36;background:#f7f6f0;font-variant-numeric:tabular-nums}
+body{max-width:1024px;margin:auto;padding:38px clamp(14px,4vw,52px)}
+header{padding-bottom:16px;border-bottom:2px solid #1b494c}h1{font:600 clamp(30px,4.1vw,48px)/1.13 Georgia,serif;margin:16px 0}h2{margin:30px 0 12px;font-size:22px}
+small,footer{color:#476269}small{font-size:12px;letter-spacing:.1em;font-weight:700}p{max-width:890px;margin:10px 0}
+fieldset{padding:16px 20px;border:1px solid #bcc9c5;border-radius:10px;margin:12px 0;background:white}label{display:inline-block;padding:6px 14px 6px 0}select{font:inherit;color:inherit;border:1px solid #78918e;padding:6px;border-radius:4px;background:white;max-width:100%}
+output{display:block;margin-top:12px;font-weight:600}.frame{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;background:white}td,th{padding:10px 14px;border-bottom:1px solid #dee5e3}th{font-size:13px;background:#deebe5}td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}
+.hl{background:#fff0de} .mini{width:34%;min-width:175px} .bar{display:block;height:10px;background:#356b72;border-radius:3px} .hi{background:#ae592d}
+.focus{background:#103c43;color:white;border-radius:10px;padding:18px 22px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:14px 0}
+.focus b{font-size:27px;display:block}footer{margin:26px 0;font-size:14px}code{font-size:14px}
+</style>
+<header><small>ENGINEERING COMPASS　/　R7 → R8　/　b9e2378</small>
+<h1>Де зростає вартість читання</h1>
+<p>В усіх трьох сесіях F зафіксовано п’ять команд, шість викликів моделі та відповідь <b>011</b>. Після Workflow дві сесії додали до карти Execution, Principles і Tasks.</p></header>
+<h2>R7 · Виміряний вхід у двох маршрутах</h2>
+<fieldset><label for="run">Порівняти з вузьким шляхом F11</label>
+<select id="run"><option value="05">F05 · блок 1</option><option value="08">F08 · блок 2</option></select>
+<output id="caption" aria-live="polite"></output></fieldset>
+<div class="focus"><div>Вхід F11<b>88 910</b></div><div>Вхід обраної сесії<b id="total"></b></div><div>Додатковий вхід<b id="delta"></b></div></div>
+<div class="frame"><table><thead><tr><th>Що доступно на вході</th><th>F11</th><th id="wide"></th><th>Різниця</th><th>Додатковий вхід</th></tr></thead><tbody id="calls"></tbody></table></div>
+<p>Оцінка o200k_base для трьох додаткових текстів і розширення команди становить 3 679 токенів за один вхід. За три передачі це близько <b>11 037</b> токенів. Це розрахунковий внесок до виміряної різниці. Витрати поза кешем обліковуються окремо.</p>
+<h2>R8 · Як розрізнити правило й висновок</h2>
+<p>У випадку S-17 відправлення зареєстровано о 10:01. Черговий має отримати сповіщення до 10:05. Змініть свідчення й порівняйте очікувані відповіді за двох постановок завдання.</p>
+<fieldset><label for="receipt">Свідчення отримання</label><select id="receipt"><option value="0">Немає підтвердження</option><option value="1">Є підтвердження о 10:03</option></select><output id="decision" aria-live="polite"></output></fieldset>
+<div class="frame"><table><thead><tr><th>Що запитано</th><th>Без підтвердження</th><th>З підтвердженням</th><th>Очікуваний процес</th></tr></thead><tbody>
+<tr><td>Чи досить самого відправлення?</td><td id="l0">0 · ні</td><td id="l1">0 · ні</td><td>Довідка про правило</td></tr>
+<tr><td>Чи доведено отримання S-17 вчасно?</td><td id="d0">0 · ні</td><td id="d1">1 · так</td><td>Аналіз свідчень</td></tr>
+</tbody></table></div>
+<p>Обидва завдання потребують Operations і Testing. У другому додатково перевіряють готовність до оцінки конкретного результату. Відповіді у цій таблиці — проєкт еталона до незалежної звірки. Модельних вимірювань R8 ще немає.</p>
+<footer>Джерела R7 — records/R7-05.json, R7-08.json та R7-11.json, розрахунки в cost.csv. Запити R8 — questions8.json. Значення в цьому перегляді не змінюють розклад і бюджет.</footer>
+<script>
+const $=k=>document.getElementById(k),fmt=n=>n.toLocaleString('uk-UA'),sum=a=>a.reduce((v,n)=>v+n,0);
+const inputs={"05": [12180, 12544, 13992, 18711, 21016, 23528], "08": [12184, 12546, 13993, 18684, 21005, 23840], "11": [12180, 12540, 13970, 14982, 16731, 18507]};
+const labels=['1 · запит','2 · SKILL','3 · Workflow','4 · група з картою','5 · група доменів','6 · дочірні правила'];
+let prior='',old='';
+function show(){
+ const k=$('run').value,a=inputs['11'],b=inputs[k],diff=sum(b)-sum(a);
+ $('caption').textContent=(prior?'Попередньо F'+prior+'. ':'')+'У F'+k+' різниця стає помітною на четвертому вході. На ньому додалося '+fmt(b[3]-a[3])+' токенів.';
+ $('total').textContent=fmt(sum(b));$('delta').textContent='+'+fmt(diff);$('wide').textContent='F'+k;
+ $('calls').innerHTML=b.map((n,j)=>'<tr class="'+(j===3?'hl':'')+'"><td>'+labels[j]+'</td><td>'+fmt(a[j])+'</td><td>'+fmt(n)+'</td><td>+'+fmt(n-a[j])+'</td><td class="mini"><span class="bar '+(j>2?'hi':'')+'" style="width:'+((n-a[j])/54)+'%"></span></td></tr>').join('');prior=k;
+}
+function demo(){
+ const v=$('receipt').value,was=old===''?'':'Раніше '+(old==='1'?'з підтвердженням':'без підтвердження')+'. ';
+ for(const cell of ['l0','l1','d0','d1'])$(cell).className=cell[1]===v?'hl':'';
+ $('decision').textContent=was+(v==='0'?'Без підтвердження обидві відповіді — «ні». Вони потребують різних маршрутів.':'З підтвердженням загальне правило лишається тим самим. Для S-17 тепер є доказ отримання в межах п’яти хвилин.');old=v;
+}
+$('run').onchange=show;$('receipt').onchange=demo;show();demo();
+</script></html>

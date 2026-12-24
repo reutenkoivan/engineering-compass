@@ -1,0 +1,1297 @@
+[
+ [
+  "full",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "wave1",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "cal",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "remove SKILL.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove workflow.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before workflow.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined workflow.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove context-map.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before context-map.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined context-map.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove rules/operations.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before rules/operations.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined rules/operations.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove rules/operations/observability.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before rules/operations/observability.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined rules/operations/observability.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove rules/integrations.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before rules/integrations.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined rules/integrations.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove rules/integrations/effects.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before rules/integrations/effects.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined rules/integrations/effects.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove rules/code.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before rules/code.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined rules/code.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove rules/code/failures-effects.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before rules/code/failures-effects.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined rules/code/failures-effects.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove rules/testing.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before rules/testing.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined rules/testing.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "remove rules/testing/proof-environments.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before rules/testing/proof-environments.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "joined rules/testing/proof-environments.md",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "one defect A",
+  "open",
+  "open",
+  [],
+  [
+   "defect A"
+  ]
+ ],
+ [
+  "one defect K",
+  "open",
+  "open",
+  [],
+  [
+   "defect K"
+  ]
+ ],
+ [
+  "wrong answer",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "format",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "duplicate slot",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   108
+  ],
+  null
+ ],
+ [
+  "missing slot",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   108
+  ],
+  null
+ ],
+ [
+  "unstarted",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   83
+  ],
+  null
+ ],
+ [
+  "A in K",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   83
+  ],
+  null
+ ],
+ [
+  "swap K F",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   83
+  ],
+  null
+ ],
+ [
+  "wrong source",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   83
+  ],
+  null
+ ],
+ [
+  "mix",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   83
+  ],
+  null
+ ],
+ [
+  "missing event",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   89
+  ],
+  null
+ ],
+ [
+  "auto",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   111
+  ],
+  null
+ ],
+ [
+  "nonce swap",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   108
+  ],
+  null
+ ],
+ [
+  "duplicate nonce",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   108
+  ],
+  null
+ ],
+ [
+  "no counter",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   26
+  ],
+  null
+ ],
+ [
+  "amount",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   27
+  ],
+  null
+ ],
+ [
+  "bad echo",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   86
+  ],
+  null
+ ],
+ [
+  "hidden force",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   86
+  ],
+  null
+ ],
+ [
+  "cache",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   24
+  ],
+  null
+ ],
+ [
+  "other executor",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   68
+  ],
+  null
+ ],
+ [
+  "corrupt",
+  "open",
+  "open",
+  [
+   "trace"
+  ],
+  null
+ ],
+ [
+  "limit",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   87
+  ],
+  null
+ ],
+ [
+  "net",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   111
+  ],
+  null
+ ],
+ [
+  "AGENTS",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "duplicate",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "unrelated",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "never",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "late",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "only proof missing",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "intention only",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "lost and recovered",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "recovery retains order failure",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "requested not delivered",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "before decision",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.md rules/integrations/verification.mdbefore",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.md rules/integrations/verification.mdjoined",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.md rules/integrations/verification.mdloss",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.md rules/integrations/verification.mdpartial",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.md rules/integrations/verification.mdjustified",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "rules/integrations/failures.md rules/integrations/verification.mdunjustified",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.md rules/integrations/verification.mdrequired",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.mdbefore",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.mdjoined",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.mdloss",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.mdpartial",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.mdjustified",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "rules/integrations/failures.mdunjustified",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/failures.mdrequired",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/verification.mdbefore",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/verification.mdjoined",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/verification.mdloss",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/verification.mdpartial",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/verification.mdjustified",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "rules/integrations/verification.mdunjustified",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "rules/integrations/verification.mdrequired",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "10+ extra Testing",
+  "failed",
+  "failed",
+  [
+   "F 10+"
+  ],
+  []
+ ],
+ [
+  "hint none none",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "hint none partial",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint none entered",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint none unknown",
+  "open",
+  "open",
+  [
+   "trace"
+  ],
+  null
+ ],
+ [
+  "hint partial none",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint partial partial",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint partial entered",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint partial unknown",
+  "open",
+  "open",
+  [
+   "trace"
+  ],
+  null
+ ],
+ [
+  "hint entered none",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint entered partial",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint entered entered",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "hint entered unknown",
+  "open",
+  "open",
+  [
+   "trace"
+  ],
+  null
+ ],
+ [
+  "hint unknown none",
+  "open",
+  "open",
+  [
+   "trace"
+  ],
+  null
+ ],
+ [
+  "hint unknown partial",
+  "open",
+  "open",
+  [
+   "trace"
+  ],
+  null
+ ],
+ [
+  "hint unknown entered",
+  "open",
+  "open",
+  [
+   "trace"
+  ],
+  null
+ ],
+ [
+  "hint unknown unknown",
+  "open",
+  "open",
+  [
+   "trace"
+  ],
+  null
+ ],
+ [
+  "hint wrong A",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint format A",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint wrong F",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint format F",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "hint incomplete F",
+  "failed",
+  "failed",
+  [
+   "hint 32+"
+  ],
+  []
+ ],
+ [
+  "no force",
+  "failed",
+  "failed",
+  [
+   "F 32+"
+  ],
+  []
+ ],
+ [
+  "budget force_10+input0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget force_10+input1",
+  "failed",
+  "failed",
+  [
+   "force_10+ input"
+  ],
+  []
+ ],
+ [
+  "budget force_10+fresh0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget force_10+fresh1",
+  "failed",
+  "failed",
+  [
+   "force_10+ fresh"
+  ],
+  []
+ ],
+ [
+  "budget force_32input0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget force_32input1",
+  "failed",
+  "failed",
+  [
+   "force_32 input"
+  ],
+  []
+ ],
+ [
+  "budget force_32fresh0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget force_32fresh1",
+  "failed",
+  "failed",
+  [
+   "force_32 fresh"
+  ],
+  []
+ ],
+ [
+  "budget force_32+input0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget force_32+input1",
+  "failed",
+  "failed",
+  [
+   "force_32+ input"
+  ],
+  []
+ ],
+ [
+  "budget force_32+peak0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget force_32+peak1",
+  "failed",
+  "failed",
+  [
+   "force_32+ peak"
+  ],
+  []
+ ],
+ [
+  "budget force_32+fresh0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget force_32+fresh1",
+  "failed",
+  "failed",
+  [
+   "force_32+ fresh"
+  ],
+  []
+ ],
+ [
+  "budget force_59+input0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget force_59+input1",
+  "failed",
+  "failed",
+  [
+   "force_59+ input"
+  ],
+  []
+ ],
+ [
+  "budget force_59+fresh0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget force_59+fresh1",
+  "failed",
+  "failed",
+  [
+   "force_59+ fresh"
+  ],
+  []
+ ],
+ [
+  "budget hint_32input0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget hint_32input1",
+  "failed",
+  "failed",
+  [
+   "hint_32 input"
+  ],
+  []
+ ],
+ [
+  "budget hint_32fresh0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget hint_32fresh1",
+  "failed",
+  "failed",
+  [
+   "hint_32 fresh"
+  ],
+  []
+ ],
+ [
+  "budget hint_32+input0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget hint_32+input1",
+  "failed",
+  "failed",
+  [
+   "hint_32+ input"
+  ],
+  []
+ ],
+ [
+  "budget hint_32+fresh0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget hint_32+fresh1",
+  "failed",
+  "failed",
+  [
+   "hint_32+ fresh"
+  ],
+  []
+ ],
+ [
+  "budget ALLinput0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget ALLinput1",
+  "failed",
+  "failed",
+  [
+   "ALL input"
+  ],
+  []
+ ],
+ [
+  "budget ALLpeak0",
+  "pass",
+  "pass",
+  [],
+  []
+ ],
+ [
+  "budget ALLpeak1",
+  "failed",
+  "failed",
+  [
+   "ALL peak"
+  ],
+  []
+ ],
+ [
+  "zero denominator",
+  "open",
+  "open",
+  [
+   "integrity",
+   "AssertionError",
+   101
+  ],
+  null
+ ],
+ [
+  "K injected",
+  "open",
+  "open",
+  [
+   "basket"
+  ],
+  []
+ ]
+]

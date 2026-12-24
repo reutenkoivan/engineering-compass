@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Запас контексту R6 · №32+</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#162e36;background:#f3f5f3;font-variant-numeric:tabular-nums}
+body{max-width:910px;margin:0 auto;padding:clamp(16px,5vw,54px)}h1{font-size:clamp(25px,4vw,40px);line-height:1.13;margin:.45em 0} h2{font-size:19px}p{max-width:78ch;margin:.7em 0}small,footer{color:#44616c;font-size:14px}small{font-weight:700;letter-spacing:.08em}section{background:white;border:1px solid #d5e0de;border-radius:16px;padding:clamp(15px,3vw,28px);margin:22px 0} .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}select{display:block;width:100%;padding:9px;font:inherit;color:inherit;border:1px solid #92a7ad;border-radius:6px;background:#fafdfc;margin:5px 0}label,th{font-weight:600}article{border-top:1px solid #d9e3e4;margin-top:18px;padding-top:12px}.number{font-size:36px;font-weight:700;display:block;line-height:1.2}.ok{color:#086453}.over{color:#a12714}table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:.6em .25em;border-bottom:1px solid #dae3e3}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}td{white-space:nowrap} a{color:#185960}button{border:1px solid #32656a;background:#fff;border-radius:7px;padding:.5em .8em;color:#17474f;cursor:pointer;font:inherit;margin-top:12px}select:focus,button:focus{outline:3px solid #d89630}footer{margin-top:15px}
+</style>
+<main>
+<small>ENGINEERING COMPASS · R6 / FORCE №32+</small>
+<h1>Скільки читань витримає маршрут?</h1>
+<p>Прогноз для трьох запусків. Економія R6 становить 177 токенів піку на запуск проти R5. Оберіть, скільки разів за трійку потрібне кожне уточнення Integrations.</p>
+<section>
+<div class="row">
+<label>База 0.9.0<select id="base"><option value="0/3-low">0/3 · нижня</option><option value="0/3">0/3 · розрахункова</option><option value="1/3">1/3 · історична</option></select></label>
+<label>Failures<select id="f"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+<label>Verification<select id="v"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+</div>
+<div aria-live="polite">
+<div class="row">
+<article>Запас суми піків<strong class="number" id="s"></strong></article>
+<article>Після додаткових 78<strong class="number" id="t"></strong></article>
+<article>Ціна уточнень<strong class="number" id="d"></strong></article>
+</div><h2 id="verdict"></h2><p id="profile"></p>
+<div class="scroll"><table>
+<thead><tr><th>Умова</th><th>Сума піків</th><th>Зміна</th><th>Запас</th></tr></thead>
+<tbody id="values"></tbody>
+</table></div><p id="input"></p></div>
+<button type="button" id="reset">Повернути основний сценарій</button>
+</section>
+<p>У базі 1/3 Testing відкрили в одному з трьох запусків. Нижня база повторює найдешевший запуск без Testing тричі. До R5 і R6 вже додано резерв на розкид 26 токенів піку й 106 входу на запуск. Стрес-перевірка додає ще 78 лише до суми піків.</p>
+<p>Ціна Failures становить 121 за текст і 6 за команду, Verification — 323 і 5. За незмінного групування обидва порядки й розподіл між запусками дають однакову суму. Окремий виклик після останньої групи потребує нового розрахунку.</p>
+<footer>Це статична проєкція. Результат не обмежує потрібні читання й не прогнозує їх частоту. <a href="scenarios.csv">192 варіанти</a> · <a href="report.md">Звіт</a></footer>
+</main>
+<script>
+const el=k=>document.getElementById(k)
+const bases={'0/3-low':[51798,270279],'0/3':[51807,270373],'1/3':[53679,273148]}
+const fmt=x=>x.toLocaleString('uk-UA')
+const sign=n=>(n>0?'+':'')+fmt(n)
+function compute(b,f,v){
+ const [ap,ai]=bases[b],cap=Math.floor(ap*110/100),delta=f*127+v*328,p=56439+delta,i=272319+delta
+ return {ap,ai,cap,delta,p,i,s:cap-p,t:cap-p-78}
+}
+function draw(){
+ const f=Number(el('f').value),v=Number(el('v').value)
+ const {ap,ai,cap,delta,p,i,s,t}=compute(el('base').value,f,v)
+ for(const [key,n] of [['s',s],['t',t]]){el(key).textContent=sign(n);el(key).className='number '+(n<0?'over':'ok')}
+ el('d').textContent=fmt(delta)
+ el('verdict').textContent=s<0?'Перевищено ліміт піку':t<0?'Основний ліміт виконано, стрес-перевірку не пройдено':'Обидві перевірки піку пройдено'
+ el('profile').textContent=(f<=1&&v<=1?'У межах профілю R6. ':'Діагностичний сценарій поза профілем R6. ')+'Ліміт +10% дає '+fmt(cap)+' токенів на три запуски.'
+ el('values').innerHTML=[['База 0.9.0',ap],['R5 з уточненнями',p+531],['R6 з уточненнями',p],['R6 і додаткові 78',p+78]].map(([title,n])=>'<tr><td>'+title+'</td><td>'+fmt(n)+'</td><td>'+((n/ap-1)*100).toFixed(3).replace('.',',')+'%</td><td class="'+(n>cap?'over':'ok')+'">'+sign(cap-n)+'</td></tr>').join('')
+ el('input').textContent='Сумарний вхід R6 становить '+fmt(i)+' із '+fmt(Math.floor(ai*105/100))+' токенів за ліміту +5%.'
+}
+for(const k of ['base','f','v'])el(k).onchange=draw
+el('reset').onclick=()=>{el('base').value='0/3-low';el('f').value=el('v').value='1';draw()}
+draw()
+</script></html>
